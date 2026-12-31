@@ -86,6 +86,7 @@ export default function CustomCursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
   const trailLayerRef = useRef(null);
+  const orbitLayerRef = useRef(null);
   const studioRef = useRef(null);
 
   useEffect(() => {
@@ -109,7 +110,8 @@ export default function CustomCursor() {
     const dot = dotRef.current;
     const ring = ringRef.current;
     const trailLayer = trailLayerRef.current;
-    if (!root || !dot || !ring || !trailLayer) return undefined;
+    const orbitLayer = orbitLayerRef.current;
+    if (!root || !dot || !ring || !trailLayer || !orbitLayer) return undefined;
 
     document.documentElement.classList.add("has-custom-cursor");
 
@@ -121,11 +123,32 @@ export default function CustomCursor() {
     let ry = ty;
     let lastSparkleX = tx;
     let lastSparkleY = ty;
-    let lastMoveAt = performance.now();
-    let lastIdleEmitAt = 0;
-    let isPointerInside = false;
     let hasMoved = false;
     let rafId = 0;
+
+    // Đàn đom đóm & bụi trắng lơ lửng quanh chuột và di chuyển theo chuột mượt mà
+    const motes = sparkleTrail
+      ? Array.from({ length: 14 }, (_, idx) => {
+          const isFirefly = idx % 2 === 0;
+          const el = document.createElement("span");
+          el.className = isFirefly ? "cursor-mote is-firefly" : "cursor-mote is-dust";
+          const sz = isFirefly ? 4.5 + (idx % 3) * 1.4 : 2.5 + (idx % 3) * 1.1;
+          el.style.width = `${sz.toFixed(1)}px`;
+          el.style.height = `${sz.toFixed(1)}px`;
+          orbitLayer.appendChild(el);
+          return {
+            el,
+            x: tx,
+            y: ty,
+            angle: (Math.PI * 2 * idx) / 14,
+            speed: (idx % 2 === 0 ? 1 : -1) * (0.012 + (idx % 4) * 0.004),
+            radius: 18 + (idx % 5) * 7,
+            follow: 0.055 + (idx % 5) * 0.018,
+            phase: idx * 0.85,
+            pulseSpeed: 0.0028 + (idx % 4) * 0.0009
+          };
+        })
+      : [];
 
     const spawnSparkle = (x, y, burst = false) => {
       if (!sparkleTrail && !burst) return;
@@ -146,38 +169,19 @@ export default function CustomCursor() {
       trailLayer.appendChild(el);
     };
 
-    const spawnIdleMote = (x, y) => {
-      if (trailLayer.childElementCount > 55) return;
-      const isFirefly = Math.random() < 0.45;
-      const el = document.createElement("span");
-      el.className = isFirefly ? "cursor-idle-firefly" : "cursor-idle-dust";
-      const spawnAngle = Math.random() * Math.PI * 2;
-      const spawnRadius = 12 + Math.random() * 34;
-      const sx = x + Math.cos(spawnAngle) * spawnRadius;
-      const sy = y + Math.sin(spawnAngle) * spawnRadius;
-      el.style.left = `${sx.toFixed(1)}px`;
-      el.style.top = `${sy.toFixed(1)}px`;
-      const sz = isFirefly ? 4 + Math.random() * 4 : 2.5 + Math.random() * 3.5;
-      el.style.width = `${sz.toFixed(1)}px`;
-      el.style.height = `${sz.toFixed(1)}px`;
-      el.style.setProperty("--ix", `${((Math.random() - 0.5) * 26).toFixed(1)}px`);
-      el.style.setProperty("--iy", `${(-12 - Math.random() * 24).toFixed(1)}px`);
-      el.style.setProperty("--idur", `${(1.5 + Math.random() * 1.1).toFixed(2)}s`);
-      el.addEventListener("animationend", () => el.remove(), { once: true });
-      trailLayer.appendChild(el);
-    };
-
     const onMove = (event) => {
       if (event.pointerType === "touch") return;
       tx = event.clientX;
       ty = event.clientY;
-      lastMoveAt = performance.now();
-      isPointerInside = true;
       if (!hasMoved) {
         dx = rx = tx;
         dy = ry = ty;
         lastSparkleX = tx;
         lastSparkleY = ty;
+        for (let i = 0; i < motes.length; i += 1) {
+          motes[i].x = tx;
+          motes[i].y = ty;
+        }
         hasMoved = true;
       }
       root.classList.add("is-visible");
@@ -211,7 +215,6 @@ export default function CustomCursor() {
 
     const onUp = () => root.classList.remove("is-pressed");
     const onLeave = () => {
-      isPointerInside = false;
       root.classList.remove("is-visible", "is-hover", "is-pressed", "is-input");
     };
 
@@ -231,9 +234,18 @@ export default function CustomCursor() {
         dot.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
         ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
 
-        if (sparkleTrail && isPointerInside && now - lastMoveAt > 260 && now - lastIdleEmitAt > 170) {
-          lastIdleEmitAt = now;
-          spawnIdleMote(tx, ty);
+        for (let i = 0; i < motes.length; i += 1) {
+          const m = motes[i];
+          m.angle += m.speed;
+          const bob = Math.sin(now * 0.002 + m.phase) * 5;
+          const targetX = tx + Math.cos(m.angle) * (m.radius + bob);
+          const targetY = ty + Math.sin(m.angle) * (m.radius + bob * 0.8);
+          m.x += (targetX - m.x) * m.follow;
+          m.y += (targetY - m.y) * m.follow;
+          const pulse = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(now * m.pulseSpeed + m.phase));
+          const scale = 0.65 + pulse * 0.55;
+          m.el.style.opacity = pulse.toFixed(2);
+          m.el.style.transform = `translate3d(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
         }
       }
       rafId = window.requestAnimationFrame(loop);
@@ -250,6 +262,7 @@ export default function CustomCursor() {
       document.documentElement.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("blur", onLeave);
       trailLayer.innerHTML = "";
+      orbitLayer.innerHTML = "";
     };
   }, [isDesktop, enabled, sparkleTrail]);
 
@@ -269,6 +282,7 @@ export default function CustomCursor() {
           aria-hidden="true"
         >
           <div ref={trailLayerRef} className="cursor-sparkle-layer" />
+          <div ref={orbitLayerRef} className="cursor-orbit-layer" />
           <div ref={ringRef} className="cursor-ring">
             <span className="cursor-ring-base" />
             <span className="cursor-ring-accent" />
