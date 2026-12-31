@@ -115,11 +115,11 @@ export default function SkillsInteractive() {
           </div>
         </div>
 
-        <p className="skills-group-intro tab-swap-reveal" key={`intro-${activeId}`}>
+        <p className="skills-group-intro" data-reveal="blur">
           {currentGroup.intro}
         </p>
 
-        <div className="skills-3d-grid tab-swap-reveal" key={activeId}>
+        <div className="skills-3d-grid" data-reveal="up" style={{ "--reveal-delay": "90ms" }}>
           {currentGroup.items.map((skill) => (
             <TiltCard className="skill-3d-card" key={`${activeId}-${skill.name}`}>
               <div className="skill-3d-top">

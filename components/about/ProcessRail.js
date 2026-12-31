@@ -102,7 +102,7 @@ export default function ProcessRail() {
 
           <div className="process-stage-wrap" aria-live="polite" data-reveal="right" style={{ "--reveal-delay": "120ms" }}>
             <TiltCard className="process-detail-card">
-              <div key={current.step} className="tab-swap-reveal">
+              <div>
                 <div className="process-detail-head">
                   <span className="process-big-step">{current.step}</span>
                   <span className="pill-tag pill-tag-dark mono">{current.timeframe}</span>
