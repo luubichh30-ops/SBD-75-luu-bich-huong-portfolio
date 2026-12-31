@@ -85,8 +85,6 @@ export default function ProcessRail() {
                   role="tab"
                   aria-selected={isActive}
                   className={`process-tab${isActive ? " is-active" : ""}`}
-                  data-reveal="left"
-                  style={{ "--reveal-delay": `${idx * 75}ms` }}
                   onClick={() => setActiveIndex(idx)}
                 >
                   <span className="process-tab-num">{stage.step}</span>
@@ -100,7 +98,7 @@ export default function ProcessRail() {
             })}
           </div>
 
-          <div className="process-stage-wrap" aria-live="polite" data-reveal="right" style={{ "--reveal-delay": "120ms" }}>
+          <div className="process-stage-wrap" aria-live="polite">
             <TiltCard className="process-detail-card">
               <div>
                 <div className="process-detail-head">
