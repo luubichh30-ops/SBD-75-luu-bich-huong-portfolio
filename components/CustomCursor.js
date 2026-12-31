@@ -86,7 +86,7 @@ export default function CustomCursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
   const trailLayerRef = useRef(null);
-  const orbitLayerRef = useRef(null);
+  const swarmCanvasRef = useRef(null);
   const studioRef = useRef(null);
 
   useEffect(() => {
@@ -110,40 +110,53 @@ export default function CustomCursor() {
     const dot = dotRef.current;
     const ring = ringRef.current;
     const trailLayer = trailLayerRef.current;
-    const orbitLayer = orbitLayerRef.current;
-    if (!root || !dot || !ring || !trailLayer || !orbitLayer) return undefined;
+    const canvas = swarmCanvasRef.current;
+    if (!root || !dot || !ring || !trailLayer || !canvas) return undefined;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return undefined;
 
     document.documentElement.classList.add("has-custom-cursor");
 
-    let tx = window.innerWidth * 0.5;
-    let ty = window.innerHeight * 0.5;
+    let viewW = window.innerWidth;
+    let viewH = window.innerHeight;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const resizeCanvas = () => {
+      viewW = window.innerWidth;
+      viewH = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(viewW * dpr);
+      canvas.height = Math.floor(viewH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resizeCanvas();
+
+    let tx = viewW * 0.5;
+    let ty = viewH * 0.5;
     let dx = tx;
     let dy = ty;
     let rx = tx;
     let ry = ty;
     let lastSparkleX = tx;
     let lastSparkleY = ty;
+    let isPointerInside = false;
     let hasMoved = false;
     let rafId = 0;
 
-    // Đàn bụi trắng lơ lửng quanh chuột và di chuyển theo chuột ngay tức thì
-    const motes = sparkleTrail
-      ? Array.from({ length: 14 }, (_, idx) => {
-          const el = document.createElement("span");
-          el.className = "cursor-mote is-dust";
-          const sz = 2.5 + (idx % 3) * 1.1;
-          el.style.width = `${sz.toFixed(1)}px`;
-          el.style.height = `${sz.toFixed(1)}px`;
-          orbitLayer.appendChild(el);
+    // 1.000 hạt bụi cùng màu với con chuột, bâu dày quanh con trỏ và bám theo ngay tức thì
+    const SWARM_COUNT = 1000;
+    const swarm = sparkleTrail
+      ? Array.from({ length: SWARM_COUNT }, (_, idx) => {
+          const t = Math.pow(Math.random(), 1.65);
           return {
-            el,
-            x: tx,
-            y: ty,
-            angle: (Math.PI * 2 * idx) / 14,
-            speed: (idx % 2 === 0 ? 1 : -1) * (0.012 + (idx % 4) * 0.004),
-            radius: 18 + (idx % 5) * 7,
-            phase: idx * 0.85,
-            pulseSpeed: 0.0028 + (idx % 4) * 0.0009
+            angle: (Math.PI * 2 * idx) / SWARM_COUNT + Math.random() * 0.5,
+            speed: (idx % 2 === 0 ? 1 : -1) * (0.008 + Math.random() * 0.024),
+            baseDist: 4 + t * 56,
+            size: 0.9 + (1 - t) * 1.45,
+            phase: Math.random() * Math.PI * 2,
+            pulseSpeed: 0.002 + Math.random() * 0.004,
+            baseAlpha: 0.25 + (1 - t) * 0.65
           };
         })
       : [];
@@ -171,20 +184,13 @@ export default function CustomCursor() {
       if (event.pointerType === "touch") return;
       tx = event.clientX;
       ty = event.clientY;
+      isPointerInside = true;
       if (!hasMoved) {
         dx = rx = tx;
         dy = ry = ty;
         lastSparkleX = tx;
         lastSparkleY = ty;
         hasMoved = true;
-      }
-      const now = performance.now();
-      for (let i = 0; i < motes.length; i += 1) {
-        const m = motes[i];
-        const bob = Math.sin(now * 0.002 + m.phase) * 5;
-        m.x = tx + Math.cos(m.angle) * (m.radius + bob);
-        m.y = ty + Math.sin(m.angle) * (m.radius + bob * 0.8);
-        m.el.style.transform = `translate3d(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px, 0)`;
       }
       root.classList.add("is-visible");
 
@@ -217,15 +223,21 @@ export default function CustomCursor() {
 
     const onUp = () => root.classList.remove("is-pressed");
     const onLeave = () => {
+      isPointerInside = false;
+      ctx.clearRect(0, 0, viewW, viewH);
       root.classList.remove("is-visible", "is-hover", "is-pressed", "is-input");
     };
 
+    window.addEventListener("resize", resizeCanvas, { passive: true });
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerover", onOver, { passive: true });
     window.addEventListener("pointerdown", onDown, { passive: true });
     window.addEventListener("pointerup", onUp, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
     window.addEventListener("blur", onLeave);
+
+    const moteColor = activeColor.hex;
+    const sizeMul = activeSize.scale;
 
     const loop = (now) => {
       if (!document.hidden && hasMoved) {
@@ -236,16 +248,23 @@ export default function CustomCursor() {
         dot.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
         ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
 
-        for (let i = 0; i < motes.length; i += 1) {
-          const m = motes[i];
-          m.angle += m.speed;
-          const bob = Math.sin(now * 0.002 + m.phase) * 5;
-          m.x = tx + Math.cos(m.angle) * (m.radius + bob);
-          m.y = ty + Math.sin(m.angle) * (m.radius + bob * 0.8);
-          const pulse = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(now * m.pulseSpeed + m.phase));
-          const scale = 0.65 + pulse * 0.55;
-          m.el.style.opacity = pulse.toFixed(2);
-          m.el.style.transform = `translate3d(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px, 0) scale(${scale.toFixed(2)})`;
+        ctx.clearRect(0, 0, viewW, viewH);
+        if (isPointerInside && swarm.length > 0) {
+          ctx.fillStyle = moteColor;
+          for (let i = 0; i < swarm.length; i += 1) {
+            const p = swarm[i];
+            p.angle += p.speed;
+            const jitter = Math.sin(now * 0.003 + p.phase) * 3.5;
+            const dist = (p.baseDist + jitter) * sizeMul;
+            const px = tx + Math.cos(p.angle) * dist;
+            const py = ty + Math.sin(p.angle) * dist;
+            const twinkle = 0.55 + 0.45 * Math.sin(now * p.pulseSpeed + p.phase);
+            ctx.globalAlpha = p.baseAlpha * twinkle;
+            ctx.beginPath();
+            ctx.arc(px, py, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
         }
       }
       rafId = window.requestAnimationFrame(loop);
@@ -255,6 +274,7 @@ export default function CustomCursor() {
     return () => {
       window.cancelAnimationFrame(rafId);
       document.documentElement.classList.remove("has-custom-cursor");
+      window.removeEventListener("resize", resizeCanvas);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerover", onOver);
       window.removeEventListener("pointerdown", onDown);
@@ -262,9 +282,9 @@ export default function CustomCursor() {
       document.documentElement.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("blur", onLeave);
       trailLayer.innerHTML = "";
-      orbitLayer.innerHTML = "";
+      ctx.clearRect(0, 0, viewW, viewH);
     };
-  }, [isDesktop, enabled, sparkleTrail]);
+  }, [isDesktop, enabled, sparkleTrail, activeColor.hex, activeSize.scale]);
 
   if (!isDesktop) return null;
 
@@ -281,8 +301,8 @@ export default function CustomCursor() {
           }}
           aria-hidden="true"
         >
+          <canvas ref={swarmCanvasRef} className="cursor-swarm-canvas" />
           <div ref={trailLayerRef} className="cursor-sparkle-layer" />
-          <div ref={orbitLayerRef} className="cursor-orbit-layer" />
           <div ref={ringRef} className="cursor-ring">
             <span className="cursor-ring-base" />
             <span className="cursor-ring-accent" />
