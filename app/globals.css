@@ -272,11 +272,6 @@ a {
   will-change: transform, opacity;
 }
 
-.cursor-mote.is-firefly {
-  background: radial-gradient(circle, #fff8d6 0%, #fbbf24 48%, var(--cursor-color) 100%);
-  box-shadow: 0 0 10px 2px rgba(251, 191, 36, 0.78), 0 0 18px var(--cursor-glow);
-}
-
 .cursor-mote.is-dust {
   background-color: #ffffff;
   box-shadow: 0 0 7px rgba(255, 255, 255, 0.95), 0 0 10px rgba(244, 115, 15, 0.3);

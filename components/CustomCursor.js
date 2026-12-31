@@ -126,13 +126,12 @@ export default function CustomCursor() {
     let hasMoved = false;
     let rafId = 0;
 
-    // Đàn đom đóm & bụi trắng lơ lửng quanh chuột và di chuyển theo chuột mượt mà
+    // Đàn bụi trắng lơ lửng quanh chuột và di chuyển theo chuột ngay tức thì
     const motes = sparkleTrail
       ? Array.from({ length: 14 }, (_, idx) => {
-          const isFirefly = idx % 2 === 0;
           const el = document.createElement("span");
-          el.className = isFirefly ? "cursor-mote is-firefly" : "cursor-mote is-dust";
-          const sz = isFirefly ? 4.5 + (idx % 3) * 1.4 : 2.5 + (idx % 3) * 1.1;
+          el.className = "cursor-mote is-dust";
+          const sz = 2.5 + (idx % 3) * 1.1;
           el.style.width = `${sz.toFixed(1)}px`;
           el.style.height = `${sz.toFixed(1)}px`;
           orbitLayer.appendChild(el);
@@ -143,7 +142,6 @@ export default function CustomCursor() {
             angle: (Math.PI * 2 * idx) / 14,
             speed: (idx % 2 === 0 ? 1 : -1) * (0.012 + (idx % 4) * 0.004),
             radius: 18 + (idx % 5) * 7,
-            follow: 0.055 + (idx % 5) * 0.018,
             phase: idx * 0.85,
             pulseSpeed: 0.0028 + (idx % 4) * 0.0009
           };
