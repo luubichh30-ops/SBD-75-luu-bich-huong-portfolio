@@ -1,0 +1,22 @@
+{
+  "name": "portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Portfolio Kỹ thuật số động của Lưu Bích Hương — Next.js App Router, API Routes & Three.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "gsap": "3.12.7",
+    "lenis": "1.2.3",
+    "next": "15.5.31",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "three": "0.168.0"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

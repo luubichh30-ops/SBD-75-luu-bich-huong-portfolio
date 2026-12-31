@@ -1,0 +1,137 @@
+import Hero from "@/components/Hero";
+import WorksShowcase from "@/components/WorksShowcase";
+import GuestbookSection from "@/components/GuestbookSection";
+import TiltCard from "@/components/TiltCard";
+import ScrollReveal from "@/components/ScrollReveal";
+import MagneticLink from "@/components/MagneticLink";
+import TransitionLink from "@/components/TransitionLink";
+
+export default function HomePage() {
+  return (
+    <>
+      <ScrollReveal />
+      <Hero />
+
+      {/* Section Giới thiệu: Statement 2 tông màu + khối hình học xoay + 3 cột kẻ mảnh */}
+      <section className="section about-section" id="gioi-thieu" aria-labelledby="intro-heading">
+        <div className="container">
+          <div className="section-meta-row">
+            <div className="meta-left" data-about-slide>
+              <p className="section-tag mono">Giới thiệu</p>
+              <span className="pill-tag mono">Portfolio Kỹ thuật số</span>
+            </div>
+
+            <div className="about-ornament" id="about-ornament" aria-hidden="true">
+              <svg viewBox="0 0 88 88" width="72" height="72" fill="none">
+                <circle cx="44" cy="44" r="39" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.2" strokeDasharray="4 4" />
+                <polygon points="44,10 74,27 74,61 44,78 14,61 14,27" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.25" />
+                <polygon points="44,18 67,57 21,57" stroke="#ff4d1f" strokeWidth="1.45" />
+                <circle cx="44" cy="44" r="4" fill="#ff4d1f" />
+              </svg>
+            </div>
+          </div>
+
+          <h2 className="statement-heading" id="intro-heading" data-about-slide>
+            Mình là Lưu Bích Hương, sinh viên ngành Khoa học quản lý tại Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội.{" "}
+            <span className="tone-muted">
+              Yêu thích tư duy tổ chức mạch lạc, sáng tạo nội dung số và cách công nghệ nâng tầm hiệu quả quản trị mỗi ngày.
+            </span>
+          </h2>
+
+          <div className="editorial-columns" data-about-slide>
+            <div className="editorial-col">
+              <h3 className="col-title">Tư duy Quản trị &amp; Hệ thống</h3>
+              <p className="col-text">
+                Kết hợp nền tảng Khoa học quản lý với phương pháp ghi chép, lập kế hoạch và tổ chức bài tập khoa học.
+              </p>
+            </div>
+            <div className="editorial-col">
+              <h3 className="col-title">Nhạy bén Công nghệ số</h3>
+              <p className="col-text">
+                Chủ động tìm hiểu công cụ số hiện đại để trình bày báo cáo, quản lý dự án nhóm và xây dựng sản phẩm thẩm mỹ.
+              </p>
+            </div>
+            <div className="editorial-col">
+              <h3 className="col-title">Chia sẻ &amp; Kết nối</h3>
+              <p className="col-text">
+                Toàn bộ trang xuất tĩnh gọn nhẹ trên GitHub Pages, giúp giảng viên và bạn bè theo dõi tiến trình học tập dễ dàng.
+              </p>
+            </div>
+          </div>
+
+          <div className="about-cta-inline" data-about-slide>
+            <MagneticLink className="btn-pill btn-pill-dark" href="/gioi-thieu/">
+              <span>Khám phá câu chuyện &amp; hồ sơ chi tiết</span>
+              <span className="pill-arrow pill-arrow-white" aria-hidden="true">↗</span>
+            </MagneticLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Khu vực Works tương tác — lấy cảm hứng từ ashishtewari.in/#works */}
+      <WorksShowcase />
+
+      {/* Section Mục tiêu học tập: 2 thẻ tương phản Sáng / Đen lật trục X lệch nhau 0.12s */}
+      <section className="section goals-section" id="muc-tieu" aria-labelledby="goals-heading">
+        <div className="container">
+          <div className="section-top-line">
+            <p className="section-tag mono">Lộ trình phát triển</p>
+            <h2 className="section-heading" id="goals-heading">
+              Mục tiêu học tập &amp; định hướng
+            </h2>
+          </div>
+
+          <div className="goals-grid">
+            <div className="goal-flip-item">
+              <TiltCard className="goal-card goal-card-light">
+                <div className="card-top">
+                  <span className="pill-tag mono">Mục tiêu học tập</span>
+                </div>
+                <h3 className="goal-title">Xây nền tảng vững chắc</h3>
+                <p className="goal-copy">
+                  Nắm chắc nền tảng Khoa học quản lý kết hợp tư duy công nghệ số, biến mỗi bài tập môn Nhập môn Công nghệ số và ứng dụng Trí tuệ nhân tạo thành một sản phẩm chỉn chu, có chiều sâu.
+                </p>
+              </TiltCard>
+            </div>
+
+            <div className="goal-flip-item">
+              <TiltCard className="goal-card goal-card-dark">
+                <div className="card-top">
+                  <span className="pill-tag pill-tag-dark mono">Định hướng phát triển</span>
+                </div>
+                <h3 className="goal-title">Tạo ra sản phẩm có ích</h3>
+                <p className="goal-copy">
+                  Phát triển theo hướng quản lý dự án &amp; truyền thông số năng động, biết phối hợp con người, dữ liệu và công cụ để tạo giá trị bền vững.
+                </p>
+              </TiltCard>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sổ lưu bút tương tác lưu thật trên server */}
+      <GuestbookSection />
+
+      {/* Section Mục tiêu Portfolio: Dải cam vermilion bo góc + mask reveal từng dòng */}
+      <section className="band-section" id="muc-tieu-portfolio" aria-labelledby="portfolio-heading">
+        <div className="band-card">
+          <div className="band-inner">
+            <p className="band-tag mono">Mục tiêu Portfolio</p>
+            <h2 className="band-statement" id="portfolio-heading">
+              Lưu trữ các bài tập môn Nhập môn Công nghệ số và ứng dụng Trí tuệ nhân tạo, giúp truy cập và chia sẻ dễ dàng.
+            </h2>
+            <div className="band-actions" id="closing-actions">
+              <MagneticLink className="btn-pill btn-pill-dark" href="/tong-ket/">
+                <span>Xem tổng kết</span>
+                <span className="pill-arrow pill-arrow-white" aria-hidden="true">↗</span>
+              </MagneticLink>
+              <TransitionLink className="band-link" href="/gioi-thieu/">
+                Đọc trang giới thiệu
+              </TransitionLink>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
