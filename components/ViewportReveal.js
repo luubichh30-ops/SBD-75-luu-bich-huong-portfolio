@@ -57,8 +57,9 @@ export default function ViewportReveal() {
       }
     );
 
-    const registerElements = (root = document) => {
+    const registerElements = (root = document, fromMutation = false) => {
       const nodes = root.querySelectorAll("[data-reveal]:not(.is-revealed)");
+      const vh = window.innerHeight || document.documentElement.clientHeight;
       nodes.forEach((el) => {
         if (observed.has(el)) return;
         const rect = el.getBoundingClientRect();
@@ -66,19 +67,26 @@ export default function ViewportReveal() {
           markRevealed(el, true);
           return;
         }
+        if (fromMutation && rect.top < vh * 0.96 && rect.bottom > 0) {
+          observed.add(el);
+          window.requestAnimationFrame(() => {
+            markRevealed(el, false);
+          });
+          return;
+        }
         observed.add(el);
         intersectionObserver.observe(el);
       });
     };
 
-    registerElements(document);
+    registerElements(document, false);
 
     let rafId = 0;
     const mutationObserver = new MutationObserver(() => {
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
-        registerElements(document);
+        registerElements(document, true);
       });
     });
 

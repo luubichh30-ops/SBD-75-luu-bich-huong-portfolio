@@ -3512,6 +3512,23 @@ html.reveal-ready [data-reveal].is-settled {
   will-change: auto;
 }
 
+@keyframes tabSwapReveal {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tab-swap-reveal {
+  animation: tabSwapReveal 0.42s var(--ease-out) both;
+}
+
 /* ==========================================================================
    Hover phóng to & đổi màu trên máy tính | Tắt hover trên điện thoại, chỉ đổi màu khi nhấn nút
    ========================================================================== */
