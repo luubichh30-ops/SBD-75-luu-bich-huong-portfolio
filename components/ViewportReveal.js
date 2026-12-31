@@ -52,8 +52,8 @@ export default function ViewportReveal() {
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -7% 0px"
+        threshold: 0.04,
+        rootMargin: "0px 0px -2% 0px"
       }
     );
 
@@ -97,8 +97,20 @@ export default function ViewportReveal() {
       });
     }
 
+    const onScrollBottom = () => {
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (window.scrollY + vh >= document.documentElement.scrollHeight - 48) {
+        document.querySelectorAll("[data-reveal]:not(.is-revealed)").forEach((el) => {
+          markRevealed(el, false);
+          intersectionObserver.unobserve(el);
+        });
+      }
+    };
+    window.addEventListener("scroll", onScrollBottom, { passive: true });
+
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScrollBottom);
       mutationObserver.disconnect();
       intersectionObserver.disconnect();
       timers.forEach((id) => window.clearTimeout(id));
