@@ -144,19 +144,19 @@ export default function CustomCursor() {
     let hasMoved = false;
     let rafId = 0;
 
-    // 1.000 hạt bụi cùng màu với con chuột, bâu dày quanh con trỏ và bám theo ngay tức thì
-    const SWARM_COUNT = 1000;
+    // Khoảng 48 hạt bụi nhỏ cùng màu, lơ lửng dịu nhẹ quanh con chuột
+    const SWARM_COUNT = 48;
     const swarm = sparkleTrail
       ? Array.from({ length: SWARM_COUNT }, (_, idx) => {
-          const t = Math.pow(Math.random(), 1.65);
+          const t = Math.pow(Math.random(), 1.35);
           return {
-            angle: (Math.PI * 2 * idx) / SWARM_COUNT + Math.random() * 0.5,
-            speed: (idx % 2 === 0 ? 1 : -1) * (0.008 + Math.random() * 0.024),
-            baseDist: 4 + t * 56,
-            size: 0.9 + (1 - t) * 1.45,
+            angle: (Math.PI * 2 * idx) / SWARM_COUNT + Math.random() * 0.4,
+            speed: (idx % 2 === 0 ? 1 : -1) * (0.006 + Math.random() * 0.016),
+            baseDist: 10 + t * 44,
+            size: 0.8 + (1 - t) * 1.1,
             phase: Math.random() * Math.PI * 2,
-            pulseSpeed: 0.002 + Math.random() * 0.004,
-            baseAlpha: 0.25 + (1 - t) * 0.65
+            pulseSpeed: 0.002 + Math.random() * 0.003,
+            baseAlpha: 0.22 + (1 - t) * 0.48
           };
         })
       : [];
