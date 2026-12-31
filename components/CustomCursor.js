@@ -178,11 +178,15 @@ export default function CustomCursor() {
         dy = ry = ty;
         lastSparkleX = tx;
         lastSparkleY = ty;
-        for (let i = 0; i < motes.length; i += 1) {
-          motes[i].x = tx;
-          motes[i].y = ty;
-        }
         hasMoved = true;
+      }
+      const now = performance.now();
+      for (let i = 0; i < motes.length; i += 1) {
+        const m = motes[i];
+        const bob = Math.sin(now * 0.002 + m.phase) * 5;
+        m.x = tx + Math.cos(m.angle) * (m.radius + bob);
+        m.y = ty + Math.sin(m.angle) * (m.radius + bob * 0.8);
+        m.el.style.transform = `translate3d(${m.x.toFixed(1)}px, ${m.y.toFixed(1)}px, 0)`;
       }
       root.classList.add("is-visible");
 
@@ -238,10 +242,8 @@ export default function CustomCursor() {
           const m = motes[i];
           m.angle += m.speed;
           const bob = Math.sin(now * 0.002 + m.phase) * 5;
-          const targetX = tx + Math.cos(m.angle) * (m.radius + bob);
-          const targetY = ty + Math.sin(m.angle) * (m.radius + bob * 0.8);
-          m.x += (targetX - m.x) * m.follow;
-          m.y += (targetY - m.y) * m.follow;
+          m.x = tx + Math.cos(m.angle) * (m.radius + bob);
+          m.y = ty + Math.sin(m.angle) * (m.radius + bob * 0.8);
           const pulse = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(now * m.pulseSpeed + m.phase));
           const scale = 0.65 + pulse * 0.55;
           m.el.style.opacity = pulse.toFixed(2);
