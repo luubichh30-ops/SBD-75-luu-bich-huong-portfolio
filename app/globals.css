@@ -3198,3 +3198,356 @@ html.reveal-ready [data-reveal].is-settled {
   transition: none;
   will-change: auto;
 }
+
+/* ==========================================================================
+   Hover phóng to & đổi màu trên máy tính | Tắt hover trên điện thoại, chỉ đổi màu khi nhấn nút
+   ========================================================================== */
+.btn-pill,
+.filter-pill,
+.theme-toggle,
+.menu-toggle,
+.work-inspect-btn,
+.like-btn,
+.process-tab,
+.brand,
+.back-to-top,
+.nav-link,
+.hero-text-link,
+.band-link,
+.about-inline-link,
+.work-open-link,
+.faq-question,
+.tilt-host,
+.editorial-col,
+.profile-strip-item,
+.hero-note-card,
+.faq-item,
+.work-spotlight,
+.next-project-bar,
+.work-tool-chip {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-pill,
+  .filter-pill,
+  .theme-toggle,
+  .menu-toggle,
+  .work-inspect-btn,
+  .like-btn,
+  .process-tab,
+  .brand,
+  .back-to-top,
+  .nav-link,
+  .hero-text-link,
+  .band-link,
+  .about-inline-link,
+  .work-open-link,
+  .faq-question,
+  .tilt-host,
+  .editorial-col,
+  .profile-strip-item,
+  .hero-note-card,
+  .faq-item,
+  .work-spotlight,
+  .next-project-bar,
+  .work-tool-chip {
+    transition:
+      scale 0.24s var(--ease-out),
+      transform 0.24s var(--ease-out),
+      background-color 0.24s var(--ease-out),
+      color 0.24s var(--ease-out),
+      border-color 0.24s var(--ease-out),
+      box-shadow 0.24s var(--ease-out),
+      opacity 0.24s var(--ease-out);
+  }
+
+  /* Nút CTA: phóng to + đổi màu khi hover */
+  .btn-pill:hover {
+    scale: 1.045;
+    box-shadow: 0 14px 28px -14px rgba(14, 14, 14, 0.45);
+  }
+
+  .btn-pill-accent:hover {
+    background-color: #c2390b;
+    color: var(--white);
+  }
+
+  .btn-pill-dark:hover {
+    background-color: var(--accent-deep);
+    color: var(--white);
+  }
+
+  .btn-pill-white:hover {
+    background-color: var(--ink);
+    color: var(--white);
+  }
+
+  .btn-pill:active {
+    scale: 0.97;
+    background-color: #9a2b12;
+    color: var(--white);
+  }
+
+  /* Nút lọc, nút thích, tóm tắt, chuyển theme, brand, back-to-top */
+  .filter-pill:hover,
+  .work-inspect-btn:hover,
+  .like-btn:hover,
+  .theme-toggle:hover,
+  .menu-toggle:hover,
+  .back-to-top:hover {
+    scale: 1.05;
+    border-color: var(--accent);
+    background-color: rgba(244, 115, 15, 0.12);
+    color: var(--accent-deep);
+  }
+
+  .filter-pill.is-active:hover {
+    background-color: var(--accent-deep);
+    border-color: var(--accent-deep);
+    color: var(--white);
+  }
+
+  .filter-pill:active,
+  .work-inspect-btn:active,
+  .like-btn:active,
+  .theme-toggle:active,
+  .menu-toggle:active,
+  .back-to-top:active {
+    scale: 0.96;
+    background-color: var(--accent-deep);
+    border-color: var(--accent-deep);
+    color: var(--white);
+  }
+
+  .brand:hover {
+    scale: 1.04;
+    border-color: var(--accent);
+    background-color: var(--white);
+    box-shadow: 0 10px 22px -12px rgba(244, 115, 15, 0.4);
+  }
+
+  .brand:active {
+    scale: 0.97;
+    background-color: rgba(244, 115, 15, 0.14);
+  }
+
+  /* Link điều hướng & text link */
+  .nav-link:hover,
+  .hero-text-link:hover,
+  .band-link:hover,
+  .about-inline-link:hover,
+  .work-open-link:hover {
+    scale: 1.05;
+    color: var(--accent-deep);
+  }
+
+  .nav-link.is-active:hover {
+    background-color: var(--accent-deep);
+    color: var(--white);
+  }
+
+  .nav-link:active,
+  .hero-text-link:active,
+  .band-link:active,
+  .about-inline-link:active,
+  .work-open-link:active {
+    scale: 0.97;
+    color: #9a2b12;
+  }
+
+  /* Tab quy trình & câu hỏi FAQ */
+  .process-tab:hover {
+    scale: 1.02;
+    border-color: var(--accent);
+    background-color: rgba(244, 115, 15, 0.08);
+  }
+
+  .process-tab.is-active:hover {
+    background-color: var(--accent-deep);
+    border-color: var(--accent-deep);
+    color: var(--white);
+  }
+
+  .process-tab:active {
+    scale: 0.985;
+    background-color: var(--accent-deep);
+    border-color: var(--accent-deep);
+    color: var(--white);
+  }
+
+  .faq-item:hover {
+    scale: 1.015;
+    border-color: var(--accent);
+    background-color: var(--white);
+    box-shadow: 0 14px 28px -18px rgba(14, 14, 14, 0.25);
+  }
+
+  .faq-question:hover {
+    color: var(--accent-deep);
+  }
+
+  .faq-question:active {
+    color: #9a2b12;
+  }
+
+  /* Components / Thẻ 3D / Khối nội dung trên máy tính */
+  .tilt-host:hover {
+    scale: 1.018;
+    z-index: 2;
+  }
+
+  .tilt-host:hover .tilt-surface {
+    border-color: rgba(244, 115, 15, 0.45);
+    box-shadow: 0 26px 48px -26px rgba(14, 14, 14, 0.34);
+  }
+
+  .tilt-host:active {
+    scale: 0.992;
+  }
+
+  .editorial-col:hover,
+  .profile-strip-item:hover,
+  .hero-note-card:hover,
+  .work-spotlight:hover,
+  .next-project-bar:hover {
+    scale: 1.018;
+    border-color: rgba(244, 115, 15, 0.45);
+    box-shadow: 0 18px 34px -22px rgba(14, 14, 14, 0.24);
+  }
+
+  .editorial-col:hover,
+  .profile-strip-item:hover {
+    background-color: rgba(244, 115, 15, 0.06);
+  }
+
+  .hero-note-card:hover {
+    background-color: #f6e7d8;
+  }
+
+  .work-tool-chip:hover {
+    scale: 1.06;
+    border-color: var(--accent);
+    background-color: rgba(244, 115, 15, 0.14);
+    color: var(--accent-deep);
+  }
+
+  :root[data-theme="dark"] .btn-pill-white:hover {
+    background-color: var(--accent-deep);
+    color: #ffffff;
+  }
+
+  :root[data-theme="dark"] .filter-pill:hover,
+  :root[data-theme="dark"] .work-inspect-btn:hover,
+  :root[data-theme="dark"] .like-btn:hover,
+  :root[data-theme="dark"] .theme-toggle:hover,
+  :root[data-theme="dark"] .menu-toggle:hover,
+  :root[data-theme="dark"] .back-to-top:hover {
+    background-color: rgba(244, 115, 15, 0.22);
+    color: #ff9a52;
+  }
+
+  :root[data-theme="dark"] .brand:hover {
+    background-color: #1f1c19;
+  }
+
+  :root[data-theme="dark"] .faq-item:hover,
+  :root[data-theme="dark"] .editorial-col:hover,
+  :root[data-theme="dark"] .profile-strip-item:hover {
+    background-color: rgba(244, 115, 15, 0.1);
+  }
+
+  :root[data-theme="dark"] .hero-note-card:hover {
+    background-color: #261b14;
+  }
+}
+
+/* Điện thoại / thiết bị cảm ứng: tắt hoàn toàn hiệu ứng hover, chỉ đổi màu khi nhấn nút */
+@media (hover: none), (pointer: coarse), (max-width: 768px) {
+  .btn-pill:hover,
+  .filter-pill:hover,
+  .theme-toggle:hover,
+  .menu-toggle:hover,
+  .work-inspect-btn:hover,
+  .like-btn:hover,
+  .process-tab:hover,
+  .brand:hover,
+  .back-to-top:hover,
+  .nav-link:hover,
+  .hero-text-link:hover,
+  .band-link:hover,
+  .about-inline-link:hover,
+  .work-open-link:hover,
+  .faq-item:hover,
+  .faq-question:hover,
+  .tilt-host:hover,
+  .editorial-col:hover,
+  .profile-strip-item:hover,
+  .hero-note-card:hover,
+  .work-spotlight:hover,
+  .next-project-bar:hover,
+  .work-tool-chip:hover {
+    scale: 1 !important;
+    opacity: 1 !important;
+    box-shadow: none;
+  }
+
+  .btn-pill:hover .pill-arrow,
+  .nav-link:hover::after,
+  .tilt-surface:hover .tilt-sheen {
+    transform: none !important;
+    opacity: 0 !important;
+  }
+
+  .btn-pill,
+  .filter-pill,
+  .theme-toggle,
+  .menu-toggle,
+  .work-inspect-btn,
+  .like-btn,
+  .process-tab,
+  .back-to-top,
+  .nav-link,
+  .hero-text-link,
+  .band-link,
+  .about-inline-link,
+  .work-open-link,
+  .faq-question {
+    transition:
+      background-color 0.16s ease,
+      color 0.16s ease,
+      border-color 0.16s ease;
+  }
+
+  .btn-pill:active,
+  .btn-pill-dark:active,
+  .btn-pill-white:active,
+  .filter-pill:active,
+  .work-inspect-btn:active,
+  .like-btn:active,
+  .theme-toggle:active,
+  .menu-toggle:active,
+  .back-to-top:active,
+  .process-tab:active {
+    scale: 1 !important;
+    background-color: var(--accent-deep) !important;
+    border-color: var(--accent-deep) !important;
+    color: #ffffff !important;
+  }
+
+  .btn-pill-accent:active {
+    scale: 1 !important;
+    background-color: #9a2b12 !important;
+    color: #ffffff !important;
+  }
+
+  .nav-link:active,
+  .hero-text-link:active,
+  .band-link:active,
+  .about-inline-link:active,
+  .work-open-link:active,
+  .faq-question:active {
+    scale: 1 !important;
+    color: var(--accent-deep) !important;
+  }
+}
