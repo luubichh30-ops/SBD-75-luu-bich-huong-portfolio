@@ -16,12 +16,12 @@ export default function HomePage() {
       <section className="section about-section" id="gioi-thieu" aria-labelledby="intro-heading">
         <div className="container">
           <div className="section-meta-row">
-            <div className="meta-left" data-about-slide>
+            <div className="meta-left" data-reveal="left">
               <p className="section-tag mono">Giới thiệu</p>
               <span className="pill-tag mono">Portfolio Kỹ thuật số</span>
             </div>
 
-            <div className="about-ornament" id="about-ornament" aria-hidden="true">
+            <div className="about-ornament" id="about-ornament" aria-hidden="true" data-reveal="zoom" style={{ "--reveal-delay": "100ms" }}>
               <svg viewBox="0 0 88 88" width="72" height="72" fill="none">
                 <circle cx="44" cy="44" r="39" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.2" strokeDasharray="4 4" />
                 <polygon points="44,10 74,27 74,61 44,78 14,61 14,27" stroke="currentColor" strokeOpacity="0.55" strokeWidth="1.25" />
@@ -31,27 +31,27 @@ export default function HomePage() {
             </div>
           </div>
 
-          <h2 className="statement-heading" id="intro-heading" data-about-slide>
+          <h2 className="statement-heading" id="intro-heading" data-reveal="blur" style={{ "--reveal-delay": "120ms" }}>
             Mình là Lưu Bích Hương, sinh viên ngành Khoa học quản lý tại Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội.{" "}
             <span className="tone-muted">
               Yêu thích tư duy tổ chức mạch lạc, sáng tạo nội dung số và cách công nghệ nâng tầm hiệu quả quản trị mỗi ngày.
             </span>
           </h2>
 
-          <div className="editorial-columns" data-about-slide>
-            <div className="editorial-col">
+          <div className="editorial-columns">
+            <div className="editorial-col" data-reveal="left" style={{ "--reveal-delay": "60ms" }}>
               <h3 className="col-title">Tư duy Quản trị &amp; Hệ thống</h3>
               <p className="col-text">
                 Kết hợp nền tảng Khoa học quản lý với phương pháp ghi chép, lập kế hoạch và tổ chức bài tập khoa học.
               </p>
             </div>
-            <div className="editorial-col">
+            <div className="editorial-col" data-reveal="up" style={{ "--reveal-delay": "160ms" }}>
               <h3 className="col-title">Nhạy bén Công nghệ số</h3>
               <p className="col-text">
                 Chủ động tìm hiểu công cụ số hiện đại để trình bày báo cáo, quản lý dự án nhóm và xây dựng sản phẩm thẩm mỹ.
               </p>
             </div>
-            <div className="editorial-col">
+            <div className="editorial-col" data-reveal="right" style={{ "--reveal-delay": "260ms" }}>
               <h3 className="col-title">Chia sẻ &amp; Kết nối</h3>
               <p className="col-text">
                 Toàn bộ trang xuất tĩnh gọn nhẹ trên GitHub Pages, giúp giảng viên và bạn bè theo dõi tiến trình học tập dễ dàng.
@@ -59,7 +59,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="about-cta-inline" data-about-slide>
+          <div className="about-cta-inline" data-reveal="up" style={{ "--reveal-delay": "140ms" }}>
             <MagneticLink className="btn-pill btn-pill-dark" href="/gioi-thieu/">
               <span>Khám phá câu chuyện &amp; hồ sơ chi tiết</span>
               <span className="pill-arrow pill-arrow-white" aria-hidden="true">↗</span>
@@ -75,14 +75,14 @@ export default function HomePage() {
       <section className="section goals-section" id="muc-tieu" aria-labelledby="goals-heading">
         <div className="container">
           <div className="section-top-line">
-            <p className="section-tag mono">Lộ trình phát triển</p>
-            <h2 className="section-heading" id="goals-heading">
+            <p className="section-tag mono" data-reveal="down">Lộ trình phát triển</p>
+            <h2 className="section-heading" id="goals-heading" data-reveal="right" style={{ "--reveal-delay": "90ms" }}>
               Mục tiêu học tập &amp; định hướng
             </h2>
           </div>
 
           <div className="goals-grid">
-            <div className="goal-flip-item">
+            <div className="goal-flip-item" data-reveal="left" style={{ "--reveal-delay": "80ms" }}>
               <TiltCard className="goal-card goal-card-light">
                 <div className="card-top">
                   <span className="pill-tag mono">Mục tiêu học tập</span>
@@ -94,7 +94,7 @@ export default function HomePage() {
               </TiltCard>
             </div>
 
-            <div className="goal-flip-item">
+            <div className="goal-flip-item" data-reveal="right" style={{ "--reveal-delay": "200ms" }}>
               <TiltCard className="goal-card goal-card-dark">
                 <div className="card-top">
                   <span className="pill-tag pill-tag-dark mono">Định hướng phát triển</span>
@@ -112,15 +112,15 @@ export default function HomePage() {
       {/* Sổ lưu bút tương tác lưu thật trên server */}
       <GuestbookSection />
 
-      {/* Section Mục tiêu Portfolio: Dải cam vermilion bo góc + mask reveal từng dòng */}
+      {/* Section Mục tiêu Portfolio: Dải cam vermilion bo góc + mờ đến rõ */}
       <section className="band-section" id="muc-tieu-portfolio" aria-labelledby="portfolio-heading">
-        <div className="band-card">
+        <div className="band-card" data-reveal="zoom">
           <div className="band-inner">
-            <p className="band-tag mono">Mục tiêu Portfolio</p>
-            <h2 className="band-statement" id="portfolio-heading">
+            <p className="band-tag mono" data-reveal="down" style={{ "--reveal-delay": "80ms" }}>Mục tiêu Portfolio</p>
+            <h2 className="band-statement" id="portfolio-heading" data-reveal="blur" style={{ "--reveal-delay": "160ms" }}>
               Lưu trữ các bài tập môn Nhập môn Công nghệ số và ứng dụng Trí tuệ nhân tạo, giúp truy cập và chia sẻ dễ dàng.
             </h2>
-            <div className="band-actions" id="closing-actions">
+            <div className="band-actions" id="closing-actions" data-reveal="up" style={{ "--reveal-delay": "240ms" }}>
               <MagneticLink className="btn-pill btn-pill-dark" href="/tong-ket/">
                 <span>Xem tổng kết</span>
                 <span className="pill-arrow pill-arrow-white" aria-hidden="true">↗</span>

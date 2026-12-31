@@ -52,17 +52,17 @@ export default function GuestbookSection() {
     <section className="section guestbook-section" id="luu-but" aria-labelledby="guestbook-heading">
       <div className="container">
         <div className="section-top-line">
-          <div>
+          <div data-reveal="left">
             <p className="section-tag mono">Tương tác trực tiếp · API Server</p>
             <h2 className="section-heading guestbook-heading" id="guestbook-heading">
               Gửi lời nhắn &amp; góp ý cho Bích&nbsp;Hương
             </h2>
           </div>
-          <span className="pill-tag mono">{entries.length} lời nhắn đã lưu</span>
+          <span className="pill-tag mono" data-reveal="zoom" style={{ "--reveal-delay": "120ms" }}>{entries.length} lời nhắn đã lưu</span>
         </div>
 
         <div className="guestbook-grid">
-          <form className="guestbook-form" onSubmit={handleSubmit}>
+          <form className="guestbook-form" onSubmit={handleSubmit} data-reveal="left" style={{ "--reveal-delay": "100ms" }}>
             <div className="form-field">
               <label className="mono form-label" htmlFor="gb-author">
                 Tên của bạn *
@@ -122,8 +122,13 @@ export default function GuestbookSection() {
           </form>
 
           <div className="guestbook-list">
-            {entries.map((entry) => (
-              <TiltCard className="guestbook-card" key={entry.id}>
+            {entries.map((entry, idx) => (
+              <TiltCard
+                className="guestbook-card"
+                key={entry.id}
+                reveal="right"
+                revealDelay={Math.min(idx, 5) * 90}
+              >
                 <div className="guestbook-card-top">
                   <div>
                     <p className="guestbook-author">{entry.author}</p>

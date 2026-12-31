@@ -89,14 +89,14 @@ export default function SkillsInteractive() {
     <section className="section skills-interactive-section" id="ky-nang" aria-labelledby="skills-heading">
       <div className="container">
         <div className="section-top-line">
-          <div>
+          <div data-reveal="left">
             <p className="section-tag mono">Năng lực &amp; Công cụ</p>
             <h2 className="section-heading" id="skills-heading">
               Kỹ năng đang rèn luyện mỗi ngày
             </h2>
           </div>
 
-          <div className="works-filters" role="tablist" aria-label="Nhóm kỹ năng">
+          <div className="works-filters" role="tablist" aria-label="Nhóm kỹ năng" data-reveal="right" style={{ "--reveal-delay": "100ms" }}>
             {SKILL_GROUPS.map((group) => {
               const selected = group.id === activeId;
               return (
@@ -115,11 +115,16 @@ export default function SkillsInteractive() {
           </div>
         </div>
 
-        <p className="skills-group-intro">{currentGroup.intro}</p>
+        <p className="skills-group-intro" key={activeId} data-reveal="blur">{currentGroup.intro}</p>
 
         <div className="skills-3d-grid">
-          {currentGroup.items.map((skill) => (
-            <TiltCard className="skill-3d-card" key={skill.name}>
+          {currentGroup.items.map((skill, idx) => (
+            <TiltCard
+              className="skill-3d-card"
+              key={`${activeId}-${skill.name}`}
+              reveal={idx === 0 ? "left" : idx === 1 ? "zoom" : "right"}
+              revealDelay={idx * 95}
+            >
               <div className="skill-3d-top">
                 <span className="pill-tag mono">{skill.tag}</span>
                 <span className="skill-pct mono">{Math.round(skill.level * 100)}%</span>

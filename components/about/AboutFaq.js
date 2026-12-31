@@ -27,7 +27,7 @@ export default function AboutFaq() {
     <>
       <section className="section about-faq-section" id="cau-hoi" aria-labelledby="faq-heading">
         <div className="container faq-layout">
-          <div>
+          <div data-reveal="left">
             <p className="section-tag mono">Hỏi nhanh · Đáp gọn</p>
             <h2 className="section-heading" id="faq-heading">
               Vài điều bạn có thể muốn biết thêm
@@ -40,7 +40,13 @@ export default function AboutFaq() {
 
           <div className="faq-list">
             {FAQS.map((item, idx) => (
-              <details className="faq-item" key={item.q} open={idx === 0}>
+              <details
+                className="faq-item"
+                key={item.q}
+                open={idx === 0}
+                data-reveal="right"
+                style={{ "--reveal-delay": `${idx * 80}ms` }}
+              >
                 <summary className="faq-question">
                   <span>{item.q}</span>
                   <span className="faq-icon" aria-hidden="true" />
@@ -53,13 +59,13 @@ export default function AboutFaq() {
       </section>
 
       <section className="band-section" aria-labelledby="about-closing-heading">
-        <div className="band-card">
+        <div className="band-card" data-reveal="zoom">
           <div className="band-inner">
-            <p className="band-tag mono">Tiếp tục khám phá</p>
-            <h2 className="band-statement" id="about-closing-heading">
+            <p className="band-tag mono" data-reveal="down" style={{ "--reveal-delay": "80ms" }}>Tiếp tục khám phá</p>
+            <h2 className="band-statement" id="about-closing-heading" data-reveal="blur" style={{ "--reveal-delay": "150ms" }}>
               Xem các bài tập thực hành và chặng tổng kết của Lưu Bích Hương.
             </h2>
-            <div className="band-actions">
+            <div className="band-actions" data-reveal="up" style={{ "--reveal-delay": "230ms" }}>
               <MagneticLink className="btn-pill btn-pill-dark" href="/du-an/">
                 <span>Khám phá Dự án</span>
                 <span className="pill-arrow pill-arrow-white" aria-hidden="true">↗</span>

@@ -1387,7 +1387,8 @@ a {
   background-color: var(--ink);
   color: var(--white);
   padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 3.5vw, 3rem) 2rem;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: hidden;
 }
 
 .footer-top,
@@ -1593,10 +1594,6 @@ a {
   .hero-intro-veil,
   .typewriter-cursor {
     display: none !important;
-  }
-
-  .goal-flip-item {
-    transform: none !important;
   }
 }
 
@@ -3134,4 +3131,70 @@ a {
 :root[data-theme="dark"] .process-tab.is-active .process-tab-num,
 :root[data-theme="dark"] .process-tab.is-active .process-tab-arrow {
   color: #ffffff;
+}
+
+/* ==========================================================================
+   Scroll-Triggered Blur & Multi-Directional Reveal System
+   ========================================================================== */
+#main-content {
+  overflow-x: clip;
+}
+
+html.reveal-ready [data-reveal] {
+  transition-property: opacity, transform, filter;
+  transition-duration: 0.68s, 0.74s, 0.68s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+
+html.reveal-ready [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  filter: blur(10px);
+}
+
+html.reveal-ready [data-reveal="blur"]:not(.is-revealed) {
+  filter: blur(13px);
+  transform: scale(0.985);
+}
+
+html.reveal-ready [data-reveal="up"]:not(.is-revealed),
+html.reveal-ready [data-reveal=""]:not(.is-revealed) {
+  transform: translate3d(0, 40px, 0);
+}
+
+html.reveal-ready [data-reveal="down"]:not(.is-revealed) {
+  transform: translate3d(0, -32px, 0);
+}
+
+html.reveal-ready [data-reveal="left"]:not(.is-revealed) {
+  transform: translate3d(-48px, 0, 0);
+}
+
+html.reveal-ready [data-reveal="right"]:not(.is-revealed) {
+  transform: translate3d(48px, 0, 0);
+}
+
+html.reveal-ready [data-reveal="zoom"]:not(.is-revealed) {
+  filter: blur(12px);
+  transform: translate3d(0, 18px, 0) scale(0.88);
+}
+
+html.reveal-ready [data-reveal="flip"]:not(.is-revealed) {
+  filter: blur(10px);
+  transform-origin: 50% 100%;
+  transform: perspective(1100px) translate3d(0, 36px, 0) rotateX(-18deg) scale(0.96);
+}
+
+html.reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+html.reveal-ready [data-reveal].is-settled {
+  filter: none;
+  transform: none;
+  transition: none;
+  will-change: auto;
 }

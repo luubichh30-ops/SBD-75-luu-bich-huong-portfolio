@@ -68,7 +68,7 @@ export default function InterestsBoard() {
     <section className="section interests-section" id="so-thich" aria-labelledby="interests-heading">
       <div className="container">
         <div className="section-top-line">
-          <div>
+          <div data-reveal="up">
             <p className="section-tag mono">Góc cảm hứng cá nhân</p>
             <h2 className="section-heading" id="interests-heading">
               Những điều nuôi dưỡng năng lượng mỗi ngày
@@ -77,8 +77,13 @@ export default function InterestsBoard() {
         </div>
 
         <div className="interests-grid">
-          {INTERESTS.map((item) => (
-            <TiltCard className={`interest-card interest-tone-${item.tone}`} key={item.id}>
+          {INTERESTS.map((item, idx) => (
+            <TiltCard
+              className={`interest-card interest-tone-${item.tone}`}
+              key={item.id}
+              reveal={["left", "up", "down", "right"][idx % 4]}
+              revealDelay={idx * 90}
+            >
               <div className="interest-top">
                 <div className="interest-icon-float">{item.icon}</div>
                 <span className="interest-sticker mono">{item.sticker}</span>

@@ -2,6 +2,7 @@ import { Be_Vietnam_Pro, Big_Shoulders, JetBrains_Mono } from "next/font/google"
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
+import ViewportReveal from "@/components/ViewportReveal";
 import TransitionProvider from "@/components/TransitionProvider";
 import ReadingProgress from "@/components/ReadingProgress";
 import CustomCursor from "@/components/CustomCursor";
@@ -50,6 +51,11 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
     >
       <body id="top" suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('reveal-ready');"
+          }}
+        />
         <a className="skip-link" href="#main-content">
           Bỏ qua đến nội dung chính
         </a>
@@ -65,6 +71,7 @@ export default function RootLayout({ children }) {
           <ReadingProgress />
           <CustomCursor />
           <SmoothScroll />
+          <ViewportReveal />
           <Navbar />
           <main id="main-content">{children}</main>
           <Footer />

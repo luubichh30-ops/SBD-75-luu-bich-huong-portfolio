@@ -102,32 +102,37 @@ export default function CorePillars() {
     <section className="section about-pillars-section" id="luan-diem" aria-labelledby="pillars-heading">
       <div className="container">
         <div className="section-top-line">
-          <div>
+          <div data-reveal="left">
             <p className="section-tag mono">Giá trị cốt lõi</p>
             <h2 className="section-heading" id="pillars-heading">
               Cách mình tư duy, học tập và tạo dấu ấn
             </h2>
           </div>
-          <p className="pillars-hint mono">Di chuột lên từng khung để cảm nhận hiệu ứng 3D nổi khối</p>
+          <p className="pillars-hint mono" data-reveal="right" style={{ "--reveal-delay": "100ms" }}>Di chuột lên từng khung để cảm nhận hiệu ứng 3D nổi khối</p>
         </div>
 
         <div className="pillars-stack">
           {PILLARS.map((pillar, idx) => (
-            <div className="pillar-flip-item" key={pillar.id}>
+            <div className="pillar-flip-item" key={pillar.id} data-reveal="flip">
               <TiltCard className={`pillar-card pillar-theme-${pillar.theme}${idx % 2 === 1 ? " pillar-reverse" : ""}`}>
                 <div className="pillar-layout">
                   <div className="pillar-copy">
-                    <div className="pillar-meta">
+                    <div className="pillar-meta" data-reveal="down" style={{ "--reveal-delay": "60ms" }}>
                       <span className="pillar-num mono">{pillar.number}</span>
                       <span className="pillar-tag mono">{pillar.tag}</span>
                     </div>
 
                     <h3 className="pillar-title">{pillar.title}</h3>
-                    <p className="pillar-thesis">{pillar.thesis}</p>
+                    <p className="pillar-thesis" data-reveal="blur" style={{ "--reveal-delay": "140ms" }}>{pillar.thesis}</p>
 
                     <ul className="pillar-points">
-                      {pillar.points.map((pt) => (
-                        <li key={pt} className="pillar-point">
+                      {pillar.points.map((pt, ptIdx) => (
+                        <li
+                          key={pt}
+                          className="pillar-point"
+                          data-reveal={idx % 2 === 1 ? "right" : "left"}
+                          style={{ "--reveal-delay": `${190 + ptIdx * 70}ms` }}
+                        >
                           <span className="pillar-bullet" aria-hidden="true" />
                           <span>{pt}</span>
                         </li>
@@ -135,7 +140,7 @@ export default function CorePillars() {
                     </ul>
                   </div>
 
-                  <div className="pillar-visual-box">
+                  <div className="pillar-visual-box" data-reveal="zoom" style={{ "--reveal-delay": "140ms" }}>
                     <div className="pillar-svg-float">
                       <PillarGraphic theme={pillar.theme} />
                     </div>

@@ -7,7 +7,7 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-top">
-        <div className="footer-identity">
+        <div className="footer-identity" data-reveal="left">
           <p className="footer-name">
             <span className="footer-name-shadow footer-name-shadow-3" aria-hidden="true">Lưu Bích Hương</span>
             <span className="footer-name-shadow footer-name-shadow-2" aria-hidden="true">Lưu Bích Hương</span>
@@ -20,7 +20,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav className="footer-nav" aria-label="Liên kết cuối trang">
+        <nav className="footer-nav" aria-label="Liên kết cuối trang" data-reveal="right" style={{ "--reveal-delay": "100ms" }}>
           <TransitionLink href="/">Trang chủ</TransitionLink>
           <TransitionLink href="/gioi-thieu/">Giới thiệu</TransitionLink>
           <TransitionLink href="/du-an/">Dự án</TransitionLink>
@@ -28,11 +28,11 @@ export default function Footer() {
         </nav>
       </div>
 
-      <div className="footer-wordmark" aria-hidden="true">
+      <div className="footer-wordmark" aria-hidden="true" data-reveal="zoom" style={{ "--reveal-delay": "120ms" }}>
         _lbhuong_
       </div>
 
-      <div className="footer-bottom">
+      <div className="footer-bottom" data-reveal="up" style={{ "--reveal-delay": "180ms" }}>
         <p className="footer-copy mono">
           © {year} Lưu Bích Hương · Portfolio Kỹ thuật số — Nhập môn Công nghệ số và ứng dụng Trí tuệ nhân tạo.
         </p>

@@ -3,31 +3,29 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { MOTION_CONFIG } from "@/lib/motionConfig";
-import { isReducedMotion } from "@/lib/motionRuntime";
 
 /**
  * app/template.js tự mount lại mỗi khi đổi route trong Next.js App Router.
- * Phát animation vào (trượt từ dưới lên 0.5s, stagger các khối lớn) và tự dọn dẹp khi unmount.
+ * Chỉ fade nhẹ khung chuyển trang để các section bên dưới vẫn chờ ViewportReveal khi cuộn tới.
  */
 export default function Template({ children }) {
   const shellRef = useRef(null);
 
   useEffect(() => {
     const shell = shellRef.current;
-    if (!shell || isReducedMotion()) return undefined;
-
-    const blocks = shell.querySelectorAll(":scope > section, :scope > .section, :scope > div > section");
-    const targets = blocks.length > 0 ? blocks : [shell];
+    if (!shell) return undefined;
 
     const ctx = gsap.context(() => {
-      gsap.from(targets, {
-        y: 26,
-        opacity: 0,
-        duration: MOTION_CONFIG.TRANSITION.ENTER_SEC,
-        stagger: MOTION_CONFIG.TRANSITION.STAGGER_SEC,
-        ease: MOTION_CONFIG.EASE.IN,
-        clearProps: "transform,opacity"
-      });
+      gsap.fromTo(
+        shell,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          duration: 0.3,
+          ease: MOTION_CONFIG.EASE.IN,
+          clearProps: "opacity"
+        }
+      );
     }, shellRef);
 
     return () => ctx.revert();

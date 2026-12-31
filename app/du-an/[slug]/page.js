@@ -32,7 +32,7 @@ export default async function ProjectDetailPage({ params }) {
   return (
     <article className="section page-start project-detail-page">
       <div className="container">
-        <div className="project-detail-nav">
+        <div className="project-detail-nav" data-reveal="down">
           <TransitionLink className="about-inline-link mono" href="/du-an/">
             ← Quay lại danh sách Dự án
           </TransitionLink>
@@ -43,13 +43,13 @@ export default async function ProjectDetailPage({ params }) {
         </div>
 
         <header className="project-detail-header">
-          <div className="about-kicker-row">
+          <div className="about-kicker-row" data-reveal="left">
             <span className="pill-tag mono">Bài tập {project.index}</span>
             <span className="about-school-chip mono">{project.category} · {project.year}</span>
           </div>
-          <h1 className="about-display">{project.title}</h1>
-          <p className="about-lead">{project.summary}</p>
-          <ul className="work-tools" aria-label="Công cụ sử dụng">
+          <h1 className="about-display" data-reveal="blur" style={{ "--reveal-delay": "80ms" }}>{project.title}</h1>
+          <p className="about-lead" data-reveal="up" style={{ "--reveal-delay": "150ms" }}>{project.summary}</p>
+          <ul className="work-tools" aria-label="Công cụ sử dụng" data-reveal="right" style={{ "--reveal-delay": "210ms" }}>
             {project.tools.map((tool) => (
               <li key={tool} className="mono work-tool-chip">
                 {tool}
@@ -59,7 +59,7 @@ export default async function ProjectDetailPage({ params }) {
         </header>
 
         <div className="goals-grid project-detail-cards">
-          <TiltCard className="goal-card goal-card-light">
+          <TiltCard className="goal-card goal-card-light" reveal="left" revealDelay={80}>
             <div className="card-top">
               <span className="pill-tag mono">Quy trình thực hiện</span>
             </div>
@@ -67,7 +67,7 @@ export default async function ProjectDetailPage({ params }) {
             <p className="goal-copy">{project.process}</p>
           </TiltCard>
 
-          <TiltCard className="goal-card goal-card-dark">
+          <TiltCard className="goal-card goal-card-dark" reveal="right" revealDelay={180}>
             <div className="card-top">
               <span className="pill-tag pill-tag-dark mono">Kết quả &amp; Bài học</span>
             </div>
@@ -77,7 +77,7 @@ export default async function ProjectDetailPage({ params }) {
         </div>
 
         {nextProject && nextProject.slug !== project.slug ? (
-          <div className="next-project-bar">
+          <div className="next-project-bar" data-reveal="zoom">
             <div>
               <p className="section-tag mono">Bài tập tiếp theo</p>
               <p className="next-project-title">{nextProject.title}</p>

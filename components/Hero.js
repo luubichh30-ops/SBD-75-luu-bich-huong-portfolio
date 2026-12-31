@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { MOTION_CONFIG } from "@/lib/motionConfig";
-import { isFinePointer, isReducedMotion, sharedMotionState } from "@/lib/motionRuntime";
+import { isFinePointer, sharedMotionState } from "@/lib/motionRuntime";
 import HeroScene from "./HeroScene";
 import MagneticLink from "./MagneticLink";
 import TransitionLink from "./TransitionLink";
@@ -20,9 +20,9 @@ export default function Hero() {
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || isReducedMotion()) return undefined;
+    if (!root) return undefined;
 
-    // 1) Chuỗi vào trang dưới 2 giây (1.65s): nền mờ dần -> lưới hạt nở ra -> tiêu đề & panel -> CTA cuối cùng
+    // 1) Chuỗi vào trang dưới 2 giây: nền mờ dần -> lưới hạt nở ra -> tiêu đề & panel rõ dần từ blur -> CTA cuối cùng
     const ctx = gsap.context(() => {
       sharedMotionState.heroIntroExpand = 0.35;
 
@@ -35,19 +35,25 @@ export default function Hero() {
 
       if (veil) gsap.set(veil, { opacity: 0.92 });
       if (sceneLayer) gsap.set(sceneLayer, { scale: 0.78, opacity: 0 });
-      if (kicker) gsap.set(kicker, { y: 18, opacity: 0 });
-      gsap.set(charWraps, { y: 34, opacity: 0 });
-      if (panel) gsap.set(panel, { y: 26, opacity: 0 });
-      if (actions) gsap.set(actions, { y: 18, opacity: 0 });
+      if (kicker) gsap.set(kicker, { y: 18, opacity: 0, filter: "blur(10px)" });
+      gsap.set(charWraps, { y: 34, opacity: 0, filter: "blur(10px)" });
+      if (panel) gsap.set(panel, { y: 26, opacity: 0, filter: "blur(10px)" });
+      if (actions) gsap.set(actions, { y: 18, opacity: 0, filter: "blur(10px)" });
 
       const tl = gsap.timeline({ defaults: { ease: MOTION_CONFIG.EASE.IN } });
       if (veil) tl.to(veil, { opacity: 0, duration: 0.55, ease: MOTION_CONFIG.EASE.IN_OUT }, 0);
       if (sceneLayer) tl.to(sceneLayer, { scale: 1, opacity: 1, duration: 0.75 }, 0.14);
       tl.to(sharedMotionState, { heroIntroExpand: 1, duration: 0.75 }, 0.14);
-      if (kicker) tl.to(kicker, { y: 0, opacity: 1, duration: 0.5 }, 0.38);
-      tl.to(charWraps, { y: 0, opacity: 1, duration: 0.55, stagger: 0.025 }, 0.45);
-      if (panel) tl.to(panel, { y: 0, opacity: 1, duration: 0.6 }, 0.55);
-      if (actions) tl.to(actions, { y: 0, opacity: 1, duration: 0.55, clearProps: "transform" }, 1.1);
+      if (kicker) {
+        tl.to(kicker, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, clearProps: "filter,transform" }, 0.38);
+      }
+      tl.to(charWraps, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, stagger: 0.025, clearProps: "filter,transform" }, 0.45);
+      if (panel) {
+        tl.to(panel, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, clearProps: "filter,transform" }, 0.55);
+      }
+      if (actions) {
+        tl.to(actions, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, clearProps: "filter,transform" }, 1.1);
+      }
     }, rootRef);
 
     // 2) Phản ứng từng ký tự tiêu đề theo khoảng cách chuột (tối đa 6 độ xoay)
@@ -123,7 +129,7 @@ export default function Hero() {
   // Typewriter mượt trong panel kem nổi bên phải
   useEffect(() => {
     const el = typedRef.current;
-    if (!el || isReducedMotion()) return undefined;
+    if (!el) return undefined;
 
     let timerId = 0;
     let phraseIdx = 0;

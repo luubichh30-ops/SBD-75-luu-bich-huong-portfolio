@@ -136,14 +136,14 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
     <section className="section works-section" id="works" aria-labelledby="works-heading">
       <div className="container">
         <div className="section-top-line">
-          <div>
+          <div data-reveal="left">
             <p className="section-tag mono">Bài tập &amp; Dự án động · Dữ liệu từ API</p>
             <h2 className="section-heading" id="works-heading">
               Khám phá sản phẩm thực hành
             </h2>
           </div>
 
-          <div className="works-controls">
+          <div className="works-controls" data-reveal="right" style={{ "--reveal-delay": "100ms" }}>
             <input
               type="search"
               className="works-search"
@@ -165,7 +165,7 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
           </div>
         </div>
 
-        <div className="works-filters works-filters-bar" role="tablist" aria-label="Lọc dự án theo nhóm">
+        <div className="works-filters works-filters-bar" role="tablist" aria-label="Lọc dự án theo nhóm" data-reveal="down" style={{ "--reveal-delay": "140ms" }}>
           {CATEGORIES.map((cat) => {
             const isSelected = activeCategory === cat;
             return (
@@ -249,10 +249,15 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
           <p className="mono works-empty">Không tìm thấy bài tập nào khớp từ khóa “{query}”.</p>
         ) : (
           <div className="works-grid">
-            {projects.map((work) => {
+            {projects.map((work, idx) => {
               const isActive = activeWork && activeWork.slug === work.slug;
               return (
-                <div className="work-card-slot" key={work.slug}>
+                <div
+                  className="work-card-slot"
+                  key={work.slug}
+                  data-reveal={idx % 2 === 0 ? "left" : "right"}
+                  style={{ "--reveal-delay": `${(idx % 4) * 90}ms` }}
+                >
                   <TiltCard className={`work-card work-theme-${work.theme}${isActive ? " is-selected" : ""}`}>
                     <TransitionLink href={`/du-an/${work.slug}`} className="work-visual-wrap work-visual-link">
                       <WorkVisual theme={work.theme} index={work.index} />
@@ -308,8 +313,8 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
         )}
 
         {activeWork ? (
-          <div className="work-spotlight" id="work-spotlight-panel" aria-live="polite">
-            <div className="work-spotlight-head">
+          <div className="work-spotlight" id="work-spotlight-panel" aria-live="polite" data-reveal="zoom">
+            <div className="work-spotlight-head" data-reveal="down" style={{ "--reveal-delay": "80ms" }}>
               <div>
                 <p className="section-tag mono">Góc nhìn quy trình · Bài tập {activeWork.index}</p>
                 <h3 className="work-spotlight-title">{activeWork.title}</h3>
@@ -324,11 +329,11 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
             </div>
 
             <div className="work-spotlight-grid">
-              <div className="spotlight-col">
+              <div className="spotlight-col" data-reveal="left" style={{ "--reveal-delay": "140ms" }}>
                 <p className="spotlight-label mono">Cách thực hiện</p>
                 <p className="spotlight-text">{activeWork.process}</p>
               </div>
-              <div className="spotlight-col">
+              <div className="spotlight-col" data-reveal="right" style={{ "--reveal-delay": "220ms" }}>
                 <p className="spotlight-label mono">Giá trị rút ra</p>
                 <p className="spotlight-text">{activeWork.outcome}</p>
               </div>

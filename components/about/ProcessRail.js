@@ -66,7 +66,7 @@ export default function ProcessRail() {
     <section className="section process-section" id="quy-trinh" aria-labelledby="process-heading">
       <div className="container">
         <div className="section-top-line">
-          <div>
+          <div data-reveal="left">
             <p className="section-tag mono">Phương pháp làm việc · Cảm hứng từ tư duy thiết kế hiện đại</p>
             <h2 className="section-heading" id="process-heading">
               Quy trình 4 bước thực hiện mỗi bài tập
@@ -85,6 +85,8 @@ export default function ProcessRail() {
                   role="tab"
                   aria-selected={isActive}
                   className={`process-tab${isActive ? " is-active" : ""}`}
+                  data-reveal="left"
+                  style={{ "--reveal-delay": `${idx * 75}ms` }}
                   onClick={() => setActiveIndex(idx)}
                 >
                   <span className="process-tab-num">{stage.step}</span>
@@ -98,29 +100,31 @@ export default function ProcessRail() {
             })}
           </div>
 
-          <div className="process-stage-wrap" aria-live="polite">
+          <div className="process-stage-wrap" aria-live="polite" data-reveal="right" style={{ "--reveal-delay": "120ms" }}>
             <TiltCard className="process-detail-card">
-              <div className="process-detail-head">
-                <span className="process-big-step">{current.step}</span>
-                <span className="pill-tag pill-tag-dark mono">{current.timeframe}</span>
+              <div key={current.step} data-reveal="blur">
+                <div className="process-detail-head">
+                  <span className="process-big-step">{current.step}</span>
+                  <span className="pill-tag pill-tag-dark mono">{current.timeframe}</span>
+                </div>
+
+                <h3 className="process-detail-title">{current.title}</h3>
+                <p className="process-detail-summary">{current.summary}</p>
+
+                <div className="process-deliverables">
+                  <p className="process-deliv-label mono">Đầu ra cụ thể</p>
+                  <ul className="process-deliv-list">
+                    {current.deliverables.map((item) => (
+                      <li key={item} className="process-deliv-item">
+                        <span className="process-deliv-dot" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <blockquote className="process-quote">“{current.quote}”</blockquote>
               </div>
-
-              <h3 className="process-detail-title">{current.title}</h3>
-              <p className="process-detail-summary">{current.summary}</p>
-
-              <div className="process-deliverables">
-                <p className="process-deliv-label mono">Đầu ra cụ thể</p>
-                <ul className="process-deliv-list">
-                  {current.deliverables.map((item) => (
-                    <li key={item} className="process-deliv-item">
-                      <span className="process-deliv-dot" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <blockquote className="process-quote">“{current.quote}”</blockquote>
             </TiltCard>
           </div>
         </div>

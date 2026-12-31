@@ -12,7 +12,9 @@ export default function TiltCard({
   children,
   className = "",
   maxDeg = MOTION_CONFIG.TILT.MAX_DEG,
-  draggable3D = false
+  draggable3D = false,
+  reveal = "",
+  revealDelay = 0
 }) {
   const hostRef = useRef(null);
   const surfaceRef = useRef(null);
@@ -146,7 +148,13 @@ export default function TiltCard({
   }, [maxDeg, draggable3D]);
 
   return (
-    <div ref={hostRef} data-tilt className="tilt-host">
+    <div
+      ref={hostRef}
+      data-tilt
+      className="tilt-host"
+      data-reveal={reveal || undefined}
+      style={revealDelay ? { "--reveal-delay": `${revealDelay}ms` } : undefined}
+    >
       <div ref={surfaceRef} className={`tilt-surface ${className}`.trim()}>
         <div ref={fxLayerRef} className="tilt-fx-clip" aria-hidden="true">
           <span className="tilt-sheen" />

@@ -39,7 +39,7 @@ export default function JourneyTimeline() {
     <section className="section journey-section" id="hanh-trinh" aria-labelledby="journey-heading">
       <div className="container">
         <div className="section-top-line">
-          <div>
+          <div data-reveal="down">
             <p className="section-tag mono">Học vấn &amp; Quá trình trưởng thành</p>
             <h2 className="section-heading" id="journey-heading">
               Hành trình tại Nhân văn – Đại học Quốc gia Hà Nội
@@ -49,7 +49,7 @@ export default function JourneyTimeline() {
 
         <div className="journey-grid">
           <div className="journey-sticky">
-            <TiltCard className="journey-summary-card">
+            <TiltCard className="journey-summary-card" reveal="left">
               <div className="journey-crest mono" aria-hidden="true">
                 USSH · VNU
               </div>
@@ -81,7 +81,12 @@ export default function JourneyTimeline() {
 
           <ol className="timeline-cards">
             {MILESTONES.map((item, idx) => (
-              <li className="timeline-card-wrap" key={item.title} data-about-reveal>
+              <li
+                className="timeline-card-wrap"
+                key={item.title}
+                data-reveal={idx % 2 === 0 ? "right" : "up"}
+                style={{ "--reveal-delay": `${idx * 85}ms` }}
+              >
                 <TiltCard className="timeline-card">
                   <div className="timeline-card-top">
                     <span className="pill-tag mono">{item.badge}</span>
