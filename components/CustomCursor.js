@@ -121,12 +121,15 @@ export default function CustomCursor() {
     let ry = ty;
     let lastSparkleX = tx;
     let lastSparkleY = ty;
+    let lastMoveAt = performance.now();
+    let lastIdleEmitAt = 0;
+    let isPointerInside = false;
     let hasMoved = false;
     let rafId = 0;
 
     const spawnSparkle = (x, y, burst = false) => {
       if (!sparkleTrail && !burst) return;
-      if (trailLayer.childElementCount > 45) return;
+      if (trailLayer.childElementCount > 55) return;
       const el = document.createElement("span");
       el.className = burst ? "cursor-sparkle is-burst" : "cursor-sparkle";
       el.style.left = `${x.toFixed(1)}px`;
@@ -143,10 +146,33 @@ export default function CustomCursor() {
       trailLayer.appendChild(el);
     };
 
+    const spawnIdleMote = (x, y) => {
+      if (trailLayer.childElementCount > 55) return;
+      const isFirefly = Math.random() < 0.45;
+      const el = document.createElement("span");
+      el.className = isFirefly ? "cursor-idle-firefly" : "cursor-idle-dust";
+      const spawnAngle = Math.random() * Math.PI * 2;
+      const spawnRadius = 12 + Math.random() * 34;
+      const sx = x + Math.cos(spawnAngle) * spawnRadius;
+      const sy = y + Math.sin(spawnAngle) * spawnRadius;
+      el.style.left = `${sx.toFixed(1)}px`;
+      el.style.top = `${sy.toFixed(1)}px`;
+      const sz = isFirefly ? 4 + Math.random() * 4 : 2.5 + Math.random() * 3.5;
+      el.style.width = `${sz.toFixed(1)}px`;
+      el.style.height = `${sz.toFixed(1)}px`;
+      el.style.setProperty("--ix", `${((Math.random() - 0.5) * 26).toFixed(1)}px`);
+      el.style.setProperty("--iy", `${(-12 - Math.random() * 24).toFixed(1)}px`);
+      el.style.setProperty("--idur", `${(1.5 + Math.random() * 1.1).toFixed(2)}s`);
+      el.addEventListener("animationend", () => el.remove(), { once: true });
+      trailLayer.appendChild(el);
+    };
+
     const onMove = (event) => {
       if (event.pointerType === "touch") return;
       tx = event.clientX;
       ty = event.clientY;
+      lastMoveAt = performance.now();
+      isPointerInside = true;
       if (!hasMoved) {
         dx = rx = tx;
         dy = ry = ty;
@@ -184,7 +210,10 @@ export default function CustomCursor() {
     };
 
     const onUp = () => root.classList.remove("is-pressed");
-    const onLeave = () => root.classList.remove("is-visible", "is-hover", "is-pressed", "is-input");
+    const onLeave = () => {
+      isPointerInside = false;
+      root.classList.remove("is-visible", "is-hover", "is-pressed", "is-input");
+    };
 
     window.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerover", onOver, { passive: true });
@@ -193,7 +222,7 @@ export default function CustomCursor() {
     document.documentElement.addEventListener("mouseleave", onLeave);
     window.addEventListener("blur", onLeave);
 
-    const loop = () => {
+    const loop = (now) => {
       if (!document.hidden && hasMoved) {
         dx += (tx - dx) * 0.45;
         dy += (ty - dy) * 0.45;
@@ -201,6 +230,11 @@ export default function CustomCursor() {
         ry += (ty - ry) * 0.16;
         dot.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
         ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
+
+        if (sparkleTrail && isPointerInside && now - lastMoveAt > 260 && now - lastIdleEmitAt > 170) {
+          lastIdleEmitAt = now;
+          spawnIdleMote(tx, ty);
+        }
       }
       rafId = window.requestAnimationFrame(loop);
     };

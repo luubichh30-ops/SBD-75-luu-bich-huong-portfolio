@@ -277,6 +277,45 @@ a {
   animation: cursorSparkleBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+.cursor-idle-firefly,
+.cursor-idle-dust {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: cursorIdleDrift var(--idur, 1.8s) ease-in-out forwards;
+}
+
+.cursor-idle-firefly {
+  background: radial-gradient(circle, #fff8d6 0%, #fbbf24 45%, var(--cursor-color) 100%);
+  box-shadow: 0 0 10px 2px rgba(251, 191, 36, 0.72), 0 0 18px var(--cursor-glow);
+}
+
+.cursor-idle-dust {
+  background-color: #ffffff;
+  box-shadow: 0 0 7px rgba(255, 255, 255, 0.9), 0 0 10px rgba(244, 115, 15, 0.28);
+}
+
+@keyframes cursorIdleDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.35);
+  }
+  25% {
+    opacity: 0.95;
+    transform: translate3d(calc(var(--ix, 0px) * 0.3), calc(var(--iy, -16px) * 0.3), 0) scale(1.1);
+  }
+  65% {
+    opacity: 0.65;
+    transform: translate3d(calc(var(--ix, 0px) * 0.75), calc(var(--iy, -16px) * 0.75), 0) scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--ix, 0px), var(--iy, -16px), 0) scale(0.2);
+  }
+}
+
 @keyframes cursorSparkleFloat {
   0% {
     opacity: 0.95;
