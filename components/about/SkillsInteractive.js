@@ -38,7 +38,7 @@ const SKILL_GROUPS = [
         name: "Không gian làm việc & Lưu trữ đám mây",
         level: 0.9,
         tag: "Hằng ngày",
-        detail: "Tổ chức thư mục Google Workspace, Notion và GitHub Pages khoa học để chia sẻ tài liệu chỉ bằng một liên kết."
+        detail: "Tổ chức thư mục Google Workspace, Notion và triển khai web lên Netlify (netlify.app) khoa học để chia sẻ tài liệu chỉ bằng một liên kết."
       },
       {
         name: "Trình bày trực quan & Web tĩnh",

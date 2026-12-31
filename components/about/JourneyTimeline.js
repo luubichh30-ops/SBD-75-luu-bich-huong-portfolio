@@ -23,7 +23,7 @@ const MILESTONES = [
     badge: "Công nghệ số",
     title: "Chinh phục học phần Nhập môn Công nghệ số và ứng dụng Trí tuệ nhân tạo & xây dựng Portfolio",
     org: "Ứng dụng công cụ số vào học tập",
-    desc: "Thực hành tổ chức thông tin số, an toàn trực tuyến, trực quan hóa dữ liệu và triển khai website tĩnh trên GitHub Pages để lưu trữ toàn bộ hành trình học tập."
+    desc: "Thực hành tổ chức thông tin số, an toàn trực tuyến, trực quan hóa dữ liệu và triển khai website động trên Netlify (netlify.app) để lưu trữ toàn bộ hành trình học tập."
   },
   {
     period: "Định hướng tiếp theo",

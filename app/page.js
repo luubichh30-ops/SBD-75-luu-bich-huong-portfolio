@@ -54,7 +54,7 @@ export default function HomePage() {
             <div className="editorial-col" data-reveal="right" style={{ "--reveal-delay": "260ms" }}>
               <h3 className="col-title">Chia sẻ &amp; Kết nối</h3>
               <p className="col-text">
-                Toàn bộ trang xuất tĩnh gọn nhẹ trên GitHub Pages, giúp giảng viên và bạn bè theo dõi tiến trình học tập dễ dàng.
+                Toàn bộ website động triển khai gọn nhẹ trên Netlify (netlify.app), giúp giảng viên và bạn bè theo dõi tiến trình học tập dễ dàng.
               </p>
             </div>
           </div>

@@ -48,7 +48,7 @@ const STAGES = [
     timeframe: "Giai đoạn 4",
     title: "Kiểm định, Chia sẻ & Rút kinh nghiệm",
     summary:
-      "Rà soát lỗi chính tả, độ tương phản, đường dẫn và tốc độ tải; xuất bản lên GitHub Pages để chia sẻ thuận tiện và ghi nhận góp ý để nâng cấp ở các bài tiếp theo.",
+      "Rà soát lỗi chính tả, độ tương phản, đường dẫn và tốc độ tải; xuất bản lên Netlify (netlify.app) để chia sẻ thuận tiện và ghi nhận góp ý để nâng cấp ở các bài tiếp theo.",
     deliverables: [
       "Kiểm tra hiển thị đa màn hình & không lỗi liên kết",
       "Lưu trữ tập trung trên Portfolio Kỹ thuật số",
