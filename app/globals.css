@@ -961,10 +961,11 @@ a {
   position: relative;
   z-index: 3;
   width: 100%;
+  max-width: var(--container-max);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(340px, 470px);
-  gap: clamp(1.25rem, 2.2vw, 2rem);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 410px);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
   align-items: end;
 }
 
