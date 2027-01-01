@@ -54,33 +54,19 @@ export default function HomePage() {
             </div>
 
             <TiltCard className="about-sparkle-stage" reveal="zoom" revealDelay={160}>
-              <div className="sparkle-stage-inner">
-                <span className="sparkle-blob sparkle-blob-pink" aria-hidden="true" />
-                <span className="sparkle-blob sparkle-blob-gold" aria-hidden="true" />
-                <span className="sparkle-blob sparkle-blob-mint" aria-hidden="true" />
-
-                {/* Các ngôi sao blink blink nhiều màu sắc */}
+              <div className="sparkle-photo-frame">
+                <img
+                  src="/images/huong-sparkle-avatar.jpg"
+                  alt="Lưu Bích Hương"
+                  className="sparkle-photo-full"
+                />
                 <span className="cute-star cute-star-1" aria-hidden="true">✦</span>
                 <span className="cute-star cute-star-2" aria-hidden="true">✦</span>
-                <span className="cute-star cute-star-3" aria-hidden="true">✦</span>
                 <span className="cute-star cute-star-4" aria-hidden="true">✦</span>
-                <span className="cute-star cute-star-5" aria-hidden="true">★</span>
 
-                {/* Avatar chân dung trong vòng tròn lấp lánh trung tâm */}
-                <div className="sparkle-mascot">
-                  <div className="sparkle-avatar-ring">
-                    <img
-                      src="/images/huong-sparkle-avatar.jpg"
-                      alt="Lưu Bích Hương"
-                      className="sparkle-avatar-img"
-                    />
-                  </div>
-                </div>
-
-                <div className="sparkle-chips">
+                <div className="sparkle-chips sparkle-chips-overlay">
                   <span className="sparkle-chip chip-pink">💖 _lbhuong_ · SBD 75</span>
                   <span className="sparkle-chip chip-orange">✨ Khoa học quản lý</span>
-                  <span className="sparkle-chip chip-mint">🌸 Sáng tạo số 2026</span>
                 </div>
               </div>
             </TiltCard>
