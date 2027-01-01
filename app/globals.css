@@ -2403,7 +2403,8 @@ a {
     linear-gradient(155deg, #f7781c 0%, #df4b0e 60%, #b8370b 100%);
 }
 
-.portrait-bg-svg {
+.portrait-bg-svg,
+.portrait-photo-full {
   display: block;
   width: 100%;
   height: auto;
@@ -2411,8 +2412,16 @@ a {
   transition: transform var(--dur-med) var(--ease-out);
 }
 
-.about-portrait-card.is-tilting .portrait-bg-svg {
-  transform: translateZ(28px) scale(1.03);
+.portrait-photo-full {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: inherit;
+}
+
+.about-portrait-card.is-tilting .portrait-bg-svg,
+.about-portrait-card.is-tilting .portrait-photo-full {
+  transform: translateZ(24px) scale(1.03);
 }
 
 .sticker-3d {

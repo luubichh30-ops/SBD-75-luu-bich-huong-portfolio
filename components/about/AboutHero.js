@@ -49,44 +49,15 @@ export default function AboutHero() {
           <div className="about-portrait-stage" data-reveal="zoom" style={{ "--reveal-delay": "140ms" }}>
             <TiltCard className="about-portrait-card" maxDeg={18} draggable3D>
               <div className="portrait-canvas">
-                {/* Lớp họa tiết kiến trúc nền */}
-                <svg className="portrait-bg-svg" viewBox="0 0 360 440" fill="none" aria-hidden="true">
-                  <circle cx="180" cy="186" r="126" stroke="#fffaf5" strokeOpacity="0.24" strokeWidth="1.5" strokeDasharray="6 6" />
-                  <circle cx="180" cy="186" r="88" fill="#0e0e0e" fillOpacity="0.18" stroke="#fffaf5" strokeOpacity="0.45" strokeWidth="1.5" />
-                  <polygon points="180,74 268,125 268,227 180,278 92,227 92,125" stroke="#fffaf5" strokeOpacity="0.55" strokeWidth="1.5" />
-                  {/* Chữ viết tắt biên tập nổi bật */}
-                  <text
-                    x="180"
-                    y="198"
-                    textAnchor="middle"
-                    fill="#fffaf5"
-                    fontSize="58"
-                    fontWeight="800"
-                    letterSpacing="-3"
-                    fontFamily="sans-serif"
-                  >
-                    BH
-                  </text>
-                  <text
-                    x="180"
-                    y="232"
-                    textAnchor="middle"
-                    fill="#1d0902"
-                    fontSize="12"
-                    fontWeight="700"
-                    letterSpacing="2"
-                    fontFamily="monospace"
-                  >
-                    KHOA HỌC QUẢN LÝ
-                  </text>
-                </svg>
+                <img
+                  src="/images/huong-about-card.jpg"
+                  alt="Chân dung Lưu Bích Hương"
+                  className="portrait-photo-full"
+                />
 
                 {/* Hình dán 3D nổi ở các tầng translateZ khác nhau */}
                 <span className="sticker-3d sticker-top-left mono" aria-hidden="true">
                   ✦ USSH · VNU
-                </span>
-                <span className="sticker-3d sticker-mid-right mono" aria-hidden="true">
-                  Quản trị &amp; Số hóa
                 </span>
                 <span className="sticker-3d sticker-bottom-left" aria-hidden="true">
                   <span className="status-dot" />
