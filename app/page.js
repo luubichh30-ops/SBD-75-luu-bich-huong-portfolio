@@ -168,9 +168,9 @@ export default function HomePage() {
       {/* Sổ lưu bút tương tác lưu thật trên server */}
       <GuestbookSection />
 
-      {/* Section Mục tiêu Portfolio: Dải cam vermilion bo góc + mờ đến rõ */}
+      {/* Section Mục tiêu Portfolio: Dải cam vermilion bo góc + ảnh tách nền góc phải */}
       <section className="band-section" id="muc-tieu-portfolio" aria-labelledby="portfolio-heading">
-        <div className="band-card" data-reveal="zoom">
+        <div className="band-card band-card-with-portrait" data-reveal="zoom">
           <div className="band-inner">
             <p className="band-tag mono" data-reveal="down" style={{ "--reveal-delay": "80ms" }}>Mục tiêu Portfolio</p>
             <h2 className="band-statement" id="portfolio-heading" data-reveal="blur" style={{ "--reveal-delay": "160ms" }}>
@@ -185,6 +185,14 @@ export default function HomePage() {
                 Đọc trang giới thiệu
               </TransitionLink>
             </div>
+          </div>
+
+          <div className="band-portrait-right" data-reveal="right" style={{ "--reveal-delay": "180ms" }}>
+            <img
+              src="/images/huong-wink-cutout.png"
+              alt="Lưu Bích Hương"
+              className="band-portrait-img"
+            />
           </div>
         </div>
       </section>

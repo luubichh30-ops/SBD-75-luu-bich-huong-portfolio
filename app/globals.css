@@ -1946,11 +1946,56 @@ a {
 }
 
 .band-card {
+  position: relative;
   border-radius: var(--r-lg);
   overflow: hidden;
   padding: clamp(4rem, 8.5vw, 7rem) clamp(1.5rem, 4.5vw, 4rem);
   background: linear-gradient(135deg, #ff6d3d 0%, var(--accent-band) 100%);
   color: var(--ink);
+}
+
+.band-card-with-portrait .band-inner {
+  position: relative;
+  z-index: 2;
+  padding-right: clamp(0px, 34%, 420px);
+}
+
+.band-portrait-right {
+  position: absolute;
+  right: clamp(0.75rem, 3vw, 2.75rem);
+  bottom: 0;
+  z-index: 1;
+  height: clamp(320px, 90%, 490px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.band-portrait-img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: bottom right;
+}
+
+@media (max-width: 860px) {
+  .band-card-with-portrait {
+    padding-bottom: 0;
+  }
+
+  .band-card-with-portrait .band-inner {
+    padding-right: 0;
+  }
+
+  .band-portrait-right {
+    position: static;
+    height: 245px;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
 }
 
 .band-inner {
