@@ -32,12 +32,26 @@ export default function HomePage() {
           </div>
 
           <div className="about-statement-grid">
-            <h2 className="statement-heading" id="intro-heading" data-reveal="blur" style={{ "--reveal-delay": "120ms" }}>
-              Mình là Lưu Bích Hương, sinh viên ngành Khoa học quản lý tại Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội.{" "}
-              <span className="tone-muted">
-                Yêu thích tư duy tổ chức mạch lạc, sáng tạo nội dung số và cách công nghệ nâng tầm hiệu quả quản trị mỗi ngày.
-              </span>
-            </h2>
+            <div className="statement-box" data-reveal="blur" style={{ "--reveal-delay": "120ms" }}>
+              {/* Các sticker & hình dán đáng yêu bao quanh khung chữ */}
+              <span className="intro-sticker intro-sticker-tl" aria-hidden="true">🌷 Chào cậu!</span>
+              <span className="intro-sticker intro-sticker-tr" aria-hidden="true">✨ SBD 75</span>
+              <span className="intro-sticker intro-sticker-bl" aria-hidden="true">🎀 _lbhuong_</span>
+              <span className="intro-sticker intro-sticker-br" aria-hidden="true">☁️ Nhân văn</span>
+
+              <h2 className="statement-heading" id="intro-heading">
+                Mình là{" "}
+                <span className="intro-highlight intro-hl-orange">Lưu Bích Hương</span>, sinh viên ngành{" "}
+                <span className="intro-highlight intro-hl-pink">Khoa học quản lý</span> tại{" "}
+                <span className="intro-highlight intro-hl-gold">
+                  Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội
+                </span>
+                .{" "}
+                <span className="tone-muted">
+                  Yêu thích tư duy tổ chức mạch lạc, sáng tạo nội dung số và cách công nghệ nâng tầm hiệu quả quản trị mỗi ngày.
+                </span>
+              </h2>
+            </div>
 
             <TiltCard className="about-sparkle-stage" reveal="zoom" revealDelay={160}>
               <div className="sparkle-stage-inner">
