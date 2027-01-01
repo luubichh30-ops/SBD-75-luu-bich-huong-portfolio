@@ -189,7 +189,7 @@ export default function HomePage() {
 
           <div className="band-portrait-right" data-reveal="right" style={{ "--reveal-delay": "180ms" }}>
             <img
-              src="/images/huong-wink-cutout.png"
+              src="/images/huong-point-cutout.png"
               alt="Lưu Bích Hương"
               className="band-portrait-img"
             />
