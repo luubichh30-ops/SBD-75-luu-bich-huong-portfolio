@@ -188,19 +188,29 @@ export default function Hero() {
         <div className="hero-intro-veil" aria-hidden="true" />
         <HeroScene />
 
+        {/* Chữ khổng lồ ở nền phía sau chân dung giống phong cách Editorial Studio */}
+        <h1 className="hero-title hero-title-backdrop" id="hero-title" aria-label={TITLE}>
+          {Array.from(TITLE).map((ch, idx) => (
+            <span className="hero-char-wrap" key={`${ch}-${idx}`} aria-hidden="true">
+              <span className={ch === "." ? "hero-char hero-title-dot" : "hero-char"}>
+                {ch}
+              </span>
+            </span>
+          ))}
+        </h1>
+
+        {/* Ảnh chân dung tách nền đứng chính giữa khung cam, đè lên chữ nền */}
+        <div className="hero-portrait-center">
+          <img
+            src="/images/huong-cutout.png"
+            alt="Chân dung Lưu Bích Hương"
+            className="hero-portrait-cutout"
+          />
+        </div>
+
         <div className="hero-grid">
           <div className="hero-main">
             <p className="hero-kicker mono">Nhập môn Công nghệ số và ứng dụng Trí tuệ nhân tạo · 2026</p>
-
-            <h1 className="hero-title" id="hero-title" aria-label={TITLE}>
-              {Array.from(TITLE).map((ch, idx) => (
-                <span className="hero-char-wrap" key={`${ch}-${idx}`} aria-hidden="true">
-                  <span className={ch === "." ? "hero-char hero-title-dot" : "hero-char"}>
-                    {ch}
-                  </span>
-                </span>
-              ))}
-            </h1>
 
             <div className="hero-actions">
               <MagneticLink className="btn-pill btn-pill-white" href="#works">
@@ -210,19 +220,6 @@ export default function Hero() {
               <TransitionLink className="hero-text-link" href="#gioi-thieu">
                 Đọc giới thiệu
               </TransitionLink>
-            </div>
-          </div>
-
-          <div className="hero-portrait-center">
-            <div className="hero-portrait-frame">
-              <img
-                src="/images/huong-hero.jpg"
-                alt="Chân dung Lưu Bích Hương"
-                className="hero-portrait-img"
-              />
-              <span className="hero-portrait-chip mono" aria-hidden="true">
-                ✨ Lưu Bích Hương · SBD 75
-              </span>
             </div>
           </div>
 
