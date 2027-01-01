@@ -1957,15 +1957,21 @@ a {
 .band-card-with-portrait .band-inner {
   position: relative;
   z-index: 2;
-  padding-right: clamp(0px, 34%, 420px);
+  padding-right: clamp(0px, 28%, 360px);
+}
+
+.band-card-with-portrait .band-statement {
+  max-width: 28ch;
+  letter-spacing: -0.01em;
+  line-height: 1.14;
 }
 
 .band-portrait-right {
   position: absolute;
-  right: clamp(0.75rem, 3vw, 2.75rem);
+  right: clamp(1rem, 4.5vw, 4.5rem);
   bottom: 0;
   z-index: 1;
-  height: clamp(320px, 90%, 490px);
+  height: clamp(390px, 98%, 580px);
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
