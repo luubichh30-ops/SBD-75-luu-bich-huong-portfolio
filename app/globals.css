@@ -3905,13 +3905,12 @@ html.reveal-ready [data-reveal].is-settled {
   .next-project-bar,
   .work-tool-chip {
     transition:
-      scale 0.24s var(--ease-out),
-      transform 0.24s var(--ease-out),
-      background-color 0.24s var(--ease-out),
-      color 0.24s var(--ease-out),
-      border-color 0.24s var(--ease-out),
-      box-shadow 0.24s var(--ease-out),
-      opacity 0.24s var(--ease-out);
+      scale 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      opacity 0.2s var(--ease-out);
   }
 
   /* Nút CTA: phóng to + đổi màu khi hover */

@@ -50,8 +50,17 @@ export default function MagneticLink({ href, className = "button", children, ...
     let offsetX = 0;
     let offsetY = 0;
     let active = false;
+    let cachedRect = null;
+    let rafId = 0;
+    let lastClientX = 0;
+    let lastClientY = 0;
 
     const reset = () => {
+      cachedRect = null;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
       if (!active) return;
       active = false;
       offsetX = 0;
@@ -62,51 +71,56 @@ export default function MagneticLink({ href, className = "button", children, ...
       iyTo(0);
     };
 
-    const onMove = (event) => {
-      const rect = host.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const baseLeft = rect.left - offsetX;
-      const baseTop = rect.top - offsetY;
-      const nx = Math.max(baseLeft, Math.min(event.clientX, baseLeft + rect.width));
-      const ny = Math.max(baseTop, Math.min(event.clientY, baseTop + rect.height));
-      const dist = Math.hypot(event.clientX - nx, event.clientY - ny);
+    const onEnter = () => {
+      const r = host.getBoundingClientRect();
+      cachedRect = {
+        left: r.left - offsetX,
+        top: r.top - offsetY,
+        width: r.width,
+        height: r.height
+      };
+    };
 
-      if (dist <= RADIUS_PX) {
-        const dx = event.clientX - (baseLeft + rect.width * 0.5);
-        const dy = event.clientY - (baseTop + rect.height * 0.5);
-        const pull = 1 - dist / RADIUS_PX;
-        let sx =
-          Math.max(-1, Math.min(1, dx / (rect.width * 0.5 + RADIUS_PX * 0.5))) *
-          MAX_SHIFT_PX *
-          (0.45 + 0.55 * pull);
-        let sy =
-          Math.max(-1, Math.min(1, dy / (rect.height * 0.5 + RADIUS_PX * 0.5))) *
-          MAX_SHIFT_PX *
-          (0.45 + 0.55 * pull);
-        const mag = Math.hypot(sx, sy);
-        if (mag > MAX_SHIFT_PX) {
-          sx = (sx / mag) * MAX_SHIFT_PX;
-          sy = (sy / mag) * MAX_SHIFT_PX;
-        }
-        active = true;
-        offsetX = sx;
-        offsetY = sy;
-        xTo(sx);
-        yTo(sy);
-        ixTo(sx * INNER_FACTOR);
-        iyTo(sy * INNER_FACTOR);
-      } else {
-        reset();
+    const updateMagnetic = () => {
+      rafId = 0;
+      if (!cachedRect || !cachedRect.width || !cachedRect.height) return;
+      const dx = lastClientX - (cachedRect.left + cachedRect.width * 0.5);
+      const dy = lastClientY - (cachedRect.top + cachedRect.height * 0.5);
+      let sx = Math.max(-1, Math.min(1, dx / (cachedRect.width * 0.5 + RADIUS_PX * 0.5))) * MAX_SHIFT_PX;
+      let sy = Math.max(-1, Math.min(1, dy / (cachedRect.height * 0.5 + RADIUS_PX * 0.5))) * MAX_SHIFT_PX;
+      const mag = Math.hypot(sx, sy);
+      if (mag > MAX_SHIFT_PX) {
+        sx = (sx / mag) * MAX_SHIFT_PX;
+        sy = (sy / mag) * MAX_SHIFT_PX;
+      }
+      active = true;
+      offsetX = sx;
+      offsetY = sy;
+      xTo(sx);
+      yTo(sy);
+      ixTo(sx * INNER_FACTOR);
+      iyTo(sy * INNER_FACTOR);
+    };
+
+    const onMove = (event) => {
+      if (!cachedRect) onEnter();
+      lastClientX = event.clientX;
+      lastClientY = event.clientY;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateMagnetic);
       }
     };
 
-    window.addEventListener("pointermove", onMove, { passive: true });
-    document.documentElement.addEventListener("mouseleave", reset);
+    host.addEventListener("pointerenter", onEnter, { passive: true });
+    host.addEventListener("pointermove", onMove, { passive: true });
+    host.addEventListener("pointerleave", reset, { passive: true });
 
     return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
       host.removeEventListener("pointerdown", onDown);
-      window.removeEventListener("pointermove", onMove);
-      document.documentElement.removeEventListener("mouseleave", reset);
+      host.removeEventListener("pointerenter", onEnter);
+      host.removeEventListener("pointermove", onMove);
+      host.removeEventListener("pointerleave", reset);
       gsap.set([host, inner], { clearProps: "transform" });
     };
   }, []);

@@ -33,6 +33,9 @@ export default function TiltCard({
     let baseRotY = 0;
     let curRotX = 0;
     let curRotY = 0;
+    let cachedRect = null;
+    let moveRafId = 0;
+    let pendingEvent = null;
 
     const applyTransform = (rx, ry, tz) => {
       curRotX = rx;
@@ -40,9 +43,13 @@ export default function TiltCard({
       surface.style.transform = `perspective(1000px) translate3d(0, 0, ${tz}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
     };
 
+    const onEnter = () => {
+      cachedRect = host.getBoundingClientRect();
+    };
+
     const spawnRipple = (clientX, clientY) => {
       if (!fxLayer) return;
-      const rect = surface.getBoundingClientRect();
+      const rect = cachedRect || surface.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const size = Math.ceil(Math.max(rect.width, rect.height) * 2.05);
       const wave = document.createElement("span");
@@ -58,6 +65,7 @@ export default function TiltCard({
 
     const onDown = (event) => {
       if (event.button !== 0) return;
+      cachedRect = host.getBoundingClientRect();
       spawnRipple(event.clientX, event.clientY);
 
       if (draggable3D) {
@@ -77,8 +85,11 @@ export default function TiltCard({
       }
     };
 
-    const onMove = (event) => {
-      const rect = host.getBoundingClientRect();
+    const flushMove = () => {
+      moveRafId = 0;
+      const event = pendingEvent;
+      if (!event) return;
+      const rect = cachedRect || host.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
 
       const lx = event.clientX - rect.left;
@@ -104,6 +115,17 @@ export default function TiltCard({
       applyTransform(rx, ry, MOTION_CONFIG.TILT.LIFT_Z_PX);
     };
 
+    const onMove = (event) => {
+      pendingEvent = {
+        clientX: event.clientX,
+        clientY: event.clientY,
+        pointerType: event.pointerType
+      };
+      if (!moveRafId) {
+        moveRafId = window.requestAnimationFrame(flushMove);
+      }
+    };
+
     const onUp = (event) => {
       if (!dragging) return;
       dragging = false;
@@ -118,6 +140,11 @@ export default function TiltCard({
     };
 
     const onLeave = () => {
+      cachedRect = null;
+      if (moveRafId) {
+        window.cancelAnimationFrame(moveRafId);
+        moveRafId = 0;
+      }
       if (dragging) return;
       surface.classList.remove("is-tilting");
       applyTransform(0, 0, 0);
@@ -126,6 +153,7 @@ export default function TiltCard({
     const onTouchStart = () => surface.classList.add("is-pressed");
     const onTouchEnd = () => surface.classList.remove("is-pressed");
 
+    host.addEventListener("pointerenter", onEnter, { passive: true });
     host.addEventListener("pointerdown", onDown);
     host.addEventListener("pointermove", onMove, { passive: true });
     host.addEventListener("pointerup", onUp);
@@ -136,6 +164,8 @@ export default function TiltCard({
     host.addEventListener("touchcancel", onTouchEnd, { passive: true });
 
     return () => {
+      if (moveRafId) window.cancelAnimationFrame(moveRafId);
+      host.removeEventListener("pointerenter", onEnter);
       host.removeEventListener("pointerdown", onDown);
       host.removeEventListener("pointermove", onMove);
       host.removeEventListener("pointerup", onUp);
