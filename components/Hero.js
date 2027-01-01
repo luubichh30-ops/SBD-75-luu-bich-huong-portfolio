@@ -8,7 +8,7 @@ import HeroScene from "./HeroScene";
 import MagneticLink from "./MagneticLink";
 import TransitionLink from "./TransitionLink";
 
-const TITLE = "Portfolio.";
+const TITLE = "Bích Hương";
 const PHRASES = [
   "Xin chào, mình là Lưu Bích Hương — sinh viên ngành Khoa học quản lý tại Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội.",
   "Lưu trữ bài tập, tư duy quản trị và hành trình khám phá môn Nhập môn Công nghệ số và ứng dụng Trí tuệ nhân tạo."
