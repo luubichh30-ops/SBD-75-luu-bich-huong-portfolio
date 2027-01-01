@@ -25,22 +25,6 @@ export default function ScrollReveal() {
         });
       }
 
-      // Chuyển màu nền nhẹ giữa các section (chỉ animate opacity)
-      const bindTint = (sectionId, tintId, peak) => {
-        const sec = document.getElementById(sectionId);
-        const tint = document.getElementById(tintId);
-        if (!sec || !tint) return;
-        gsap
-          .timeline({
-            scrollTrigger: { trigger: sec, start: "top 85%", end: "bottom 20%", scrub: true }
-          })
-          .fromTo(tint, { opacity: 0 }, { opacity: peak, ease: "none", duration: 0.45 })
-          .to(tint, { opacity: 0, ease: "none", duration: 0.55 });
-      };
-      bindTint("gioi-thieu", "bg-tint-about", 0.9);
-      bindTint("muc-tieu", "bg-tint-goals", 0.92);
-      bindTint("muc-tieu-portfolio", "bg-tint-closing", 0.85);
-
       // 1) Khối trang trí mục Giới thiệu xoay liên tục theo tiến trình cuộn
       const ornament = document.getElementById("about-ornament");
       if (ornament) {

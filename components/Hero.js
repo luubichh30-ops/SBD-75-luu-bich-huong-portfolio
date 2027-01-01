@@ -65,9 +65,14 @@ export default function Hero() {
     const chars = Array.from(root.querySelectorAll(".hero-char"));
     const { REACT_RADIUS_PX, MAX_ROTATE_DEG, MAX_SHIFT_PX } = MOTION_CONFIG.HERO_CHAR;
 
-    const onMove = (event) => {
-      const mx = event.clientX;
-      const my = event.clientY;
+    let charRafId = 0;
+    let lastMx = 0;
+    let lastMy = 0;
+
+    const applyCharTilt = () => {
+      charRafId = 0;
+      const mx = lastMx;
+      const my = lastMy;
       for (let i = 0; i < chars.length; i += 1) {
         const rect = wraps[i].getBoundingClientRect();
         const cx = rect.left + rect.width * 0.5;
@@ -105,7 +110,19 @@ export default function Hero() {
       }
     };
 
+    const onMove = (event) => {
+      lastMx = event.clientX;
+      lastMy = event.clientY;
+      if (!charRafId) {
+        charRafId = window.requestAnimationFrame(applyCharTilt);
+      }
+    };
+
     const onLeave = () => {
+      if (charRafId) {
+        window.cancelAnimationFrame(charRafId);
+        charRafId = 0;
+      }
       gsap.to(chars, {
         x: 0,
         y: 0,
@@ -120,6 +137,7 @@ export default function Hero() {
     root.addEventListener("pointerleave", onLeave);
 
     return () => {
+      if (charRafId) window.cancelAnimationFrame(charRafId);
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerleave", onLeave);
       ctx.revert();

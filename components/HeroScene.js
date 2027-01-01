@@ -31,7 +31,7 @@ function startThreeHero(THREE, host) {
     renderer = new THREE.WebGLRenderer({
       canvas,
       alpha: true,
-      antialias: !isMobile,
+      antialias: false,
       powerPreference: "high-performance"
     });
   } catch {
@@ -164,10 +164,18 @@ function startThreeHero(THREE, host) {
   const pushStrength = MOTION_CONFIG.PARTICLES.PUSH_STRENGTH;
   const lerpBase = MOTION_CONFIG.PARTICLES.LERP;
 
+  let frameSkip = 0;
+  let particlesSettled = false;
+
   const unsubscribe = subscribeFrame((_timeMs, dtRatio, elapsedSec) => {
     if (!heroVisible || contextLost) return;
 
-    const ptrLerp = 1 - Math.pow(1 - 0.055, dtRatio);
+    frameSkip = (frameSkip + 1) & 1;
+    if (frameSkip === 1 && !pointer.active && sharedMotionState.heroIntroExpand >= 0.999) {
+      return;
+    }
+
+    const ptrLerp = 1 - Math.pow(1 - 0.08, dtRatio);
     pointer.sx += ((pointer.active ? pointer.nx : 0) - pointer.sx) * ptrLerp;
     pointer.sy += ((pointer.active ? pointer.ny : 0) - pointer.sy) * ptrLerp;
 
@@ -182,38 +190,47 @@ function startThreeHero(THREE, host) {
     ring1.rotation.z = elapsedSec * 0.07 + scrollAngle * 0.8;
     ring2.rotation.z = -elapsedSec * 0.05 - scrollAngle * 0.55;
 
-    const alpha = 1 - Math.pow(1 - lerpBase, dtRatio);
-    const stepCap = maxSpeed * dtRatio;
+    if (pointer.active || expand < 0.999 || !particlesSettled) {
+      const alpha = 1 - Math.pow(1 - lerpBase, dtRatio);
+      const stepCap = maxSpeed * dtRatio;
+      let maxMove = 0;
 
-    for (let i = 0; i < count; i += 1) {
-      const idx = i * 3;
-      let tx = basePos[idx] * expand;
-      let ty = (basePos[idx + 1] + Math.sin(elapsedSec * 0.6 + i * 0.23) * 0.08) * expand;
-      let tz = basePos[idx + 2] * expand;
+      for (let i = 0; i < count; i += 1) {
+        const idx = i * 3;
+        let tx = basePos[idx] * expand;
+        let ty = basePos[idx + 1] * expand;
+        let tz = basePos[idx + 2] * expand;
 
-      const px = livePos[idx];
-      const py = livePos[idx + 1];
-      const pz = livePos[idx + 2];
+        const px = livePos[idx];
+        const py = livePos[idx + 1];
+        const pz = livePos[idx + 2];
 
-      if (pointer.active) {
-        const dx = px - pointer.wx;
-        const dy = py - pointer.wy;
-        const distSq = dx * dx + dy * dy;
-        if (distSq < reactRadiusSq) {
-          const dist = Math.sqrt(distSq) || 0.001;
-          const force = (1 - dist / reactRadius) * pushStrength;
-          tx += (dx / dist) * force;
-          ty += (dy / dist) * force;
-          tz += force * 0.3;
+        if (pointer.active) {
+          const dx = px - pointer.wx;
+          const dy = py - pointer.wy;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < reactRadiusSq) {
+            const dist = Math.sqrt(distSq) || 0.001;
+            const force = (1 - dist / reactRadius) * pushStrength;
+            tx += (dx / dist) * force;
+            ty += (dy / dist) * force;
+            tz += force * 0.3;
+          }
         }
+
+        const nx = px + Math.max(-stepCap, Math.min(stepCap, (tx - px) * alpha));
+        const ny = py + Math.max(-stepCap, Math.min(stepCap, (ty - py) * alpha));
+        const nz = pz + Math.max(-stepCap, Math.min(stepCap, (tz - pz) * alpha));
+        maxMove = Math.max(maxMove, Math.abs(nx - px), Math.abs(ny - py));
+        livePos[idx] = nx;
+        livePos[idx + 1] = ny;
+        livePos[idx + 2] = nz;
       }
 
-      livePos[idx] = px + Math.max(-stepCap, Math.min(stepCap, (tx - px) * alpha));
-      livePos[idx + 1] = py + Math.max(-stepCap, Math.min(stepCap, (ty - py) * alpha));
-      livePos[idx + 2] = pz + Math.max(-stepCap, Math.min(stepCap, (tz - pz) * alpha));
+      posAttr.needsUpdate = true;
+      particlesSettled = !pointer.active && expand >= 0.999 && maxMove < 0.0008;
     }
 
-    posAttr.needsUpdate = true;
     renderer.render(scene, camera);
   });
 
