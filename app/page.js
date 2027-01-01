@@ -31,12 +31,54 @@ export default function HomePage() {
             </div>
           </div>
 
-          <h2 className="statement-heading" id="intro-heading" data-reveal="blur" style={{ "--reveal-delay": "120ms" }}>
-            Mình là Lưu Bích Hương, sinh viên ngành Khoa học quản lý tại Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội.{" "}
-            <span className="tone-muted">
-              Yêu thích tư duy tổ chức mạch lạc, sáng tạo nội dung số và cách công nghệ nâng tầm hiệu quả quản trị mỗi ngày.
-            </span>
-          </h2>
+          <div className="about-statement-grid">
+            <h2 className="statement-heading" id="intro-heading" data-reveal="blur" style={{ "--reveal-delay": "120ms" }}>
+              Mình là Lưu Bích Hương, sinh viên ngành Khoa học quản lý tại Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội.{" "}
+              <span className="tone-muted">
+                Yêu thích tư duy tổ chức mạch lạc, sáng tạo nội dung số và cách công nghệ nâng tầm hiệu quả quản trị mỗi ngày.
+              </span>
+            </h2>
+
+            <TiltCard className="about-sparkle-stage" reveal="zoom" revealDelay={160}>
+              <div className="sparkle-stage-inner">
+                <span className="sparkle-blob sparkle-blob-pink" aria-hidden="true" />
+                <span className="sparkle-blob sparkle-blob-gold" aria-hidden="true" />
+                <span className="sparkle-blob sparkle-blob-mint" aria-hidden="true" />
+
+                {/* Các ngôi sao blink blink nhiều màu sắc */}
+                <span className="cute-star cute-star-1" aria-hidden="true">✦</span>
+                <span className="cute-star cute-star-2" aria-hidden="true">✦</span>
+                <span className="cute-star cute-star-3" aria-hidden="true">✦</span>
+                <span className="cute-star cute-star-4" aria-hidden="true">✦</span>
+                <span className="cute-star cute-star-5" aria-hidden="true">★</span>
+
+                {/* Biểu tượng ngôi sao đáng yêu trung tâm */}
+                <div className="sparkle-mascot" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" width="94" height="94" fill="none">
+                    <circle cx="60" cy="60" r="52" fill="#fffaf5" fillOpacity="0.88" stroke="#f4730f" strokeWidth="2.5" strokeDasharray="6 5" />
+                    <path
+                      d="M60 16L70.5 43.2L99 45.6L77.2 64.2L83.8 92L60 77.2L36.2 92L42.8 64.2L21 45.6L49.5 43.2L60 16Z"
+                      fill="#fbbf24"
+                      stroke="#f4730f"
+                      strokeWidth="2.4"
+                      strokeLinejoin="round"
+                    />
+                    <circle cx="51" cy="57" r="3.2" fill="#1e1917" />
+                    <circle cx="69" cy="57" r="3.2" fill="#1e1917" />
+                    <circle cx="46.5" cy="62.5" r="3.5" fill="#fb7185" fillOpacity="0.65" />
+                    <circle cx="73.5" cy="62.5" r="3.5" fill="#fb7185" fillOpacity="0.65" />
+                    <path d="M54.5 64C57.2 67.2 62.8 67.2 65.5 64" stroke="#1e1917" strokeWidth="2.4" strokeLinecap="round" />
+                  </svg>
+                </div>
+
+                <div className="sparkle-chips">
+                  <span className="sparkle-chip chip-pink">💖 _lbhuong_ · SBD 75</span>
+                  <span className="sparkle-chip chip-orange">✨ Khoa học quản lý</span>
+                  <span className="sparkle-chip chip-mint">🌸 Sáng tạo số 2026</span>
+                </div>
+              </div>
+            </TiltCard>
+          </div>
 
           <div className="editorial-columns">
             <div className="editorial-col" data-reveal="left" style={{ "--reveal-delay": "60ms" }}>

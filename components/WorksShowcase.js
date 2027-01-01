@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import TiltCard from "./TiltCard";
 import TransitionLink from "./TransitionLink";
 import ProjectLikeButton from "./ProjectLikeButton";
+import { usePageTransition } from "./TransitionProvider";
 
 const CATEGORIES = ["Tất cả", "Thiết kế & Web", "Công cụ số", "Nghiên cứu"];
 
@@ -67,6 +68,7 @@ function WorkVisual({ theme, index }) {
 }
 
 export default function WorksShowcase({ showViewAllLink = true, allowCreate = false }) {
+  const { navigateTo } = usePageTransition();
   const [projects, setProjects] = useState([]);
   const [activeCategory, setActiveCategory] = useState("Tất cả");
   const [query, setQuery] = useState("");
@@ -131,6 +133,13 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
   };
 
   const activeWork = projects.find((item) => item.slug === selectedSlug) || projects[0];
+
+  const openProject = (slug, event) => {
+    if (event.target instanceof Element && event.target.closest("a, button, input, select, textarea")) {
+      return;
+    }
+    navigateTo(`/du-an/${slug}`);
+  };
 
   return (
     <section className="section works-section" id="works" aria-labelledby="works-heading">
@@ -255,8 +264,18 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                 <div
                   className="work-card-slot"
                   key={work.slug}
+                  role="link"
+                  tabIndex={0}
+                  aria-label={`Mở chi tiết dự án ${work.title}`}
                   data-reveal={idx % 2 === 0 ? "left" : "right"}
                   style={{ "--reveal-delay": `${(idx % 4) * 90}ms` }}
+                  onClick={(e) => openProject(work.slug, e)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      navigateTo(`/du-an/${work.slug}`);
+                    }
+                  }}
                 >
                   <TiltCard className={`work-card work-theme-${work.theme}${isActive ? " is-selected" : ""}`}>
                     <TransitionLink href={`/du-an/${work.slug}`} className="work-visual-wrap work-visual-link">
