@@ -202,7 +202,7 @@ export default function Hero() {
         {/* Ảnh chân dung tách nền đứng chính giữa khung cam, đè lên chữ nền */}
         <div className="hero-portrait-center">
           <img
-            src="/images/huong-cutout.png?v=2"
+            src="/images/huong-cutout.png?v=3"
             alt="Chân dung Lưu Bích Hương"
             className="hero-portrait-cutout"
           />
