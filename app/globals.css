@@ -963,8 +963,8 @@ a {
   width: 100%;
   margin-inline: auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 46%);
-  gap: clamp(1rem, 1.8vw, 1.6rem);
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 470px);
+  gap: clamp(1.25rem, 2.2vw, 2rem);
   align-items: end;
 }
 
