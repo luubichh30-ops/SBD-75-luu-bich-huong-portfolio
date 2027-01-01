@@ -983,11 +983,11 @@ a {
 
 .hero-portrait-center {
   position: absolute;
-  left: 44%;
-  bottom: 0;
+  left: 49%;
+  bottom: -6%;
   transform: translateX(-50%);
   z-index: 3;
-  height: 97%;
+  height: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
