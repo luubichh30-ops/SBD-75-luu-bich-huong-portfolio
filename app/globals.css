@@ -474,8 +474,7 @@ a {
   padding: 0.5rem 0.9rem;
   border-radius: var(--r-pill);
   border: 1px solid var(--line-strong);
-  background-color: rgba(255, 250, 245, 0.94);
-  backdrop-filter: blur(10px);
+  background-color: rgba(255, 250, 245, 0.96);
   color: var(--ink);
   font-size: 0.78rem;
   font-weight: 600;
@@ -494,8 +493,7 @@ a {
   padding: 0.95rem;
   border-radius: var(--r-md);
   border: 1px solid var(--line-strong);
-  background-color: rgba(255, 250, 245, 0.96);
-  backdrop-filter: blur(14px);
+  background-color: rgba(255, 250, 245, 0.98);
   color: var(--ink);
   box-shadow: 0 22px 44px -20px rgba(14, 14, 14, 0.35);
   display: flex;
@@ -1319,34 +1317,32 @@ a {
 .sparkle-blob {
   position: absolute;
   border-radius: 50%;
-  filter: blur(22px);
-  opacity: 0.65;
+  opacity: 0.72;
   pointer-events: none;
 }
 
 .sparkle-blob-pink {
-  width: 110px;
-  height: 110px;
-  top: -18px;
-  right: -12px;
-  background: #fda4af;
+  width: 150px;
+  height: 150px;
+  top: -36px;
+  right: -28px;
+  background: radial-gradient(circle, rgba(253, 164, 175, 0.85) 0%, transparent 70%);
 }
 
 .sparkle-blob-gold {
-  width: 100px;
-  height: 100px;
-  bottom: -18px;
-  left: -14px;
-  background: #fcd34d;
+  width: 140px;
+  height: 140px;
+  bottom: -36px;
+  left: -30px;
+  background: radial-gradient(circle, rgba(252, 211, 77, 0.85) 0%, transparent 70%);
 }
 
 .sparkle-blob-mint {
-  width: 86px;
-  height: 86px;
-  top: 40%;
-  left: 12%;
-  background: #6ee7b7;
-  opacity: 0.42;
+  width: 120px;
+  height: 120px;
+  top: 32%;
+  left: 4%;
+  background: radial-gradient(circle, rgba(110, 231, 183, 0.55) 0%, transparent 70%);
 }
 
 .cute-star {
@@ -3675,59 +3671,53 @@ a {
 }
 
 html.reveal-ready [data-reveal] {
-  transition-property: opacity, transform, filter;
-  transition-duration: 0.68s, 0.74s, 0.68s;
+  transition-property: opacity, transform;
+  transition-duration: 0.62s, 0.68s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform, filter;
+  will-change: opacity, transform;
 }
 
 html.reveal-ready [data-reveal]:not(.is-revealed) {
   opacity: 0;
-  filter: blur(10px);
 }
 
 html.reveal-ready [data-reveal="blur"]:not(.is-revealed) {
-  filter: blur(13px);
-  transform: scale(0.985);
+  transform: translate3d(0, 14px, 0) scale(0.975);
 }
 
 html.reveal-ready [data-reveal="up"]:not(.is-revealed),
 html.reveal-ready [data-reveal=""]:not(.is-revealed) {
-  transform: translate3d(0, 40px, 0);
+  transform: translate3d(0, 36px, 0);
 }
 
 html.reveal-ready [data-reveal="down"]:not(.is-revealed) {
-  transform: translate3d(0, -32px, 0);
+  transform: translate3d(0, -28px, 0);
 }
 
 html.reveal-ready [data-reveal="left"]:not(.is-revealed) {
-  transform: translate3d(-48px, 0, 0);
+  transform: translate3d(-44px, 0, 0);
 }
 
 html.reveal-ready [data-reveal="right"]:not(.is-revealed) {
-  transform: translate3d(48px, 0, 0);
+  transform: translate3d(44px, 0, 0);
 }
 
 html.reveal-ready [data-reveal="zoom"]:not(.is-revealed) {
-  filter: blur(12px);
-  transform: translate3d(0, 18px, 0) scale(0.88);
+  transform: translate3d(0, 16px, 0) scale(0.9);
 }
 
 html.reveal-ready [data-reveal="flip"]:not(.is-revealed) {
-  filter: blur(10px);
   transform-origin: 50% 100%;
-  transform: perspective(1100px) translate3d(0, 36px, 0) rotateX(-18deg) scale(0.96);
+  transform: perspective(1100px) translate3d(0, 32px, 0) rotateX(-16deg) scale(0.96);
 }
 
 html.reveal-ready [data-reveal].is-revealed {
   opacity: 1;
-  filter: blur(0px);
   transform: translate3d(0, 0, 0) scale(1);
 }
 
 html.reveal-ready [data-reveal].is-settled {
-  filter: none;
   transform: none;
   transition: none;
   will-change: auto;

@@ -120,15 +120,13 @@ export default function CustomCursor() {
 
     let viewW = window.innerWidth;
     let viewH = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resizeCanvas = () => {
       viewW = window.innerWidth;
       viewH = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(viewW * dpr);
-      canvas.height = Math.floor(viewH * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = viewW;
+      canvas.height = viewH;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
     };
     resizeCanvas();
 
@@ -259,10 +257,9 @@ export default function CustomCursor() {
             const px = tx + Math.cos(p.angle) * dist;
             const py = ty + Math.sin(p.angle) * dist;
             const twinkle = 0.55 + 0.45 * Math.sin(now * p.pulseSpeed + p.phase);
+            const sz = p.size * 2;
             ctx.globalAlpha = p.baseAlpha * twinkle;
-            ctx.beginPath();
-            ctx.arc(px, py, p.size, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.fillRect(px - p.size, py - p.size, sz, sz);
           }
           ctx.globalAlpha = 1;
         }
