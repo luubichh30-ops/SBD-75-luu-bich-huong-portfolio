@@ -213,6 +213,19 @@ export default function Hero() {
             </div>
           </div>
 
+          <div className="hero-portrait-center">
+            <div className="hero-portrait-frame">
+              <img
+                src="/images/huong-hero.jpg"
+                alt="Chân dung Lưu Bích Hương"
+                className="hero-portrait-img"
+              />
+              <span className="hero-portrait-chip mono" aria-hidden="true">
+                ✨ Lưu Bích Hương · SBD 75
+              </span>
+            </div>
+          </div>
+
           <aside className="hero-panel" aria-label="Thông tin nhanh sinh viên">
             <p className="hero-panel-label mono">Hồ sơ sinh viên</p>
 
