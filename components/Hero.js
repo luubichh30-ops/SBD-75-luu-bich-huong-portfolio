@@ -35,24 +35,24 @@ export default function Hero() {
 
       if (veil) gsap.set(veil, { opacity: 0.92 });
       if (sceneLayer) gsap.set(sceneLayer, { scale: 0.78, opacity: 0 });
-      if (kicker) gsap.set(kicker, { y: 18, opacity: 0, filter: "blur(10px)" });
-      gsap.set(charWraps, { y: 34, opacity: 0, filter: "blur(10px)" });
-      if (panel) gsap.set(panel, { y: 26, opacity: 0, filter: "blur(10px)" });
-      if (actions) gsap.set(actions, { y: 18, opacity: 0, filter: "blur(10px)" });
+      if (kicker) gsap.set(kicker, { y: 18, opacity: 0 });
+      gsap.set(charWraps, { y: 34, opacity: 0 });
+      if (panel) gsap.set(panel, { y: 26, opacity: 0 });
+      if (actions) gsap.set(actions, { y: 18, opacity: 0 });
 
       const tl = gsap.timeline({ defaults: { ease: MOTION_CONFIG.EASE.IN } });
       if (veil) tl.to(veil, { opacity: 0, duration: 0.55, ease: MOTION_CONFIG.EASE.IN_OUT }, 0);
       if (sceneLayer) tl.to(sceneLayer, { scale: 1, opacity: 1, duration: 0.75 }, 0.14);
       tl.to(sharedMotionState, { heroIntroExpand: 1, duration: 0.75 }, 0.14);
       if (kicker) {
-        tl.to(kicker, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.5, clearProps: "filter,transform" }, 0.38);
+        tl.to(kicker, { y: 0, opacity: 1, duration: 0.5, clearProps: "transform" }, 0.38);
       }
-      tl.to(charWraps, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, stagger: 0.025, clearProps: "filter,transform" }, 0.45);
+      tl.to(charWraps, { y: 0, opacity: 1, duration: 0.55, stagger: 0.025, clearProps: "transform" }, 0.45);
       if (panel) {
-        tl.to(panel, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, clearProps: "filter,transform" }, 0.55);
+        tl.to(panel, { y: 0, opacity: 1, duration: 0.6, clearProps: "transform" }, 0.55);
       }
       if (actions) {
-        tl.to(actions, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, clearProps: "filter,transform" }, 1.1);
+        tl.to(actions, { y: 0, opacity: 1, duration: 0.55, clearProps: "transform" }, 1.1);
       }
     }, rootRef);
 

@@ -136,6 +136,9 @@ export default function CustomCursor() {
     let dy = ty;
     let rx = tx;
     let ry = ty;
+    let prevCanvasX = tx;
+    let prevCanvasY = ty;
+    let hasCanvasContent = false;
     let lastSparkleX = tx;
     let lastSparkleY = ty;
     let isPointerInside = false;
@@ -222,7 +225,10 @@ export default function CustomCursor() {
     const onUp = () => root.classList.remove("is-pressed");
     const onLeave = () => {
       isPointerInside = false;
-      ctx.clearRect(0, 0, viewW, viewH);
+      if (hasCanvasContent) {
+        ctx.clearRect(prevCanvasX - 95, prevCanvasY - 95, 190, 190);
+        hasCanvasContent = false;
+      }
       root.classList.remove("is-visible", "is-hover", "is-pressed", "is-input");
     };
 
@@ -236,17 +242,29 @@ export default function CustomCursor() {
 
     const moteColor = activeColor.hex;
     const sizeMul = activeSize.scale;
+    const clearHalf = Math.ceil(78 * sizeMul);
 
     const loop = (now) => {
       if (!document.hidden && hasMoved) {
-        dx += (tx - dx) * 0.45;
-        dy += (ty - dy) * 0.45;
-        rx += (tx - rx) * 0.16;
-        ry += (ty - ry) * 0.16;
-        dot.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
-        ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
+        const ddx = tx - dx;
+        const ddy = ty - dy;
+        const drx = tx - rx;
+        const dry = ty - ry;
+        if (Math.abs(ddx) > 0.05 || Math.abs(ddy) > 0.05) {
+          dx += ddx * 0.45;
+          dy += ddy * 0.45;
+          dot.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        }
+        if (Math.abs(drx) > 0.05 || Math.abs(dry) > 0.05) {
+          rx += drx * 0.16;
+          ry += dry * 0.16;
+          ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+        }
 
-        ctx.clearRect(0, 0, viewW, viewH);
+        if (hasCanvasContent) {
+          ctx.clearRect(prevCanvasX - clearHalf, prevCanvasY - clearHalf, clearHalf * 2, clearHalf * 2);
+          hasCanvasContent = false;
+        }
         if (isPointerInside && swarm.length > 0) {
           ctx.fillStyle = moteColor;
           for (let i = 0; i < swarm.length; i += 1) {
@@ -262,6 +280,9 @@ export default function CustomCursor() {
             ctx.fillRect(px - p.size, py - p.size, sz, sz);
           }
           ctx.globalAlpha = 1;
+          prevCanvasX = tx;
+          prevCanvasY = ty;
+          hasCanvasContent = true;
         }
       }
       rafId = window.requestAnimationFrame(loop);

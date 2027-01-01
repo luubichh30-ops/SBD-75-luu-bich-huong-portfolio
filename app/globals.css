@@ -344,11 +344,9 @@ a {
 @keyframes cursorTwinkle {
   0%, 100% {
     transform: scale(1) rotate(0deg);
-    filter: drop-shadow(0 0 6px var(--cursor-glow));
   }
   50% {
-    transform: scale(1.12) rotate(12deg);
-    filter: drop-shadow(0 0 12px var(--cursor-glow));
+    transform: scale(1.1) rotate(12deg);
   }
 }
 
@@ -1001,7 +999,6 @@ a {
   max-width: none;
   object-fit: contain;
   object-position: bottom center;
-  filter: drop-shadow(0 20px 36px rgba(29, 9, 2, 0.42));
 }
 
 @media (max-width: 1040px) {
@@ -3787,10 +3784,9 @@ a {
 
 html.reveal-ready [data-reveal] {
   transition-property: opacity, transform;
-  transition-duration: 0.62s, 0.68s;
+  transition-duration: 0.58s, 0.64s;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: opacity, transform;
 }
 
 html.reveal-ready [data-reveal]:not(.is-revealed) {
