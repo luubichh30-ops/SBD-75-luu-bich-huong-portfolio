@@ -6,12 +6,40 @@ import { spawnHeartBurst } from "@/lib/confettiBurst";
 
 const ROLE_FILTERS = ["Tất cả", "Giảng viên", "Bạn cùng lớp", "Khách ghé thăm"];
 
+const ROLE_OPTIONS = [
+  {
+    value: "Giảng viên",
+    icon: "👩‍🏫",
+    badge: "Thầy / Cô",
+    tone: "rose"
+  },
+  {
+    value: "Bạn cùng lớp · Khoa học quản lý",
+    icon: "🎓",
+    badge: "QHX3 · Quản lý",
+    tone: "amber"
+  },
+  {
+    value: "Sinh viên Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội",
+    icon: "🌸",
+    badge: "USSH – VNU",
+    tone: "mint"
+  },
+  {
+    value: "Khách ghé thăm",
+    icon: "✨",
+    badge: "Bạn bè / Khách",
+    tone: "sky"
+  }
+];
+
 export default function GuestbookSection() {
   const [entries, setEntries] = useState([]);
   const [roleFilter, setRoleFilter] = useState("Tất cả");
   const [likedIds, setLikedIds] = useState({});
   const [author, setAuthor] = useState("");
-  const [role, setRole] = useState("Bạn cùng lớp · Khoa học quản lý");
+  const [role, setRole] = useState(ROLE_OPTIONS[1].value);
+  const [roleOpen, setRoleOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -107,21 +135,56 @@ export default function GuestbookSection() {
               />
             </div>
 
-            <div className="form-field">
-              <label className="mono form-label" htmlFor="gb-role">
+            <div className="form-field role-picker-field">
+              <label className="mono form-label" id="gb-role-label">
                 Vai trò
               </label>
-              <select
-                id="gb-role"
-                className="form-input"
-                value={role}
-                onChange={(e) => setRole(e.target.value)}
-              >
-                <option value="Giảng viên">Giảng viên</option>
-                <option value="Bạn cùng lớp · Khoa học quản lý">Bạn cùng lớp · Khoa học quản lý</option>
-                <option value="Sinh viên Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội">Sinh viên Trường Đại học Khoa học Xã hội và Nhân văn – Đại học Quốc gia Hà Nội</option>
-                <option value="Khách ghé thăm">Khách ghé thăm</option>
-              </select>
+              <div className={`role-picker${roleOpen ? " is-open" : ""}`}>
+                <button
+                  type="button"
+                  className="form-input role-picker-trigger"
+                  aria-haspopup="listbox"
+                  aria-expanded={roleOpen}
+                  aria-labelledby="gb-role-label"
+                  onClick={() => setRoleOpen((v) => !v)}
+                >
+                  <span className="role-picker-current">
+                    <span aria-hidden="true">
+                      {(ROLE_OPTIONS.find((o) => o.value === role) || ROLE_OPTIONS[1]).icon}
+                    </span>
+                    <span className="role-picker-text">{role}</span>
+                  </span>
+                  <span className="role-picker-chevron" aria-hidden="true">
+                    {roleOpen ? "▴" : "▾"}
+                  </span>
+                </button>
+
+                {roleOpen ? (
+                  <ul className="role-picker-menu" role="listbox" aria-labelledby="gb-role-label">
+                    {ROLE_OPTIONS.map((opt) => {
+                      const isSelected = role === opt.value;
+                      return (
+                        <li key={opt.value} role="option" aria-selected={isSelected}>
+                          <button
+                            type="button"
+                            className={`role-picker-option role-tone-${opt.tone}${isSelected ? " is-selected" : ""}`}
+                            onClick={() => {
+                              setRole(opt.value);
+                              setRoleOpen(false);
+                            }}
+                          >
+                            <span className="role-option-main">
+                              <span className="role-option-icon" aria-hidden="true">{opt.icon}</span>
+                              <span className="role-option-label">{opt.value}</span>
+                            </span>
+                            <span className="role-option-badge mono">{opt.badge}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : null}
+              </div>
             </div>
 
             <div className="form-field">

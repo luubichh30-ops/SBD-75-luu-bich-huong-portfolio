@@ -5565,6 +5565,133 @@ section[id],
   }
 }
 
+/* Custom Role Picker muôn màu + hiệu ứng hover phóng to & hồng */
+.role-picker {
+  position: relative;
+}
+
+.role-picker-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.role-picker-current {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.role-picker-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role-picker-chevron {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.role-picker-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 0.45rem);
+  z-index: 30;
+  margin: 0;
+  padding: 0.45rem;
+  list-style: none;
+  border-radius: var(--r-md);
+  background-color: var(--white);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 20px 44px -18px rgba(214, 61, 92, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.role-picker-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.62rem 0.78rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background-color: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out);
+}
+
+.role-option-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.role-option-label {
+  line-height: 1.35;
+}
+
+.role-option-badge {
+  flex-shrink: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--r-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.role-tone-rose .role-option-badge { background-color: #ffe4e6; color: #be123c; }
+.role-tone-amber .role-option-badge { background-color: #ffedd5; color: #c2410c; }
+.role-tone-mint .role-option-badge { background-color: #d1fae5; color: #047857; }
+.role-tone-sky .role-option-badge { background-color: #e0f2fe; color: #0369a1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .role-picker-trigger:hover {
+    border-color: #f46883;
+    box-shadow: 0 8px 20px -12px rgba(244, 104, 131, 0.45);
+  }
+
+  .role-picker-option:hover {
+    transform: scale(1.022);
+    background-color: #ffe4ec;
+    border-color: #f46883;
+    color: #be123c;
+  }
+}
+
+.role-picker-option.is-selected {
+  background: linear-gradient(135deg, #ff859d 0%, #f46883 100%);
+  color: #ffffff;
+  border-color: #d63d5c;
+  font-weight: 600;
+}
+
+.role-picker-option.is-selected .role-option-badge {
+  background-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
 /* Tối ưu phần header trang chi tiết dự án trên điện thoại cho thoáng & gọn */
 @media (max-width: 768px) {
   .project-detail-page.page-start {
