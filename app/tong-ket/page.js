@@ -12,36 +12,42 @@ export const metadata = {
 const KEY_SKILLS = [
   {
     code: "Bài 1 · Mục 1.4",
+    sticker: "🐱 Gọn gàng",
     title: "Tổ chức & chuẩn hóa dữ liệu số",
     detail:
       "Biết cách xây dựng cây thư mục khoa học, đặt tên tệp rõ ràng và làm chủ thao tác sao lưu, khôi phục dữ liệu an toàn trên máy tính."
   },
   {
     code: "Bài 2 · Mục 2.4",
+    sticker: "🦉 Sáng suốt",
     title: "Tìm kiếm & thẩm định học thuật",
     detail:
       "Vận dụng từ khóa chuyên ngành và thang 5 tiêu chí độ tin cậy để chọn lọc tài liệu khoa học uy tín (OKRs/KPI) phục vụ ngành Khoa học quản lý."
   },
   {
     code: "Bài 3 · Mục 3.4",
+    sticker: "🦊 Nhạy bén",
     title: "Kỹ năng viết Prompt bài bản",
     detail:
       "Hiểu rõ cách nâng cấp câu lệnh từ cơ bản đến nâng cao (vai trò, bối cảnh, đầu ra, kiểm chứng giáo trình) để AI hỗ trợ ôn tập chính xác."
   },
   {
     code: "Bài 4 · Mục 4.4",
+    sticker: "🐰 Gắn kết",
     title: "Điều phối & hợp tác trực tuyến",
     detail:
       "Tổ chức làm việc nhóm 10 thành viên mạch lạc qua Zalo, Google Meet, Google Docs và Google Drive phân quyền rõ ràng."
   },
   {
     code: "Bài 5 · Mục 5.4",
+    sticker: "🦋 Sáng tạo",
     title: "Sáng tạo nội dung số cùng AI",
     detail:
       "Phối hợp ChatGPT, DALL-E và Canva AI để hoàn thiện ấn phẩm Infographic trực quan, giữ vai trò chủ động định hướng của con người."
   },
   {
     code: "Bài 6 · Mục 6.4",
+    sticker: "🐼 Liêm chính",
     title: "Liêm chính & đạo đức AI",
     detail:
       "Nắm vững Khung năng lực AI của USSH – VNU, biết cách trích dẫn minh bạch, bảo vệ quyền riêng tư và rèn tư duy phản biện độc lập."
@@ -57,16 +63,24 @@ export default async function TongKetPage() {
 
   return (
     <>
-      <section className="section page-start" aria-labelledby="summary-title">
+      <section className="section page-start summary-hero-stage" aria-labelledby="summary-title">
         <div className="container">
-          <div className="section-top-line">
-            <div data-reveal="left">
+          <div className="section-top-line summary-top-line">
+            <div data-reveal="left" className="summary-title-wrap">
               <p className="section-tag mono">Tổng kết học phần VNU1001 · Lưu Bích Hương · SBD 75</p>
               <h1 className="section-heading" id="summary-title">
                 Hành trình xây dựng Portfolio &amp; Dấu ấn học tập
               </h1>
+              <div className="summary-cute-strip" aria-hidden="true">
+                <span className="cute-badge cute-badge-pink">🐱 Meow Studio</span>
+                <span className="cute-badge cute-badge-amber">✨ Blink Blink</span>
+                <span className="cute-badge cute-badge-mint">🐰 6/6 Hoàn thành</span>
+                <span className="cute-badge cute-badge-sky">🍓 SBD 75</span>
+              </div>
             </div>
-            <div data-reveal="right" style={{ "--reveal-delay": "100ms" }}>
+            <div data-reveal="right" className="summary-hero-right" style={{ "--reveal-delay": "100ms" }}>
+              <span className="cute-float-doodle cute-doodle-1" aria-hidden="true">🐻</span>
+              <span className="cute-float-doodle cute-doodle-2" aria-hidden="true">⭐</span>
               <MagneticLink className="btn-pill btn-pill-dark" href="/du-an/">
                 <span>Xem lại 6 bài tập</span>
                 <span className="pill-arrow pill-arrow-white" aria-hidden="true">↗</span>
@@ -99,6 +113,8 @@ export default async function TongKetPage() {
       <section className="section summary-reflection-section" aria-labelledby="reflection-heading">
         <div className="container">
           <div className="summary-essay-card" data-reveal="up">
+            <span className="essay-corner-sticker essay-sticker-tl" aria-hidden="true">🐾 Nhật ký hành trình</span>
+            <span className="essay-corner-sticker essay-sticker-tr" aria-hidden="true">🌸 USSH · 2026</span>
             <div className="summary-essay-head">
               <span className="pill-tag mono">01 · Trải nghiệm &amp; Cảm nhận cá nhân</span>
               <h2 className="summary-subhead" id="reflection-heading">
@@ -137,7 +153,10 @@ export default async function TongKetPage() {
                 reveal={idx % 2 === 0 ? "left" : "right"}
                 revealDelay={(idx % 3) * 80}
               >
-                <span className="pill-tag mono">{skill.code}</span>
+                <div className="summary-skill-top">
+                  <span className="pill-tag mono">{skill.code}</span>
+                  <span className="skill-animal-sticker mono">{skill.sticker}</span>
+                </div>
                 <h3 className="summary-skill-title">{skill.title}</h3>
                 <p className="summary-skill-desc">{skill.detail}</p>
               </TiltCard>
@@ -159,9 +178,10 @@ export default async function TongKetPage() {
           </div>
 
           <div className="goals-grid project-detail-cards">
-            <TiltCard className="goal-card goal-card-light" reveal="left" revealDelay={80}>
+            <TiltCard className="goal-card goal-card-light summary-highlight-card" reveal="left" revealDelay={80}>
               <div className="card-top">
                 <span className="pill-tag mono">Điểm tâm đắc nhất</span>
+                <span className="cute-badge cute-badge-amber" aria-hidden="true">🐶 Tự hào xỉu</span>
               </div>
               <h3 className="goal-title">Trải nghiệm trực quan, rõ ràng và mang đậm dấu ấn cá nhân</h3>
               <ul className="summary-bullet-list">
@@ -177,9 +197,10 @@ export default async function TongKetPage() {
               </ul>
             </TiltCard>
 
-            <TiltCard className="goal-card goal-card-dark" reveal="right" revealDelay={180}>
+            <TiltCard className="goal-card goal-card-dark summary-highlight-card" reveal="right" revealDelay={180}>
               <div className="card-top">
                 <span className="pill-tag pill-tag-dark mono">Thách thức &amp; Cách khắc phục</span>
+                <span className="cute-badge cute-badge-pink" aria-hidden="true">🦊 Vượt ải thành công</span>
               </div>
               <h3 className="goal-title">Những khó khăn thực tế khi đưa Portfolio lên web</h3>
               <ul className="summary-bullet-list summary-bullet-list-dark">
