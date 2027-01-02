@@ -19,7 +19,12 @@ export async function GET(request, { params }) {
   const isDownload = searchParams.get("download") === "1";
   const dispositionType = isDownload ? "attachment" : "inline";
   const encodedName = encodeURIComponent(fileName);
-  const asciiFallback = `${project.slug || "bai-tap"}.pdf`;
+  const asciiFallback = fileName
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .replace(/[^\x20-\x7E]/g, "");
 
   let bytes;
   if (project.pdfUrl.startsWith("data:application/pdf;base64,")) {

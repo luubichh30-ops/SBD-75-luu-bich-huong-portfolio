@@ -78,7 +78,7 @@ export default async function ProjectDetailPage({ params }) {
                 <span className="pill-arrow" aria-hidden="true">↓</span>
               </a>
               <a
-                href={project.pdfUrl}
+                href={project.pdfUrl.startsWith("/pdfs/") ? `/api/projects/${project.slug}/pdf` : project.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-pill btn-pill-dark"
