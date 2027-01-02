@@ -1722,6 +1722,13 @@ a {
   transition: transform var(--dur-med) var(--ease-out);
 }
 
+.work-cover-img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
 .work-card:hover .work-artwork {
   transform: scale(1.03);
 }

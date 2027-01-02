@@ -13,7 +13,17 @@ const CATEGORIES = [
   "Hợp tác & Đạo đức số"
 ];
 
-function WorkVisual({ theme, index }) {
+function WorkVisual({ theme, index, coverImage, title }) {
+  if (coverImage) {
+    return (
+      <img
+        className="work-artwork work-cover-img"
+        src={coverImage}
+        alt={`Ảnh minh họa ${title || `bài tập ${index}`}`}
+        loading="lazy"
+      />
+    );
+  }
   if (theme === "vermilion") {
     return (
       <svg className="work-artwork" viewBox="0 0 420 260" fill="none" aria-hidden="true">
@@ -284,7 +294,12 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                 >
                   <TiltCard className={`work-card work-theme-${work.theme}${isActive ? " is-selected" : ""}`}>
                     <TransitionLink href={`/du-an/${work.slug}`} className="work-visual-wrap work-visual-link">
-                      <WorkVisual theme={work.theme} index={work.index} />
+                      <WorkVisual
+                        theme={work.theme}
+                        index={work.index}
+                        coverImage={work.coverImage}
+                        title={work.title}
+                      />
                       <span className="work-hover-pill mono" aria-hidden="true">
                         Mở trang chi tiết ↗
                       </span>

@@ -18,6 +18,7 @@
       "outcome": "Hình thành thói quen sắp xếp tài liệu học tập gọn gàng, đặt tên tệp rõ ràng và hạn chế thất lạc dữ liệu khi làm việc trên máy tính.",
       "pdfUrl": "/pdfs/bai-1-thao-tac-tep-tin-thu-muc.pdf",
       "pdfFileName": "Bai-1-Luu-Bich-Huong-25030713-Thao-tac-tep-tin-thu-muc.pdf",
+      "coverImage": "/images/projects/bai-1-cover.jpg",
       "pageCount": 6,
       "likes": 24,
       "views": 70
@@ -41,6 +42,7 @@
       "outcome": "Sàng lọc được các nghiên cứu nền tảng uy tín (10/10, 9/10) và nhận diện các nguồn chưa đủ kiểm chứng, phục vụ trực tiếp cho nghiên cứu ngành Khoa học quản lý.",
       "pdfUrl": "/pdfs/bai-2-tim-kiem-danh-gia-thong-tin-hoc-thuat.pdf",
       "pdfFileName": "Bai-2-Luu-Bich-Huong-25030713-Tim-kiem-danh-gia-nguon-hoc-thuat.pdf",
+      "coverImage": "/images/projects/bai-2-cover.jpg",
       "pageCount": 10,
       "likes": 21,
       "views": 54
@@ -63,6 +65,7 @@
       "outcome": "Hệ thống hóa 8 nguyên tắc viết prompt chuẩn xác (vai trò, bối cảnh, nhiệm vụ, cấu trúc đầu ra, kiểm chứng giáo trình) giúp khai thác AI an toàn trong ôn tập đại học.",
       "pdfUrl": "/pdfs/bai-3-thiet-ke-thu-nghiem-prompt-ai.pdf",
       "pdfFileName": "Bai-3-Luu-Bich-Huong-25030713-Thiet-ke-thu-nghiem-Prompt-AI.pdf",
+      "coverImage": "/images/projects/bai-3-cover.jpg",
       "pageCount": 17,
       "likes": 29,
       "views": 80
@@ -86,6 +89,7 @@
       "outcome": "Hoàn thành 100% 5 đầu việc đúng tiến độ với hơn 10 lượt tương tác góp ý tích cực, rút ra bài học quản trị tiến độ và phân công minh bạch trong nhóm số.",
       "pdfUrl": "/pdfs/bai-4-cong-cu-hop-tac-truc-tuyen.pdf",
       "pdfFileName": "Bai-4-Luu-Bich-Huong-25030713-Cong-cu-hop-tac-truc-tuyen.pdf",
+      "coverImage": "/images/projects/bai-4-cover.jpg",
       "pageCount": 8,
       "likes": 26,
       "views": 63
@@ -109,6 +113,7 @@
       "outcome": "Tạo ra ấn phẩm Infographic trực quan, cân đối và khẳng định vai trò chủ động của con người trong việc định hướng, kiểm chứng và tạo dấu ấn sáng tạo riêng.",
       "pdfUrl": "/pdfs/bai-5-ung-dung-ai-sang-tao-noi-dung-so.pdf",
       "pdfFileName": "Bai-5-Luu-Bich-Huong-25030713-AI-tao-sinh-sang-tao-noi-dung-so.pdf",
+      "coverImage": "/images/projects/bai-5-cover.jpg",
       "pageCount": 10,
       "likes": 31,
       "views": 84
@@ -131,6 +136,7 @@
       "outcome": "Hoàn thiện bộ 7 nguyên tắc thực hành AI có trách nhiệm và sản phẩm Infographic trực quan, giúp sinh viên giữ vững tư duy độc lập và tính liêm chính học thuật.",
       "pdfUrl": "/pdfs/bai-6-su-dung-ai-co-trach-nhiem-dao-duc.pdf",
       "pdfFileName": "Bai-6-Luu-Bich-Huong-25030713-Su-dung-AI-co-trach-nhiem.pdf",
+      "coverImage": "/images/projects/bai-6-cover.jpg",
       "pageCount": 8,
       "likes": 27,
       "views": 73
