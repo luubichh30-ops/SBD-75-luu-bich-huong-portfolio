@@ -3,6 +3,7 @@ import { readDb, writeDb } from "@/lib/portfolioDb";
 import TiltCard from "@/components/TiltCard";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectLikeButton from "@/components/ProjectLikeButton";
+import ProjectReactions from "@/components/ProjectReactions";
 import RichHighlightText from "@/components/RichHighlightText";
 import PdfViewer from "@/components/PdfViewer";
 
@@ -88,6 +89,8 @@ export default async function ProjectDetailPage({ params }) {
               </a>
             </div>
           ) : null}
+
+          <ProjectReactions slug={project.slug} initialReactions={project.reactions} />
         </header>
 
         <div className="goals-grid project-detail-cards">

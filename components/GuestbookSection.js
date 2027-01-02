@@ -3,8 +3,12 @@
 import { useEffect, useState } from "react";
 import TiltCard from "./TiltCard";
 
+const ROLE_FILTERS = ["Tất cả", "Giảng viên", "Bạn cùng lớp", "Khách ghé thăm"];
+
 export default function GuestbookSection() {
   const [entries, setEntries] = useState([]);
+  const [roleFilter, setRoleFilter] = useState("Tất cả");
+  const [likedIds, setLikedIds] = useState({});
   const [author, setAuthor] = useState("");
   const [role, setRole] = useState("Bạn cùng lớp · Khoa học quản lý");
   const [message, setMessage] = useState("");
@@ -47,6 +51,28 @@ export default function GuestbookSection() {
       setSubmitting(false);
     }
   };
+
+  const handleLikeEntry = async (id) => {
+    if (likedIds[id]) return;
+    setLikedIds((prev) => ({ ...prev, [id]: true }));
+    setEntries((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, likes: (item.likes || 0) + 1 } : item))
+    );
+    try {
+      await fetch("/api/guestbook", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id })
+      });
+    } catch {
+      // Giữ trạng thái lạc quan
+    }
+  };
+
+  const visibleEntries = entries.filter((entry) => {
+    if (roleFilter === "Tất cả") return true;
+    return (entry.role || "").toLowerCase().includes(roleFilter.toLowerCase());
+  });
 
   return (
     <section className="section guestbook-section" id="luu-but" aria-labelledby="guestbook-heading">
@@ -122,23 +148,52 @@ export default function GuestbookSection() {
           </form>
 
           <div className="guestbook-list">
-            {entries.map((entry, idx) => (
-              <TiltCard
-                className="guestbook-card"
-                key={entry.id}
-                reveal="right"
-                revealDelay={Math.min(idx, 5) * 90}
-              >
-                <div className="guestbook-card-top">
-                  <div>
-                    <p className="guestbook-author">{entry.author}</p>
-                    <p className="guestbook-role mono">{entry.role}</p>
+            <div className="guestbook-filter-row" role="tablist" aria-label="Lọc lời nhắn theo vai trò">
+              {ROLE_FILTERS.map((rf) => (
+                <button
+                  key={rf}
+                  type="button"
+                  role="tab"
+                  aria-selected={roleFilter === rf}
+                  className={`filter-pill${roleFilter === rf ? " is-active" : ""}`}
+                  onClick={() => setRoleFilter(rf)}
+                >
+                  {rf}
+                </button>
+              ))}
+            </div>
+
+            {visibleEntries.length === 0 ? (
+              <p className="mono works-empty">Chưa có lời nhắn nào thuộc nhóm “{roleFilter}”.</p>
+            ) : (
+              visibleEntries.map((entry, idx) => (
+                <TiltCard
+                  className="guestbook-card"
+                  key={entry.id}
+                  reveal="right"
+                  revealDelay={Math.min(idx, 5) * 90}
+                >
+                  <div className="guestbook-card-top">
+                    <div>
+                      <p className="guestbook-author">{entry.author}</p>
+                      <p className="guestbook-role mono">{entry.role}</p>
+                    </div>
+                    <div className="guestbook-card-meta">
+                      <span className="mono guestbook-date">{entry.createdAt}</span>
+                      <button
+                        type="button"
+                        className={`like-btn mono guestbook-like-btn${likedIds[entry.id] ? " is-liked" : ""}`}
+                        onClick={() => handleLikeEntry(entry.id)}
+                        aria-label={`Thích lời nhắn của ${entry.author}`}
+                      >
+                        ♥ {entry.likes || 0}
+                      </button>
+                    </div>
                   </div>
-                  <span className="mono guestbook-date">{entry.createdAt}</span>
-                </div>
-                <p className="guestbook-msg">{entry.message}</p>
-              </TiltCard>
-            ))}
+                  <p className="guestbook-msg">{entry.message}</p>
+                </TiltCard>
+              ))
+            )}
           </div>
         </div>
       </div>

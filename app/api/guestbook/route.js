@@ -28,6 +28,7 @@ export async function POST(request) {
       author,
       role,
       message,
+      likes: 0,
       createdAt: new Date().toISOString().slice(0, 10)
     };
 
@@ -37,5 +38,28 @@ export async function POST(request) {
     return NextResponse.json({ entry }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Không thể gửi lời nhắn lúc này." }, { status: 500 });
+  }
+}
+
+export async function PATCH(request) {
+  try {
+    const body = await request.json();
+    const id = String(body.id || "").trim();
+    if (!id) {
+      return NextResponse.json({ error: "Thiếu mã lời nhắn." }, { status: 400 });
+    }
+
+    const db = await readDb();
+    const entry = db.guestbook.find((item) => item.id === id);
+    if (!entry) {
+      return NextResponse.json({ error: "Không tìm thấy lời nhắn." }, { status: 404 });
+    }
+
+    entry.likes = (entry.likes || 0) + 1;
+    await writeDb(db);
+
+    return NextResponse.json({ entry });
+  } catch {
+    return NextResponse.json({ error: "Không thể thả tim lời nhắn." }, { status: 500 });
   }
 }

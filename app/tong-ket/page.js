@@ -60,6 +60,7 @@ export default async function TongKetPage() {
   const totalViews = db.projects.reduce((sum, p) => sum + (p.views || 0), 0);
   const totalLikes = db.projects.reduce((sum, p) => sum + (p.likes || 0), 0);
   const totalMessages = db.guestbook.length;
+  const maxViews = Math.max(1, ...db.projects.map((p) => p.views || 0));
 
   return (
     <>
@@ -105,6 +106,35 @@ export default async function TongKetPage() {
               <span className="stat-big mono">{String(totalMessages).padStart(2, "0")}</span>
               <p className="stat-label">Lời nhắn trong sổ lưu bút</p>
             </TiltCard>
+          </div>
+
+          <div className="analytics-bars-card" data-reveal="up" style={{ "--reveal-delay": "160ms" }}>
+            <div className="analytics-bars-head">
+              <div>
+                <p className="section-tag mono">Thống kê tương tác thực tế · Dữ liệu động</p>
+                <h2 className="analytics-bars-title">Mức độ quan tâm theo từng bài tập</h2>
+              </div>
+              <span className="pill-tag mono">{totalViews} lượt xem · {totalLikes} tim</span>
+            </div>
+            <div className="analytics-bars-list">
+              {db.projects.map((p) => {
+                const pct = Math.max(8, Math.round(((p.views || 0) / maxViews) * 100));
+                return (
+                  <div key={p.slug} className="analytics-bar-row">
+                    <div className="analytics-bar-label">
+                      <span className="mono analytics-bar-idx">Bài {p.index}</span>
+                      <span className="analytics-bar-name">{p.title}</span>
+                    </div>
+                    <div className="analytics-bar-track" aria-hidden="true">
+                      <div className="analytics-bar-fill" style={{ width: `${pct}%` }} />
+                    </div>
+                    <span className="mono analytics-bar-num">
+                      {p.views || 0} xem · ♥ {p.likes || 0}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

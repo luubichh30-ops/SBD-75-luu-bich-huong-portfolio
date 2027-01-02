@@ -107,6 +107,16 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
   const [pageCount, setPageCount] = useState("");
   const [formMsg, setFormMsg] = useState("");
 
+  // Chỉnh sửa / xóa bài tập trực tiếp (yêu cầu mã sinh viên)
+  const [editingSlug, setEditingSlug] = useState("");
+  const [editTitle, setEditTitle] = useState("");
+  const [editSummary, setEditSummary] = useState("");
+  const [editProcess, setEditProcess] = useState("");
+  const [editOutcome, setEditOutcome] = useState("");
+  const [editTools, setEditTools] = useState("");
+  const [editPin, setEditPin] = useState("");
+  const [editMsg, setEditMsg] = useState("");
+
   useEffect(() => {
     const controller = new AbortController();
     const params = new URLSearchParams();
@@ -232,6 +242,67 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
       }
     } catch {
       setFormMsg("Lỗi kết nối server.");
+    }
+  };
+
+  const startEdit = (work) => {
+    setEditingSlug(work.slug);
+    setEditTitle(work.title || "");
+    setEditSummary(work.summary || "");
+    setEditProcess(work.process || "");
+    setEditOutcome(work.outcome || "");
+    setEditTools(Array.isArray(work.tools) ? work.tools.join(", ") : "");
+    setEditMsg("");
+  };
+
+  const handleSaveEdit = async (event) => {
+    event.preventDefault();
+    if (!editingSlug) return;
+    setEditMsg("Đang lưu thay đổi...");
+    try {
+      const res = await fetch(`/api/projects/${editingSlug}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: editTitle,
+          summary: editSummary,
+          process: editProcess,
+          outcome: editOutcome,
+          tools: editTools,
+          pin: editPin
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setEditMsg(data.error || "Không thể cập nhật.");
+      } else if (data.project) {
+        setProjects((prev) => prev.map((p) => (p.slug === editingSlug ? data.project : p)));
+        setEditingSlug("");
+        setEditMsg("");
+      }
+    } catch {
+      setEditMsg("Lỗi kết nối server.");
+    }
+  };
+
+  const handleDeleteProject = async (slug, titleLabel) => {
+    const pin = window.prompt(`Nhập MSSV của Hương (25030713) để xác nhận xóa "${titleLabel}":`);
+    if (!pin) return;
+    try {
+      const res = await fetch(`/api/projects/${slug}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pin })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        window.alert(data.error || "Không thể xóa bài tập.");
+      } else {
+        setProjects((prev) => prev.filter((p) => p.slug !== slug));
+        if (selectedSlug === slug) setSelectedSlug("");
+      }
+    } catch {
+      window.alert("Lỗi kết nối server.");
     }
   };
 
@@ -604,8 +675,83 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                             <span>Xem chi tiết</span>
                             <span className="pill-arrow pill-arrow-white" aria-hidden="true">↗</span>
                           </TransitionLink>
+                          {allowCreate ? (
+                            <>
+                              <button
+                                type="button"
+                                className="work-inspect-btn mono"
+                                onClick={() => startEdit(work)}
+                              >
+                                Sửa
+                              </button>
+                              <button
+                                type="button"
+                                className="work-inspect-btn mono"
+                                onClick={() => handleDeleteProject(work.slug, work.title)}
+                              >
+                                Xóa
+                              </button>
+                            </>
+                          ) : null}
                         </div>
                       </div>
+
+                      {allowCreate && editingSlug === work.slug ? (
+                        <form className="create-project-form" onSubmit={handleSaveEdit} style={{ marginTop: "0.75rem" }}>
+                          <div className="form-field">
+                            <label className="mono form-label">Tiêu đề mới</label>
+                            <input
+                              className="form-input"
+                              required
+                              value={editTitle}
+                              onChange={(e) => setEditTitle(e.target.value)}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label className="mono form-label">Mô tả ngắn (hỗ trợ **in đậm**)</label>
+                            <textarea
+                              className="form-input form-textarea"
+                              rows={2}
+                              required
+                              value={editSummary}
+                              onChange={(e) => setEditSummary(e.target.value)}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label className="mono form-label">Công cụ (phân cách bằng dấu phẩy)</label>
+                            <input
+                              className="form-input"
+                              value={editTools}
+                              onChange={(e) => setEditTools(e.target.value)}
+                            />
+                          </div>
+                          <div className="form-field">
+                            <label className="mono form-label">Mã sinh viên xác nhận (25030713) *</label>
+                            <input
+                              className="form-input"
+                              type="password"
+                              required
+                              placeholder="Nhập MSSV để lưu"
+                              value={editPin}
+                              onChange={(e) => setEditPin(e.target.value)}
+                            />
+                          </div>
+                          <div className="form-actions">
+                            <button type="submit" className="btn-pill btn-pill-accent">
+                              <span>Lưu thay đổi</span>
+                              <span className="pill-arrow" aria-hidden="true">✓</span>
+                            </button>
+                            <button
+                              type="button"
+                              className="work-inspect-btn"
+                              onClick={() => setEditingSlug("")}
+                            >
+                              Hủy
+                            </button>
+                            {editMsg ? <span className="form-status mono">{editMsg}</span> : null}
+                          </div>
+                        </form>
+                      ) : null}
                     </div>
 
                     <TransitionLink href={`/du-an/${work.slug}`} className="work-stack-media">
