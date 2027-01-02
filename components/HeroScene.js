@@ -118,21 +118,21 @@ export default function HeroScene() {
         }
       }
 
-      // 2) 180 bông hoa li ti trong suốt rơi nhanh & thoáng mắt (80 trên mobile) cho chế độ Hồng Đào Pastel
+      // 2) 2.500 bông hoa li ti trong suốt rơi nhanh (900 trên mobile) cho chế độ Hồng Đào Pastel
       if (sprites.length === 0) {
         sprites = createSakuraSprites();
       }
-      const flowerCount = isMobile ? 80 : 180;
-      flowers = Array.from({ length: flowerCount }, () => ({
+      const flowerCount = isMobile ? 900 : 2500;
+      flowers = Array.from({ length: flowerCount }, (_, idx) => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vy: 1.35 + Math.random() * 1.85,
+        vy: 1.45 + Math.random() * 1.9,
         vx: (Math.random() - 0.5) * 0.55,
         swayPhase: Math.random() * Math.PI * 2,
-        swayAmp: 0.35 + Math.random() * 0.55,
+        swayAmp: 0.3 + Math.random() * 0.5,
         spriteIdx: Math.floor(Math.random() * sprites.length),
-        scale: 0.5 + Math.random() * 0.5,
-        alpha: 0.28 + Math.random() * 0.24
+        scale: 0.36 + Math.random() * 0.38,
+        layer: idx & 1
       }));
     };
 
@@ -194,23 +194,25 @@ export default function HeroScene() {
       const tSec = nowMs * 0.001;
 
       if (isPastel) {
-        // Chế độ Hồng Đào Pastel: hoa li ti mờ nhẹ rơi nhanh, thoáng và giữ chữ nổi bật
-        for (let i = 0; i < flowers.length; i += 1) {
-          const f = flowers[i];
-          f.y += f.vy;
-          f.x += f.vx + Math.sin(tSec * 1.4 + f.swayPhase) * f.swayAmp;
+        // Chế độ Hồng Đào Pastel: 2.500 hoa li ti chia 2 lớp alpha để vẽ nhanh & giữ chữ rõ nét
+        for (let layer = 0; layer < 2; layer += 1) {
+          ctx.globalAlpha = layer === 0 ? 0.22 : 0.38;
+          for (let i = layer; i < flowers.length; i += 2) {
+            const f = flowers[i];
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(tSec * 1.45 + f.swayPhase) * f.swayAmp;
 
-          if (f.y > h + 16) {
-            f.y = -16;
-            f.x = Math.random() * w;
+            if (f.y > h + 14) {
+              f.y = -14;
+              f.x = Math.random() * w;
+            }
+            if (f.x < -14) f.x = w + 12;
+            else if (f.x > w + 14) f.x = -12;
+
+            const sp = sprites[f.spriteIdx];
+            const sz = sp.width * f.scale;
+            ctx.drawImage(sp, f.x, f.y, sz, sz);
           }
-          if (f.x < -16) f.x = w + 12;
-          else if (f.x > w + 16) f.x = -12;
-
-          const sp = sprites[f.spriteIdx];
-          const sz = sp.width * f.scale;
-          ctx.globalAlpha = f.alpha;
-          ctx.drawImage(sp, f.x, f.y, sz, sz);
         }
         ctx.globalAlpha = 1;
       } else {
