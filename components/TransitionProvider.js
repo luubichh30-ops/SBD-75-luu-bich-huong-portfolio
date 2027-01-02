@@ -41,12 +41,31 @@ export default function TransitionProvider({ children }) {
       return;
     }
 
-    const lenis = getLenisInstance();
-    if (lenis) {
-      lenis.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
+    const scrollToDestination = () => {
+      const hash = typeof window !== "undefined" ? window.location.hash : "";
+      const lenis = getLenisInstance();
+      if (hash && hash !== "#top") {
+        const target = document.querySelector(hash);
+        if (target) {
+          const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 84);
+          if (lenis) {
+            lenis.scrollTo(top, { immediate: true });
+          } else {
+            window.scrollTo({ top, left: 0, behavior: "auto" });
+          }
+          return;
+        }
+      }
+      if (lenis) {
+        lenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      }
+    };
+
+    scrollToDestination();
+    const rafId = requestAnimationFrame(scrollToDestination);
+    const timerId = window.setTimeout(scrollToDestination, 80);
 
     if (Number(gsap.getProperty(overlay, "opacity")) > 0.01) {
       const tl = gsap.timeline({
@@ -75,7 +94,35 @@ export default function TransitionProvider({ children }) {
         0.05
       );
     }
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
   }, [pathname]);
+
+  const scrollToHashOrTop = useCallback((href) => {
+    const hashIndex = href.indexOf("#");
+    const hash = hashIndex >= 0 ? href.slice(hashIndex) : "";
+    const lenis = getLenisInstance();
+    if (!hash || hash === "#top") {
+      if (lenis && !isReducedMotion()) {
+        lenis.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
+      }
+      return;
+    }
+    const target = document.querySelector(hash);
+    if (target) {
+      const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 84);
+      if (lenis && !isReducedMotion()) {
+        lenis.scrollTo(top);
+      } else {
+        window.scrollTo({ top, left: 0, behavior: isReducedMotion() ? "auto" : "smooth" });
+      }
+    }
+  }, []);
 
   const navigateTo = useCallback(
     (href) => {
@@ -83,21 +130,12 @@ export default function TransitionProvider({ children }) {
 
       // Link neo trong cùng trang (#gioi-thieu, #top...)
       if (href.startsWith("#")) {
-        const target = href === "#top" ? 0 : document.querySelector(href);
-        const lenis = getLenisInstance();
-        if (target !== null) {
-          if (lenis && !isReducedMotion()) {
-            lenis.scrollTo(target, { offset: target === 0 ? 0 : -56 });
-          } else if (target === 0) {
-            window.scrollTo(0, 0);
-          } else {
-            target.scrollIntoView({ behavior: isReducedMotion() ? "auto" : "smooth" });
-          }
-        }
+        scrollToHashOrTop(href);
         return;
       }
 
       if (normalizePath(href) === normalizePath(pathname)) {
+        scrollToHashOrTop(href);
         return;
       }
 

@@ -4,6 +4,7 @@ import TiltCard from "@/components/TiltCard";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectLikeButton from "@/components/ProjectLikeButton";
 import RichHighlightText from "@/components/RichHighlightText";
+import PdfViewer from "@/components/PdfViewer";
 
 export const dynamic = "force-dynamic";
 
@@ -107,28 +108,12 @@ export default async function ProjectDetailPage({ params }) {
           </TiltCard>
         </div>
 
-        {project.pdfUrl ? (
-          <section className="project-pdf-section" aria-label="Xem trực tiếp tệp PDF bài tập" data-reveal="up">
-            <div className="project-pdf-bar">
-              <div>
-                <p className="section-tag mono">Tệp bài làm gốc (nguyên bản PDF)</p>
-                <h2 className="project-pdf-title">{project.pdfFileName || project.title}</h2>
-              </div>
-              <a
-                href={project.pdfUrl}
-                download={project.pdfFileName || true}
-                className="pdf-download-btn mono"
-              >
-                Tải xuống PDF ({project.pageCount || ""} trang) ↓
-              </a>
-            </div>
-            <iframe
-              src={project.pdfUrl}
-              title={`Xem trực tiếp ${project.title}`}
-              className="project-pdf-frame"
-            />
-          </section>
-        ) : null}
+        <PdfViewer
+          pdfUrl={project.pdfUrl}
+          title={project.title}
+          pdfFileName={project.pdfFileName}
+          pageCount={project.pageCount}
+        />
 
         {nextProject && nextProject.slug !== project.slug ? (
           <div className="next-project-bar" data-reveal="zoom">
