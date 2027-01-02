@@ -5544,11 +5544,15 @@ section[id],
     border-color: rgba(244, 104, 131, 0.5);
   }
 
-  :root[data-theme="pastel"] .work-spotlight:hover,
-  :root[data-theme="pastel"] .next-project-bar:hover,
   :root[data-theme="pastel"] .process-tab:hover {
     background-color: rgba(244, 104, 131, 0.1);
     border-color: rgba(244, 104, 131, 0.5);
+  }
+
+  :root[data-theme="pastel"] .work-spotlight:hover,
+  :root[data-theme="pastel"] .next-project-bar:hover {
+    border-color: rgba(244, 104, 131, 0.68);
+    box-shadow: 0 24px 48px -22px rgba(244, 104, 131, 0.36);
   }
 
   :root[data-theme="pastel"] .filter-pill:hover,
