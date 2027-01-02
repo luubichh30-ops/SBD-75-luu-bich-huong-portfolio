@@ -3145,6 +3145,8 @@ a {
 
 .faq-item {
   border-bottom: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding-inline: 0.85rem;
 }
 
 .faq-question {
@@ -3173,6 +3175,10 @@ a {
   border: 1px solid var(--line-strong);
   background-color: var(--white);
   flex-shrink: 0;
+  transition:
+    transform 0.22s var(--ease-out),
+    background-color 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out);
 }
 
 .faq-icon::before,
@@ -4260,14 +4266,28 @@ html.reveal-ready [data-reveal].is-settled {
   }
 
   .faq-item:hover {
-    scale: 1.015;
+    scale: 1.022;
     border-color: var(--accent);
-    background-color: var(--white);
-    box-shadow: 0 14px 28px -18px rgba(14, 14, 14, 0.25);
+    background-color: rgba(244, 115, 15, 0.08);
+    box-shadow: 0 14px 30px -16px rgba(244, 115, 15, 0.35);
   }
 
   .faq-question:hover {
     color: var(--accent-deep);
+  }
+
+  .faq-item:hover .faq-icon,
+  .faq-question:hover .faq-icon {
+    transform: scale(1.16) rotate(90deg);
+    background-color: var(--accent-deep);
+    border-color: var(--accent-deep);
+  }
+
+  .faq-item:hover .faq-icon::before,
+  .faq-item:hover .faq-icon::after,
+  .faq-question:hover .faq-icon::before,
+  .faq-question:hover .faq-icon::after {
+    background-color: #ffffff;
   }
 
   .faq-question:active {
@@ -4334,7 +4354,15 @@ html.reveal-ready [data-reveal].is-settled {
     background-color: #1f1c19;
   }
 
-  :root[data-theme="dark"] .faq-item:hover,
+  :root[data-theme="dark"] .faq-item:hover {
+    background-color: rgba(244, 115, 15, 0.16);
+    border-color: var(--accent);
+  }
+
+  :root[data-theme="dark"] .faq-question:hover {
+    color: #ff9a52;
+  }
+
   :root[data-theme="dark"] .editorial-col:hover,
   :root[data-theme="dark"] .profile-strip-item:hover {
     background-color: rgba(244, 115, 15, 0.1);
