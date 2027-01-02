@@ -5532,6 +5532,37 @@ section[id],
     border-color: #f46883;
     box-shadow: 0 14px 30px -16px rgba(244, 104, 131, 0.32);
   }
+
+  :root[data-theme="pastel"] .editorial-col:hover,
+  :root[data-theme="pastel"] .profile-strip-item:hover {
+    background-color: rgba(244, 104, 131, 0.1);
+    border-color: rgba(244, 104, 131, 0.5);
+  }
+
+  :root[data-theme="pastel"] .hero-note-card:hover {
+    background-color: #ffe4ec;
+    border-color: rgba(244, 104, 131, 0.5);
+  }
+
+  :root[data-theme="pastel"] .work-spotlight:hover,
+  :root[data-theme="pastel"] .next-project-bar:hover,
+  :root[data-theme="pastel"] .process-tab:hover {
+    background-color: rgba(244, 104, 131, 0.1);
+    border-color: rgba(244, 104, 131, 0.5);
+  }
+
+  :root[data-theme="pastel"] .filter-pill:hover,
+  :root[data-theme="pastel"] .work-inspect-btn:hover,
+  :root[data-theme="pastel"] .like-btn:hover,
+  :root[data-theme="pastel"] .theme-toggle:hover,
+  :root[data-theme="pastel"] .menu-toggle:hover,
+  :root[data-theme="pastel"] .back-to-top:hover,
+  :root[data-theme="pastel"] .work-tool-chip:hover,
+  :root[data-theme="pastel"] .intro-hl-orange:hover {
+    background-color: rgba(244, 104, 131, 0.16);
+    color: #d63d5c;
+    border-color: rgba(244, 104, 131, 0.45);
+  }
 }
 
 /* Tối ưu phần header trang chi tiết dự án trên điện thoại cho thoáng & gọn */
