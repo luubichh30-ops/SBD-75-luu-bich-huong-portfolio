@@ -5438,6 +5438,11 @@ section[id],
   background: radial-gradient(circle at 42% 36%, #ff9eb5 0%, #f46883 50%, #d63d5c 100%);
 }
 
+:root[data-theme="pastel"] .hero-title,
+:root[data-theme="pastel"] .hero-eyebrow {
+  text-shadow: 0 4px 18px rgba(138, 22, 52, 0.28);
+}
+
 :root[data-theme="pastel"] .band-card {
   background: linear-gradient(135deg, #ff8da3 0%, #f46883 100%);
   color: #ffffff;

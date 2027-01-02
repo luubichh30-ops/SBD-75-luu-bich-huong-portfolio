@@ -118,20 +118,21 @@ export default function HeroScene() {
         }
       }
 
-      // 2) 5.500 bông hoa li ti rơi tuần hoàn (2.200 trên mobile) cho chế độ Hồng Đào Pastel
+      // 2) 180 bông hoa li ti trong suốt rơi nhanh & thoáng mắt (80 trên mobile) cho chế độ Hồng Đào Pastel
       if (sprites.length === 0) {
         sprites = createSakuraSprites();
       }
-      const flowerCount = isMobile ? 2200 : 5500;
+      const flowerCount = isMobile ? 80 : 180;
       flowers = Array.from({ length: flowerCount }, () => ({
         x: Math.random() * w,
         y: Math.random() * h,
-        vy: 0.45 + Math.random() * 1.15,
-        vx: (Math.random() - 0.5) * 0.35,
+        vy: 1.35 + Math.random() * 1.85,
+        vx: (Math.random() - 0.5) * 0.55,
         swayPhase: Math.random() * Math.PI * 2,
-        swayAmp: 0.25 + Math.random() * 0.45,
+        swayAmp: 0.35 + Math.random() * 0.55,
         spriteIdx: Math.floor(Math.random() * sprites.length),
-        scale: 0.42 + Math.random() * 0.48
+        scale: 0.5 + Math.random() * 0.5,
+        alpha: 0.28 + Math.random() * 0.24
       }));
     };
 
@@ -171,31 +172,47 @@ export default function HeroScene() {
     window.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("mouseleave", onLeave);
 
+    let heroVisible = true;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        heroVisible = entry.isIntersecting;
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(host);
+
     let rafId = 0;
     let globalAngle = 0;
 
     const tick = (nowMs = 0) => {
+      if (!heroVisible || document.hidden) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
       ctx.clearRect(0, 0, w, h);
       const tSec = nowMs * 0.001;
 
       if (isPastel) {
-        // Chế độ Hồng Đào Pastel: 5.500 bông hoa nhỏ li ti rơi tuần hoàn
+        // Chế độ Hồng Đào Pastel: hoa li ti mờ nhẹ rơi nhanh, thoáng và giữ chữ nổi bật
         for (let i = 0; i < flowers.length; i += 1) {
           const f = flowers[i];
           f.y += f.vy;
-          f.x += f.vx + Math.sin(tSec * 1.1 + f.swayPhase) * f.swayAmp;
+          f.x += f.vx + Math.sin(tSec * 1.4 + f.swayPhase) * f.swayAmp;
 
-          if (f.y > h + 14) {
-            f.y = -14;
+          if (f.y > h + 16) {
+            f.y = -16;
             f.x = Math.random() * w;
           }
-          if (f.x < -14) f.x = w + 12;
-          else if (f.x > w + 14) f.x = -12;
+          if (f.x < -16) f.x = w + 12;
+          else if (f.x > w + 16) f.x = -12;
 
           const sp = sprites[f.spriteIdx];
           const sz = sp.width * f.scale;
+          ctx.globalAlpha = f.alpha;
           ctx.drawImage(sp, f.x, f.y, sz, sz);
         }
+        ctx.globalAlpha = 1;
       } else {
         // Chế độ Sáng / Tối: 1.600 nơ-ron xoay tròn nhanh hơn một chút
         const cx = w * 0.5;
@@ -262,6 +279,7 @@ export default function HeroScene() {
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      io.disconnect();
       themeObserver.disconnect();
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("mouseleave", onLeave);
