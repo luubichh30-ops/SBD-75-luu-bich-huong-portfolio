@@ -81,6 +81,7 @@ export default function CustomCursor() {
   const [sizeId, setSizeId] = useState("md");
   const [colorId, setColorId] = useState("orange");
   const [sparkleTrail, setSparkleTrail] = useState(true);
+  const [isPastelTheme, setIsPastelTheme] = useState(false);
 
   const rootRef = useRef(null);
   const dotRef = useRef(null);
@@ -97,8 +98,24 @@ export default function CustomCursor() {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsPastelTheme(document.documentElement.dataset.theme === "pastel");
+    };
+    syncTheme();
+    const obs = new MutationObserver(syncTheme);
+    obs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"]
+    });
+    return () => obs.disconnect();
+  }, []);
+
   const activeSize = SIZES.find((s) => s.id === sizeId) || SIZES[1];
-  const activeColor = COLORS.find((c) => c.id === colorId) || COLORS[0];
+  const activeColor = isPastelTheme
+    ? { id: "pastel-pink", hex: "#fb7185", glow: "rgba(251, 113, 133, 0.55)" }
+    : COLORS.find((c) => c.id === colorId) || COLORS[0];
+  const effectiveStyleId = isPastelTheme ? "flower" : styleId;
 
   useEffect(() => {
     if (!isDesktop || !enabled) {
@@ -266,18 +283,34 @@ export default function CustomCursor() {
           hasCanvasContent = false;
         }
         if (isPointerInside && swarm.length > 0) {
-          ctx.fillStyle = moteColor;
+          const pastelPalette = ["#fde047", "#fda4af", "#86efac", "#fffaf5"];
           for (let i = 0; i < swarm.length; i += 1) {
             const p = swarm[i];
             p.angle += p.speed;
             const jitter = Math.sin(now * 0.003 + p.phase) * 3.5;
             const dist = (p.baseDist + jitter) * sizeMul;
-            const px = tx + Math.cos(p.angle) * dist;;
+            const px = tx + Math.cos(p.angle) * dist;
             const py = ty + Math.sin(p.angle) * dist;
             const twinkle = 0.55 + 0.45 * Math.sin(now * p.pulseSpeed + p.phase);
-            const sz = p.size * 2;
             ctx.globalAlpha = p.baseAlpha * twinkle;
-            ctx.fillRect(px - p.size, py - p.size, sz, sz);
+            if (isPastelTheme) {
+              ctx.fillStyle = pastelPalette[i % pastelPalette.length];
+              if (i % 3 === 0) {
+                // Hạt phấn hoa tròn nhỏ
+                ctx.beginPath();
+                ctx.arc(px, py, p.size * 0.95, 0, Math.PI * 2);
+                ctx.fill();
+              } else {
+                // Cánh hoa / chiếc lá li ti xoay nhẹ
+                ctx.beginPath();
+                ctx.ellipse(px, py, p.size * 1.45, p.size * 0.72, p.angle + p.phase, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            } else {
+              ctx.fillStyle = moteColor;
+              const sz = p.size * 2;
+              ctx.fillRect(px - p.size, py - p.size, sz, sz);
+            }
           }
           ctx.globalAlpha = 1;
           prevCanvasX = tx;
@@ -302,7 +335,7 @@ export default function CustomCursor() {
       trailLayer.innerHTML = "";
       ctx.clearRect(0, 0, viewW, viewH);
     };
-  }, [isDesktop, enabled, sparkleTrail, activeColor.hex, activeSize.scale]);
+  }, [isDesktop, enabled, sparkleTrail, activeColor.hex, activeSize.scale, isPastelTheme]);
 
   if (!isDesktop) return null;
 
@@ -311,7 +344,7 @@ export default function CustomCursor() {
       {enabled ? (
         <div
           ref={rootRef}
-          className={`custom-cursor cursor-style-${styleId}`}
+          className={`custom-cursor cursor-style-${effectiveStyleId}`}
           style={{
             "--cursor-scale": activeSize.scale,
             "--cursor-color": activeColor.hex,
@@ -327,7 +360,7 @@ export default function CustomCursor() {
           </div>
           <div ref={dotRef} className="cursor-dot">
             <span className="cursor-dot-core">
-              <CursorIcon styleId={styleId} />
+              <CursorIcon styleId={effectiveStyleId} />
             </span>
           </div>
         </div>
