@@ -5418,6 +5418,52 @@ section[id],
   --accent-band: #ff859d;
 }
 
+:root[data-theme="pastel"] .site-header::before {
+  background-color: rgba(255, 245, 247, 0.9);
+}
+
+:root[data-theme="pastel"] .bg-tint-about {
+  background: linear-gradient(180deg, #fff5f7 0%, #fde8ee 100%);
+}
+
+:root[data-theme="pastel"] .bg-tint-goals {
+  background: linear-gradient(180deg, #fce8ee 0%, #f9dde6 100%);
+}
+
+:root[data-theme="pastel"] .bg-tint-closing {
+  background: linear-gradient(180deg, #ffeef2 0%, #fff5f7 100%);
+}
+
+:root[data-theme="pastel"] .hero-frame {
+  background: radial-gradient(circle at 42% 36%, #ff9eb5 0%, #f46883 50%, #d63d5c 100%);
+}
+
+:root[data-theme="pastel"] .band-card {
+  background: linear-gradient(135deg, #ff8da3 0%, #f46883 100%);
+  color: #ffffff;
+}
+
+:root[data-theme="pastel"] .band-tag,
+:root[data-theme="pastel"] .band-statement,
+:root[data-theme="pastel"] .band-link {
+  color: #ffffff;
+}
+
+:root[data-theme="pastel"] .band-link::after {
+  background-color: #ffffff;
+}
+
+:root[data-theme="pastel"] .pillar-theme-vermilion,
+:root[data-theme="pastel"] .stat-tile-orange,
+:root[data-theme="pastel"] .interest-tone-orange,
+:root[data-theme="pastel"] .work-theme-vermilion .work-visual-wrap {
+  background: linear-gradient(135deg, #ff9ab0 0%, #f46883 100%);
+}
+
+:root[data-theme="pastel"] .analytics-bar-fill {
+  background: linear-gradient(90deg, #ff9ab0 0%, #f46883 100%);
+}
+
 .theme-toggle.is-pastel {
   background-color: #ffe4ec;
   border-color: #fda4af;
