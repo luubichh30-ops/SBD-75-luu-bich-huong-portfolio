@@ -3863,12 +3863,15 @@ a {
 :root[data-theme="dark"] .band-link,
 :root[data-theme="dark"] .pillar-theme-vermilion,
 :root[data-theme="dark"] .interest-tone-orange,
-:root[data-theme="dark"] .stat-tile-orange {
-  color: #120904;
+:root[data-theme="dark"] .stat-tile-orange,
+:root[data-theme="dark"] .hero-eyebrow,
+:root[data-theme="dark"] .hero-text-link {
+  color: #ffffff;
 }
 
-:root[data-theme="dark"] .band-link::after {
-  background-color: #120904;
+:root[data-theme="dark"] .band-link::after,
+:root[data-theme="dark"] .hero-text-link::after {
+  background-color: #ffffff;
 }
 
 :root[data-theme="dark"] .hero-title {
@@ -3876,7 +3879,16 @@ a {
 }
 
 :root[data-theme="dark"] .hero-title-dot {
-  color: #0e0e0e;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .footer-name-main,
+:root[data-theme="dark"] .footer-wordmark,
+:root[data-theme="dark"] .back-to-top,
+:root[data-theme="dark"] .footer-nav a,
+:root[data-theme="dark"] .footer-status,
+:root[data-theme="dark"] .footer-copy {
+  color: #ffffff;
 }
 
 :root[data-theme="dark"] .about-school-chip,
