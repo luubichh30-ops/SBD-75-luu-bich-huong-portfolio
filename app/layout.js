@@ -1,4 +1,4 @@
-import { Be_Vietnam_Pro, Big_Shoulders, JetBrains_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, Big_Shoulders, Dancing_Script, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -29,6 +29,13 @@ const mono = JetBrains_Mono({
   variable: "--font-mono"
 });
 
+const script = Dancing_Script({
+  subsets: ["latin", "vietnamese"],
+  weight: ["600", "700"],
+  display: "swap",
+  variable: "--font-script"
+});
+
 export const metadata = {
   title: {
     default: "Portfolio — Lưu Bích Hương",
@@ -47,14 +54,14 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="vi"
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      className={`${display.variable} ${sans.variable} ${mono.variable} ${script.variable}`}
       suppressHydrationWarning
     >
       <body id="top" suppressHydrationWarning>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "document.documentElement.classList.add('reveal-ready');try{var t=localStorage.getItem('lbhuong_theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}"
+              "document.documentElement.classList.add('reveal-ready');try{var t=localStorage.getItem('lbhuong_theme');if(t==='dark'||t==='light'||t==='pastel'){document.documentElement.dataset.theme=t;}}catch(e){}"
           }}
         />
         <a className="skip-link" href="#main-content">

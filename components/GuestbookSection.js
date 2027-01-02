@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import TiltCard from "./TiltCard";
+import { spawnHeartBurst } from "@/lib/confettiBurst";
 
 const ROLE_FILTERS = ["Tất cả", "Giảng viên", "Bạn cùng lớp", "Khách ghé thăm"];
 
@@ -52,8 +53,9 @@ export default function GuestbookSection() {
     }
   };
 
-  const handleLikeEntry = async (id) => {
+  const handleLikeEntry = async (id, event) => {
     if (likedIds[id]) return;
+    spawnHeartBurst(event.currentTarget);
     setLikedIds((prev) => ({ ...prev, [id]: true }));
     setEntries((prev) =>
       prev.map((item) => (item.id === id ? { ...item, likes: (item.likes || 0) + 1 } : item))
@@ -183,7 +185,7 @@ export default function GuestbookSection() {
                       <button
                         type="button"
                         className={`like-btn mono guestbook-like-btn${likedIds[entry.id] ? " is-liked" : ""}`}
-                        onClick={() => handleLikeEntry(entry.id)}
+                        onClick={(e) => handleLikeEntry(entry.id, e)}
                         aria-label={`Thích lời nhắn của ${entry.author}`}
                       >
                         ♥ {entry.likes || 0}

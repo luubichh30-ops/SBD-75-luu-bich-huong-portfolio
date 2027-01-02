@@ -5398,3 +5398,122 @@ section[id],
     gap: 0.35rem;
   }
 }
+
+/* ==========================================================================
+   Part 2 — Nét điệu đà, nữ tính (Script Signature, Ribbon Marquee, Confetti, Pastel Đào)
+   ========================================================================== */
+:root[data-theme="pastel"] {
+  --paper: #fff5f7;
+  --paper-alt: #fde8ee;
+  --cream: #fff9fb;
+  --cream-soft: #fde2ea;
+  --white: #ffffff;
+  --ink: #2b1820;
+  --ink-soft: #4e2d3a;
+  --muted: #845968;
+  --line: rgba(190, 75, 115, 0.14);
+  --line-strong: rgba(190, 75, 115, 0.28);
+  --accent: #f46883;
+  --accent-deep: #d63d5c;
+  --accent-band: #ff859d;
+}
+
+.theme-toggle.is-pastel {
+  background-color: #ffe4ec;
+  border-color: #fda4af;
+}
+
+.footer-script-sign {
+  font-family: var(--font-script), cursive;
+  font-size: clamp(1.7rem, 4vw, 3.2rem);
+  font-weight: 700;
+  color: var(--accent);
+  margin-left: 0.6rem;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+
+.ribbon-marquee {
+  margin-top: var(--outer-pad);
+  overflow: hidden;
+  padding: 0.72rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(255, 228, 230, 0.45) 0%, rgba(255, 237, 213, 0.55) 50%, rgba(255, 228, 230, 0.45) 100%);
+}
+
+:root[data-theme="dark"] .ribbon-marquee {
+  background: linear-gradient(90deg, rgba(244, 115, 15, 0.1) 0%, rgba(251, 113, 133, 0.12) 50%, rgba(244, 115, 15, 0.1) 100%);
+}
+
+.ribbon-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: ribbonScroll 28s linear infinite;
+}
+
+.ribbon-item {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+@keyframes ribbonScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.heart-burst-particle {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  font-size: 1.05rem;
+  transform: translate(-50%, -50%) scale(0.6);
+  animation: heartBurstAnim 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes heartBurstAnim {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--bx) * 1.25), calc(-50% + var(--by) - 14px)) scale(0.7);
+  }
+}
+
+.about-sparkle-stage::before,
+.about-sparkle-stage::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 68px;
+  height: 22px;
+  background-color: rgba(253, 164, 175, 0.55);
+  border: 1px dashed rgba(244, 63, 94, 0.35);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.about-sparkle-stage::before {
+  left: 22px;
+  transform: rotate(-14deg);
+}
+
+.about-sparkle-stage::after {
+  right: 22px;
+  background-color: rgba(253, 186, 116, 0.55);
+  border-color: rgba(244, 115, 15, 0.35);
+  transform: rotate(12deg);
+}

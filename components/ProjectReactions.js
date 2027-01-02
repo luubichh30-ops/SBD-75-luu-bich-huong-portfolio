@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { spawnHeartBurst } from "@/lib/confettiBurst";
 
 const REACTIONS = [
   { key: "clear", emoji: "✨", label: "Bố cục rõ" },
@@ -17,8 +18,9 @@ export default function ProjectReactions({ slug, initialReactions }) {
   const [picked, setPicked] = useState({});
   const [busyKey, setBusyKey] = useState("");
 
-  const handleReact = async (key) => {
+  const handleReact = async (key, event) => {
     if (busyKey) return;
+    spawnHeartBurst(event.currentTarget);
     setBusyKey(key);
     setCounts((prev) => ({ ...prev, [key]: prev[key] + 1 }));
     setPicked((prev) => ({ ...prev, [key]: true }));
@@ -52,7 +54,7 @@ export default function ProjectReactions({ slug, initialReactions }) {
             key={item.key}
             type="button"
             className={`reaction-pill mono${picked[item.key] ? " is-picked" : ""}`}
-            onClick={() => handleReact(item.key)}
+            onClick={(e) => handleReact(item.key, e)}
             disabled={busyKey === item.key}
           >
             <span aria-hidden="true">{item.emoji}</span>

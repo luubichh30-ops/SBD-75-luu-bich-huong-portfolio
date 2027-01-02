@@ -1,11 +1,14 @@
 import TransitionLink from "./TransitionLink";
 import MagneticLink from "./MagneticLink";
+import RibbonMarquee from "./RibbonMarquee";
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="site-footer">
+    <>
+      <RibbonMarquee />
+      <footer className="site-footer">
       <div className="footer-top">
         <div className="footer-identity">
           <p className="footer-name">
@@ -29,7 +32,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-wordmark" aria-hidden="true">
-        _lbhuong_
+        _lbhuong_ <span className="footer-script-sign">Bích Hương ✨</span>
       </div>
 
       <div className="footer-bottom">
@@ -41,5 +44,6 @@ export default function Footer() {
         </MagneticLink>
       </div>
     </footer>
+    </>
   );
 }

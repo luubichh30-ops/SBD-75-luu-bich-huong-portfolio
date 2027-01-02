@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { spawnHeartBurst } from "@/lib/confettiBurst";
 
 export default function ProjectLikeButton({ slug, initialLikes = 0 }) {
   const [likes, setLikes] = useState(initialLikes);
   const [loading, setLoading] = useState(false);
   const [liked, setLiked] = useState(false);
 
-  const handleLike = async () => {
+  const handleLike = async (event) => {
     if (loading) return;
+    spawnHeartBurst(event.currentTarget);
     setLoading(true);
     try {
       const res = await fetch(`/api/projects/${encodeURIComponent(slug)}`, {
