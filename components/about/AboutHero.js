@@ -16,7 +16,8 @@ export default function AboutHero() {
             </div>
 
             <h1 className="about-display" id="about-page-title" data-reveal="left" style={{ "--reveal-delay": "80ms" }}>
-              Xin chào, mình là{" "}
+              Xin chào, mình là
+              <br />
               <span className="about-name-accent">Lưu Bích Hương.</span>
             </h1>
 
