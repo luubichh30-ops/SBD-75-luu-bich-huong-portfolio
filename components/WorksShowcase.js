@@ -91,12 +91,20 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
   const [selectedSlug, setSelectedSlug] = useState("");
   const [loading, setLoading] = useState(true);
 
-  // Form thêm bài tập động trực tiếp lên server
+  // Form thêm bài tập động trực tiếp lên server (kèm upload PDF & ảnh minh họa)
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
+  const [moduleCode, setModuleCode] = useState("");
   const [category, setCategory] = useState("Kỹ năng & Dữ liệu số");
   const [summary, setSummary] = useState("");
+  const [processText, setProcessText] = useState("");
+  const [outcomeText, setOutcomeText] = useState("");
   const [tools, setTools] = useState("");
+  const [coverImage, setCoverImage] = useState("");
+  const [coverFileName, setCoverFileName] = useState("");
+  const [pdfUrl, setPdfUrl] = useState("");
+  const [pdfFileName, setPdfFileName] = useState("");
+  const [pageCount, setPageCount] = useState("");
   const [formMsg, setFormMsg] = useState("");
 
   useEffect(() => {
@@ -121,15 +129,86 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
     return () => controller.abort();
   }, [activeCategory, query]);
 
+  const handleCoverUpload = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      setFormMsg("Vui lòng chọn tệp hình ảnh hợp lệ (JPG, PNG, WEBP).");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxW = 1200;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL("image/jpeg", 0.84);
+        setCoverImage(compressed);
+        setCoverFileName(file.name);
+        setFormMsg("");
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handlePdfUpload = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      setFormMsg("Tệp bài tập cần có định dạng .pdf.");
+      return;
+    }
+    if (file.size > 4.5 * 1024 * 1024) {
+      setFormMsg("Tệp PDF vượt quá 4.5 MB, vui lòng nén nhẹ hơn hoặc dán link PDF.");
+      return;
+    }
+    const dataReader = new FileReader();
+    dataReader.onload = () => {
+      setPdfUrl(String(dataReader.result || ""));
+      setPdfFileName(file.name);
+      setFormMsg("");
+    };
+    dataReader.readAsDataURL(file);
+
+    // Ước lượng số trang PDF từ nội dung nhị phân
+    const textReader = new FileReader();
+    textReader.onload = () => {
+      const raw = String(textReader.result || "");
+      const matches = raw.match(/\/Type\s*\/Page[^s]/g);
+      if (matches && matches.length > 0) {
+        setPageCount(String(matches.length));
+      }
+    };
+    textReader.readAsBinaryString(file);
+  };
+
   const handleCreate = async (event) => {
     event.preventDefault();
     if (!title.trim() || !summary.trim()) return;
-    setFormMsg("Đang lưu bài tập...");
+    setFormMsg("Đang lưu bài tập kèm tệp đính kèm...");
     try {
       const res = await fetch("/api/projects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, category, summary, tools })
+        body: JSON.stringify({
+          title,
+          moduleCode,
+          category,
+          summary,
+          process: processText,
+          outcome: outcomeText,
+          tools,
+          coverImage,
+          pdfUrl,
+          pdfFileName,
+          pageCount: pageCount ? Number(pageCount) : undefined
+        })
       });
       const data = await res.json();
       if (!res.ok) {
@@ -138,8 +217,16 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
         setProjects((prev) => [data.project, ...prev]);
         setSelectedSlug(data.project.slug);
         setTitle("");
+        setModuleCode("");
         setSummary("");
+        setProcessText("");
+        setOutcomeText("");
         setTools("");
+        setCoverImage("");
+        setCoverFileName("");
+        setPdfUrl("");
+        setPdfFileName("");
+        setPageCount("");
         setFormMsg("Đã thêm bài tập mới vào cơ sở dữ liệu!");
         setShowForm(false);
       }
@@ -210,6 +297,14 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
 
         {showForm ? (
           <form className="create-project-form" onSubmit={handleCreate}>
+            <div className="create-form-head">
+              <div>
+                <p className="section-tag mono">Trình tải lên bài tập mới</p>
+                <h3 className="create-form-title">Thêm sản phẩm thực hành kèm PDF &amp; Ảnh minh họa</h3>
+              </div>
+              <span className="pill-tag mono">Hỗ trợ **in đậm** từ khóa</span>
+            </div>
+
             <div className="create-project-grid">
               <div className="form-field">
                 <label className="mono form-label" htmlFor="np-title">Tiêu đề bài tập *</label>
@@ -217,13 +312,23 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                   id="np-title"
                   className="form-input"
                   required
-                  placeholder="Ví dụ: Phân tích quy trình quản trị nhóm"
+                  placeholder="Ví dụ: Bài tập 7 — Phân tích quy trình quản trị nhóm"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                 />
               </div>
               <div className="form-field">
-                <label className="mono form-label" htmlFor="np-cat">Nhóm</label>
+                <label className="mono form-label" htmlFor="np-module">Mã bài tập / Học phần</label>
+                <input
+                  id="np-module"
+                  className="form-input"
+                  placeholder="Ví dụ: Bài tập 7 · Mục 7.4 · Tổng hợp"
+                  value={moduleCode}
+                  onChange={(e) => setModuleCode(e.target.value)}
+                />
+              </div>
+              <div className="form-field">
+                <label className="mono form-label" htmlFor="np-cat">Nhóm kỹ năng</label>
                 <select
                   id="np-cat"
                   className="form-input"
@@ -236,31 +341,177 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                 </select>
               </div>
             </div>
+
             <div className="form-field">
-              <label className="mono form-label" htmlFor="np-summary">Mô tả ngắn *</label>
+              <label className="mono form-label" htmlFor="np-summary">Mô tả ngắn * (dùng **chữ** để in đậm nhấn mạnh)</label>
               <textarea
                 id="np-summary"
                 className="form-input form-textarea"
                 rows={2}
                 required
-                placeholder="Mục tiêu và nội dung chính của bài tập..."
+                placeholder="Ví dụ: Thực hành sử dụng **Google Sheets** và **AI** để tổng hợp dữ liệu..."
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
               />
             </div>
+
+            <div className="create-project-grid create-project-grid-2">
+              <div className="form-field">
+                <label className="mono form-label" htmlFor="np-process">Cách thực hiện</label>
+                <textarea
+                  id="np-process"
+                  className="form-input form-textarea"
+                  rows={2}
+                  placeholder="Mô tả các bước triển khai bài tập..."
+                  value={processText}
+                  onChange={(e) => setProcessText(e.target.value)}
+                />
+              </div>
+              <div className="form-field">
+                <label className="mono form-label" htmlFor="np-outcome">Giá trị rút ra / Nhận xét</label>
+                <textarea
+                  id="np-outcome"
+                  className="form-input form-textarea"
+                  rows={2}
+                  placeholder="Kết quả đạt được và bài học rút ra..."
+                  value={outcomeText}
+                  onChange={(e) => setOutcomeText(e.target.value)}
+                />
+              </div>
+            </div>
+
             <div className="form-field">
               <label className="mono form-label" htmlFor="np-tools">Công cụ (cách nhau bằng dấu phẩy)</label>
               <input
                 id="np-tools"
                 className="form-input"
-                placeholder="Notion, Canva, Google Sheets"
+                placeholder="ChatGPT, Canva AI, Google Docs"
                 value={tools}
                 onChange={(e) => setTools(e.target.value)}
               />
             </div>
+
+            <div className="create-upload-grid">
+              <div className="upload-dropzone">
+                <label className="mono form-label" htmlFor="np-pdf-file">
+                  1. Tệp bài tập (PDF tối đa 4.5 MB)
+                </label>
+                <input
+                  id="np-pdf-file"
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  className="upload-file-input"
+                  onChange={handlePdfUpload}
+                />
+                <div className="upload-status-row mono">
+                  {pdfFileName ? (
+                    <span className="upload-ok">
+                      ✓ Đã chọn: {pdfFileName} {pageCount ? `(${pageCount} trang)` : ""}
+                    </span>
+                  ) : (
+                    <span>Chưa chọn tệp PDF từ máy</span>
+                  )}
+                  {pdfUrl ? (
+                    <button
+                      type="button"
+                      className="upload-clear-btn"
+                      onClick={() => {
+                        setPdfUrl("");
+                        setPdfFileName("");
+                        setPageCount("");
+                      }}
+                    >
+                      Xóa
+                    </button>
+                  ) : null}
+                </div>
+                <input
+                  type="url"
+                  className="form-input upload-url-fallback"
+                  placeholder="Hoặc dán đường dẫn PDF (https://...)"
+                  value={pdfUrl.startsWith("data:") ? "" : pdfUrl}
+                  onChange={(e) => {
+                    setPdfUrl(e.target.value);
+                    setPdfFileName(e.target.value ? "Tệp PDF liên kết ngoài" : "");
+                  }}
+                />
+              </div>
+
+              <div className="upload-dropzone">
+                <label className="mono form-label" htmlFor="np-cover-file">
+                  2. Ảnh minh họa bài tập (JPG, PNG, WEBP)
+                </label>
+                <input
+                  id="np-cover-file"
+                  type="file"
+                  accept="image/*"
+                  className="upload-file-input"
+                  onChange={handleCoverUpload}
+                />
+                {coverImage ? (
+                  <div className="upload-img-preview-wrap">
+                    <img src={coverImage} alt="Xem trước ảnh minh họa" className="upload-img-preview" />
+                    <div className="upload-status-row mono">
+                      <span className="upload-ok">✓ {coverFileName || "Đã tải ảnh"}</span>
+                      <button
+                        type="button"
+                        className="upload-clear-btn"
+                        onClick={() => {
+                          setCoverImage("");
+                          setCoverFileName("");
+                        }}
+                      >
+                        Xóa ảnh
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <p className="upload-hint mono">
+                    Chọn ảnh từ máy để hiển thị làm ảnh bìa cho thẻ bài tập (hoặc dán link ảnh bên dưới).
+                  </p>
+                )}
+                <input
+                  type="url"
+                  className="form-input upload-url-fallback"
+                  placeholder="Hoặc dán URL ảnh minh họa (https://...)"
+                  value={coverImage.startsWith("data:") ? "" : coverImage}
+                  onChange={(e) => {
+                    setCoverImage(e.target.value);
+                    setCoverFileName(e.target.value ? "Ảnh liên kết ngoài" : "");
+                  }}
+                />
+              </div>
+            </div>
+
+            {(title || summary || coverImage || pdfFileName) ? (
+              <div className="create-live-preview">
+                <p className="section-tag mono">Xem trước thẻ bài tập trên Portfolio</p>
+                <div className="preview-mini-card">
+                  {coverImage ? (
+                    <img src={coverImage} alt="Preview" className="preview-mini-img" />
+                  ) : (
+                    <div className="preview-mini-placeholder mono">Ảnh minh họa mặc định</div>
+                  )}
+                  <div className="preview-mini-body">
+                    <span className="pill-tag mono">{category}</span>
+                    {moduleCode ? <p className="work-module-line mono">{moduleCode}</p> : null}
+                    <h4 className="preview-mini-title">{title || "Tiêu đề bài tập mới"}</h4>
+                    <p className="preview-mini-summary">
+                      <RichHighlightText text={summary || "Mô tả ngắn bài tập sẽ hiện ở đây."} />
+                    </p>
+                    {pdfFileName ? (
+                      <span className="pdf-download-btn mono">
+                        Tải PDF ↓ · {pdfFileName}
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            ) : null}
+
             <div className="form-actions">
               <button type="submit" className="btn-pill btn-pill-accent">
-                <span>Lưu bài tập lên server</span>
+                <span>Đăng bài tập lên Portfolio</span>
                 <span className="pill-arrow" aria-hidden="true">↗</span>
               </button>
               {formMsg ? <span className="form-status mono">{formMsg}</span> : null}

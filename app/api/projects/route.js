@@ -30,11 +30,16 @@ export async function POST(request) {
   try {
     const body = await request.json();
     const title = String(body.title || "").trim();
-    const category = String(body.category || "Thiết kế & Web").trim();
+    const moduleCode = String(body.moduleCode || "").trim();
+    const category = String(body.category || "Kỹ năng & Dữ liệu số").trim();
     const summary = String(body.summary || "").trim();
     const process = String(body.process || "").trim();
     const outcome = String(body.outcome || "").trim();
     const toolsRaw = String(body.tools || "").trim();
+    const coverImage = String(body.coverImage || "").trim();
+    const pdfUrl = String(body.pdfUrl || "").trim();
+    const pdfFileName = String(body.pdfFileName || "").trim();
+    const pageCount = Number(body.pageCount) > 0 ? Number(body.pageCount) : undefined;
 
     if (!title || !summary) {
       return NextResponse.json(
@@ -61,6 +66,7 @@ export async function POST(request) {
     const created = {
       slug,
       index: nextIndex,
+      ...(moduleCode ? { moduleCode } : { moduleCode: `Bài tập ${Number(nextIndex)} · Sản phẩm bổ sung` }),
       category,
       year: String(new Date().getFullYear()),
       title,
@@ -73,6 +79,10 @@ export async function POST(request) {
       outcome:
         outcome ||
         "Hoàn thiện bài tập chỉn chu, lưu trữ trực tuyến và sẵn sàng chia sẻ cùng giảng viên, bạn bè.",
+      ...(coverImage ? { coverImage } : {}),
+      ...(pdfUrl ? { pdfUrl } : {}),
+      ...(pdfFileName ? { pdfFileName } : {}),
+      ...(pageCount ? { pageCount } : {}),
       likes: 1,
       views: 1
     };
