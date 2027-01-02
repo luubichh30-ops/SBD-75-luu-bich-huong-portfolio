@@ -54,7 +54,7 @@ function startThreeHero(THREE, host) {
   const outerIco = new THREE.IcosahedronGeometry(1.9, 1);
   const outerWire = new THREE.LineSegments(
     new THREE.WireframeGeometry(outerIco),
-    new THREE.LineBasicMaterial({ color: 0xfffaf5, transparent: true, opacity: 0.28 })
+    new THREE.LineBasicMaterial({ color: 0xfffaf5, transparent: true, opacity: isMobile ? 0.28 : 0.34 })
   );
   const innerOct = new THREE.OctahedronGeometry(1.05, 0);
   const innerWire = new THREE.LineSegments(
@@ -117,7 +117,8 @@ function startThreeHero(THREE, host) {
     camera.updateProjectionMatrix();
     worldHalfH = Math.tan(((camera.fov * Math.PI) / 180) * 0.5) * camera.position.z;
     worldHalfW = worldHalfH * camera.aspect;
-    sculpture.position.set(width < 1024 ? 0.15 : -1.25, 0.72, 0);
+    sculpture.position.set(width < 1024 ? 0.15 : 0.0, width < 1024 ? 0.72 : 0.1, 0);
+    sculpture.scale.setScalar(width < 1024 ? 1 : 1.48);
   };
   resize();
   const resizeObserver = new ResizeObserver(resize);
