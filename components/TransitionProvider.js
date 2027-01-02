@@ -33,6 +33,10 @@ export default function TransitionProvider({ children }) {
     busyRef.current = false;
     const overlay = overlayRef.current;
     const bar = barRef.current;
+    const shell = document.getElementById("page-transition-shell");
+    if (shell) {
+      gsap.set(shell, { clearProps: "transform,opacity" });
+    }
     if (!overlay || !bar) return;
 
     if (isReducedMotion()) {
@@ -139,8 +143,11 @@ export default function TransitionProvider({ children }) {
         return;
       }
 
-      // Giảm chuyển động: chuyển trang ngay lập tức
-      if (isReducedMotion()) {
+      // Thiết bị cảm ứng / điện thoại hoặc giảm chuyển động: chuyển trang trực tiếp ngay lập tức
+      const isTouchOrMobile =
+        typeof window !== "undefined" &&
+        window.matchMedia("(hover: none), (pointer: coarse), (max-width: 768px)").matches;
+      if (isReducedMotion() || isTouchOrMobile) {
         router.push(href);
         return;
       }
