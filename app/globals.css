@@ -2002,18 +2002,18 @@ a {
 .band-card-with-portrait .band-inner {
   position: relative;
   z-index: 2;
-  padding-right: clamp(0px, 28%, 360px);
+  padding-right: clamp(0px, 34%, 430px);
 }
 
 .band-card-with-portrait .band-statement {
-  max-width: 28ch;
+  max-width: 24.5ch;
   letter-spacing: -0.01em;
   line-height: 1.14;
 }
 
 .band-portrait-right {
   position: absolute;
-  right: clamp(1rem, 4.5vw, 4.5rem);
+  right: clamp(0.75rem, 2.5vw, 2.75rem);
   bottom: 0;
   z-index: 1;
   height: clamp(390px, 98%, 580px);
