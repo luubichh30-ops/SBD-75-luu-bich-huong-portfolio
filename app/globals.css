@@ -4804,7 +4804,7 @@ html.reveal-ready [data-reveal].is-settled {
   height: 100%;
   min-height: 360px;
   overflow: hidden;
-  background-color: var(--paper-alt);
+  background-color: #ffffff;
 }
 
 .work-stack-media .work-cover-img {
@@ -4813,7 +4813,8 @@ html.reveal-ready [data-reveal].is-settled {
   aspect-ratio: auto;
   border-radius: 0;
   box-shadow: none;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 0.75rem;
   transition: transform 0.65s var(--ease-out);
 }
 
