@@ -5491,6 +5491,49 @@ section[id],
   background-color: rgba(244, 104, 131, 0.14);
 }
 
+:root[data-theme="pastel"] .tilt-sheen {
+  background: radial-gradient(circle, rgba(244, 104, 131, 0.24) 0%, transparent 66%);
+}
+
+:root[data-theme="pastel"] .statement-box,
+:root[data-theme="pastel"] .about-sparkle-stage {
+  background: linear-gradient(145deg, rgba(255, 246, 248, 0.97) 0%, rgba(255, 232, 239, 0.94) 100%);
+  border-color: rgba(244, 104, 131, 0.45);
+  box-shadow: 0 18px 40px -26px rgba(244, 104, 131, 0.35);
+}
+
+:root[data-theme="pastel"] .about-sparkle-stage::after {
+  background-color: rgba(251, 113, 133, 0.45);
+  border-color: rgba(214, 61, 92, 0.35);
+}
+
+:root[data-theme="pastel"] .editorial-badge-ring svg path,
+:root[data-theme="pastel"] .editorial-badge-ring svg polygon {
+  stroke: #f46883;
+}
+
+:root[data-theme="pastel"] .editorial-badge-ring svg circle[fill] {
+  fill: #f46883;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="pastel"] .tilt-host:hover .tilt-surface {
+    border-color: rgba(244, 104, 131, 0.55);
+    box-shadow: 0 26px 48px -26px rgba(214, 61, 92, 0.3);
+  }
+
+  :root[data-theme="pastel"] .statement-box:hover {
+    border-color: #f46883;
+    box-shadow: 0 24px 48px -24px rgba(244, 104, 131, 0.45);
+  }
+
+  :root[data-theme="pastel"] .faq-item:hover {
+    background-color: rgba(244, 104, 131, 0.1);
+    border-color: #f46883;
+    box-shadow: 0 14px 30px -16px rgba(244, 104, 131, 0.32);
+  }
+}
+
 /* Tối ưu phần header trang chi tiết dự án trên điện thoại cho thoáng & gọn */
 @media (max-width: 768px) {
   .project-detail-page.page-start {
