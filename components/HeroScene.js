@@ -210,23 +210,24 @@ function startThreeHero(THREE, host) {
     const scrollShift = sharedMotionState.heroScrollProgress * 0.45;
 
     neuralGroup.scale.setScalar(0.86 + 0.14 * expand);
-    neuralGroup.rotation.y = Math.sin(elapsedSec * 0.18) * 0.08 + pointer.sx * 0.12 + scrollShift * 0.25;
-    neuralGroup.rotation.x = Math.cos(elapsedSec * 0.14) * 0.05 - pointer.sy * 0.08;
+    neuralGroup.rotation.z = elapsedSec * 0.085 + scrollShift * 0.2;
+    neuralGroup.rotation.y = pointer.sx * 0.08;
+    neuralGroup.rotation.x = -pointer.sy * 0.06;
 
     for (let i = 0; i < neuralCount; i += 1) {
       const b = neuralBase[i];
       const idx = i * 3;
-      const t = elapsedSec * (b.speed * 1.65) + b.phase;
-      let nx = b.x + Math.sin(t) * 0.42;
-      let ny = b.y + Math.cos(t * 0.85) * 0.38;
-      const nz = b.z + Math.sin(elapsedSec * 0.75 + b.phase) * 0.24;
+      const t = elapsedSec * (b.speed * 0.55) + b.phase;
+      let nx = b.x + Math.cos(t) * 0.16;
+      let ny = b.y + Math.sin(t) * 0.16;
+      const nz = b.z + Math.sin(elapsedSec * 0.4 + b.phase) * 0.1;
 
       if (pointer.active) {
         const dx = nx - pointer.wx;
         const dy = ny - pointer.wy;
         const dist = Math.hypot(dx, dy);
-        if (dist > 0.01 && dist < 2.8) {
-          const pull = (1 - dist / 2.8) * 0.35;
+        if (dist > 0.01 && dist < 2.6) {
+          const pull = (1 - dist / 2.6) * 0.22;
           nx += (dx / dist) * pull;
           ny += (dy / dist) * pull;
         }
@@ -334,14 +335,21 @@ function startCanvasNeuralFallback(host) {
   let nodes = [];
 
   const initNodes = () => {
-    const count = w < 768 ? 32 : 64;
-    nodes = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.55,
-      vy: (Math.random() - 0.5) * 0.55,
-      r: 2 + Math.random() * 2.6
-    }));
+    const count = w < 768 ? 34 : 68;
+    const span = Math.hypot(w, h) * 0.62;
+    nodes = Array.from({ length: count }, () => {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = Math.sqrt(Math.random()) * span;
+      return {
+        angle,
+        radius,
+        orbitPhase: Math.random() * Math.PI * 2,
+        orbitRadius: 6 + Math.random() * 10,
+        r: 2 + Math.random() * 2.5,
+        x: 0,
+        y: 0
+      };
+    });
   };
 
   const resize = () => {
@@ -372,28 +380,39 @@ function startCanvasNeuralFallback(host) {
   document.documentElement.addEventListener("mouseleave", onLeave);
 
   let rafId = 0;
-  const maxDist = w < 768 ? 145 : 185;
+  let globalAngle = 0;
+  const maxDist = w < 768 ? 145 : 190;
   const reduced = isReducedMotion();
 
-  const tick = () => {
+  const tick = (nowMs = 0) => {
     ctx.clearRect(0, 0, w, h);
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+    const tSec = nowMs * 0.001;
+
+    if (!reduced) {
+      globalAngle += 0.0016;
+    }
 
     for (let i = 0; i < nodes.length; i += 1) {
       const n = nodes[i];
-      if (!reduced) {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
+      const a = n.angle + globalAngle;
+      let px = cx + Math.cos(a) * n.radius + Math.cos(tSec * 0.6 + n.orbitPhase) * n.orbitRadius;
+      let py = cy + Math.sin(a) * n.radius + Math.sin(tSec * 0.6 + n.orbitPhase) * n.orbitRadius;
 
-        const dx = n.x - mx;
-        const dy = n.y - my;
+      if (!reduced) {
+        const dx = px - mx;
+        const dy = py - my;
         const d = Math.hypot(dx, dy);
         if (d > 1 && d < 140) {
-          n.x += (dx / d) * 1.1;
-          n.y += (dy / d) * 1.1;
+          const push = (1 - d / 140) * 14;
+          px += (dx / d) * push;
+          py += (dy / d) * push;
         }
       }
+
+      n.x = px;
+      n.y = py;
     }
 
     ctx.lineWidth = 1.1;
