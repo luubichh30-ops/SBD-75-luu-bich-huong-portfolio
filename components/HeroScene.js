@@ -2,6 +2,40 @@
 
 import { useEffect, useRef } from "react";
 
+function createSakuraSprites() {
+  const palettes = [
+    { petal: "rgba(255, 250, 252, 0.9)", center: "rgba(255, 195, 210, 0.95)", size: 16 },
+    { petal: "rgba(255, 224, 234, 0.88)", center: "rgba(244, 104, 131, 0.85)", size: 14 },
+    { petal: "rgba(255, 240, 245, 0.82)", center: "rgba(253, 186, 116, 0.9)", size: 12 }
+  ];
+
+  return palettes.map(({ petal, center, size }) => {
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const sctx = c.getContext("2d");
+    const cx = size * 0.5;
+    const cy = size * 0.5;
+    const r = size * 0.24;
+
+    sctx.fillStyle = petal;
+    for (let p = 0; p < 5; p += 1) {
+      const a = (Math.PI * 2 * p) / 5 - Math.PI * 0.5;
+      const px = cx + Math.cos(a) * r * 1.1;
+      const py = cy + Math.sin(a) * r * 1.1;
+      sctx.beginPath();
+      sctx.ellipse(px, py, r * 0.95, r * 0.62, a, 0, Math.PI * 2);
+      sctx.fill();
+    }
+
+    sctx.fillStyle = center;
+    sctx.beginPath();
+    sctx.arc(cx, cy, r * 0.45, 0, Math.PI * 2);
+    sctx.fill();
+    return c;
+  });
+}
+
 export default function HeroScene() {
   const canvasRef = useRef(null);
 
@@ -17,22 +51,24 @@ export default function HeroScene() {
     let h = 0;
     let nodes = [];
     let edges = [];
+    let flowers = [];
+    let sprites = [];
+    let isPastel = document.documentElement.dataset.theme === "pastel";
 
-    const initNodes = () => {
+    const initScene = () => {
       const isMobile = w < 768;
-      const count = isMobile ? 420 : 1000;
-      const span = Math.hypot(w, h) * 0.64;
 
+      // 1) Mạng lưới 1.600 nơ-ron (700 trên mobile) cho chế độ Sáng / Tối
+      const count = isMobile ? 700 : 1600;
+      const span = Math.hypot(w, h) * 0.65;
       nodes = Array.from({ length: count }, (_, i) => {
         const angle = Math.random() * Math.PI * 2;
         const radius = Math.sqrt(Math.random()) * span;
         return {
-          angle,
-          radius,
           orbitPhase: Math.random() * Math.PI * 2,
           orbitRadius: 3 + Math.random() * 6,
-          r: i % 5 === 0 ? 2.1 : 1.35,
-          isHub: i % 5 === 0,
+          r: i % 6 === 0 ? 2.0 : 1.25,
+          isHub: i % 6 === 0,
           baseX: Math.cos(angle) * radius,
           baseY: Math.sin(angle) * radius,
           x: 0,
@@ -40,11 +76,9 @@ export default function HeroScene() {
         };
       });
 
-      // Chia ô không gian (spatial hash) để nối mỗi nơ-ron với 2-3 nơ-ron gần nhất, chạy O(N) siêu mượt
-      const cellSize = isMobile ? 75 : 85;
+      const cellSize = isMobile ? 62 : 70;
       const maxDistSq = cellSize * cellSize;
       const grid = new Map();
-
       for (let i = 0; i < count; i += 1) {
         const gx = Math.floor(nodes[i].baseX / cellSize);
         const gy = Math.floor(nodes[i].baseY / cellSize);
@@ -83,21 +117,45 @@ export default function HeroScene() {
           }
         }
       }
+
+      // 2) 5.500 bông hoa li ti rơi tuần hoàn (2.200 trên mobile) cho chế độ Hồng Đào Pastel
+      if (sprites.length === 0) {
+        sprites = createSakuraSprites();
+      }
+      const flowerCount = isMobile ? 2200 : 5500;
+      flowers = Array.from({ length: flowerCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vy: 0.45 + Math.random() * 1.15,
+        vx: (Math.random() - 0.5) * 0.35,
+        swayPhase: Math.random() * Math.PI * 2,
+        swayAmp: 0.25 + Math.random() * 0.45,
+        spriteIdx: Math.floor(Math.random() * sprites.length),
+        scale: 0.42 + Math.random() * 0.48
+      }));
     };
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = host.clientWidth || window.innerWidth;
       h = host.clientHeight || 580;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      initNodes();
+      initScene();
     };
     resize();
 
     const ro = new ResizeObserver(resize);
     ro.observe(host);
+
+    const themeObserver = new MutationObserver(() => {
+      isPastel = document.documentElement.dataset.theme === "pastel";
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"]
+    });
 
     let mx = -9999;
     let my = -9999;
@@ -118,66 +176,83 @@ export default function HeroScene() {
 
     const tick = (nowMs = 0) => {
       ctx.clearRect(0, 0, w, h);
-      const cx = w * 0.5;
-      const cy = h * 0.5;
       const tSec = nowMs * 0.001;
 
-      // Xoay tròn đều với tốc độ chậm, dịu mắt
-      globalAngle += 0.0014;
-      const cosG = Math.cos(globalAngle);
-      const sinG = Math.sin(globalAngle);
+      if (isPastel) {
+        // Chế độ Hồng Đào Pastel: 5.500 bông hoa nhỏ li ti rơi tuần hoàn
+        for (let i = 0; i < flowers.length; i += 1) {
+          const f = flowers[i];
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(tSec * 1.1 + f.swayPhase) * f.swayAmp;
 
-      for (let i = 0; i < nodes.length; i += 1) {
-        const n = nodes[i];
-        let px = cx + (n.baseX * cosG - n.baseY * sinG) + Math.cos(tSec * 0.55 + n.orbitPhase) * n.orbitRadius;
-        let py = cy + (n.baseX * sinG + n.baseY * cosG) + Math.sin(tSec * 0.55 + n.orbitPhase) * n.orbitRadius;
+          if (f.y > h + 14) {
+            f.y = -14;
+            f.x = Math.random() * w;
+          }
+          if (f.x < -14) f.x = w + 12;
+          else if (f.x > w + 14) f.x = -12;
 
-        const dx = px - mx;
-        const dy = py - my;
-        const distSq = dx * dx + dy * dy;
-        if (distSq > 1 && distSq < 19600) {
-          const d = Math.sqrt(distSq);
-          const push = (1 - d / 140) * 12;
-          px += (dx / d) * push;
-          py += (dy / d) * push;
+          const sp = sprites[f.spriteIdx];
+          const sz = sp.width * f.scale;
+          ctx.drawImage(sp, f.x, f.y, sz, sz);
+        }
+      } else {
+        // Chế độ Sáng / Tối: 1.600 nơ-ron xoay tròn nhanh hơn một chút
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        globalAngle += 0.0026;
+        const cosG = Math.cos(globalAngle);
+        const sinG = Math.sin(globalAngle);
+
+        for (let i = 0; i < nodes.length; i += 1) {
+          const n = nodes[i];
+          let px = cx + (n.baseX * cosG - n.baseY * sinG) + Math.cos(tSec * 0.8 + n.orbitPhase) * n.orbitRadius;
+          let py = cy + (n.baseX * sinG + n.baseY * cosG) + Math.sin(tSec * 0.8 + n.orbitPhase) * n.orbitRadius;
+
+          const dx = px - mx;
+          const dy = py - my;
+          const distSq = dx * dx + dy * dy;
+          if (distSq > 1 && distSq < 19600) {
+            const d = Math.sqrt(distSq);
+            const push = (1 - d / 140) * 12;
+            px += (dx / d) * push;
+            py += (dy / d) * push;
+          }
+
+          n.x = px;
+          n.y = py;
         }
 
-        n.x = px;
-        n.y = py;
-      }
+        ctx.lineWidth = 0.78;
+        ctx.strokeStyle = "rgba(255, 250, 245, 0.19)";
+        ctx.beginPath();
+        for (let e = 0; e < edges.length; e += 2) {
+          const a = nodes[edges[e]];
+          const b = nodes[edges[e + 1]];
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+        }
+        ctx.stroke();
 
-      // Gộp tất cả dây liên kết nơ-ron vào 1 lệnh stroke duy nhất để giữ 60-120fps
-      ctx.lineWidth = 0.85;
-      ctx.strokeStyle = "rgba(255, 250, 245, 0.2)";
-      ctx.beginPath();
-      for (let e = 0; e < edges.length; e += 2) {
-        const a = nodes[edges[e]];
-        const b = nodes[edges[e + 1]];
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-      }
-      ctx.stroke();
+        ctx.fillStyle = "rgba(255, 250, 245, 0.16)";
+        ctx.beginPath();
+        for (let i = 0; i < nodes.length; i += 1) {
+          const n = nodes[i];
+          if (!n.isHub) continue;
+          ctx.moveTo(n.x + n.r * 2.1, n.y);
+          ctx.arc(n.x, n.y, n.r * 2.1, 0, Math.PI * 2);
+        }
+        ctx.fill();
 
-      // Vầng sáng nhẹ cho các nút nơ-ron chính
-      ctx.fillStyle = "rgba(255, 250, 245, 0.16)";
-      ctx.beginPath();
-      for (let i = 0; i < nodes.length; i += 1) {
-        const n = nodes[i];
-        if (!n.isHub) continue;
-        ctx.moveTo(n.x + n.r * 2.1, n.y);
-        ctx.arc(n.x, n.y, n.r * 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 250, 245, 0.74)";
+        ctx.beginPath();
+        for (let i = 0; i < nodes.length; i += 1) {
+          const n = nodes[i];
+          ctx.moveTo(n.x + n.r, n.y);
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
       }
-      ctx.fill();
-
-      // Vẽ toàn bộ 1000 nút nơ-ron trong 1 lệnh fill duy nhất
-      ctx.fillStyle = "rgba(255, 250, 245, 0.72)";
-      ctx.beginPath();
-      for (let i = 0; i < nodes.length; i += 1) {
-        const n = nodes[i];
-        ctx.moveTo(n.x + n.r, n.y);
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      }
-      ctx.fill();
 
       rafId = requestAnimationFrame(tick);
     };
@@ -187,6 +262,7 @@ export default function HeroScene() {
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("mouseleave", onLeave);
     };
