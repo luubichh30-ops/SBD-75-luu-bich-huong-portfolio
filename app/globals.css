@@ -945,6 +945,28 @@ a {
   opacity: 1;
 }
 
+.hero-wire-fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  animation: heroWireSpin 48s linear infinite;
+}
+
+.hero-scene:has(.hero-canvas.is-ready) .hero-wire-fallback {
+  opacity: 0;
+}
+
+@keyframes heroWireSpin {
+  from {
+    transform: rotate(0deg) scale(1.04);
+  }
+  to {
+    transform: rotate(360deg) scale(1.04);
+  }
+}
+
 .hero-grid {
   position: relative;
   z-index: 4;

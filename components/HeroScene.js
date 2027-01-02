@@ -294,5 +294,28 @@ export default function HeroScene() {
     };
   }, []);
 
-  return <div ref={hostRef} className="hero-scene" aria-hidden="true" />;
+  return (
+    <div ref={hostRef} className="hero-scene" aria-hidden="true">
+      <svg
+        className="hero-wire-fallback"
+        viewBox="0 0 800 600"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <g transform="translate(400 295)" stroke="#fffaf5" strokeLinecap="round" strokeLinejoin="round">
+          <circle r="235" strokeOpacity="0.22" strokeWidth="1.2" />
+          <ellipse rx="235" ry="96" transform="rotate(-22)" strokeOpacity="0.26" strokeWidth="1.2" />
+          <ellipse rx="235" ry="96" transform="rotate(34)" strokeOpacity="0.22" strokeWidth="1.2" />
+          <ellipse rx="96" ry="235" transform="rotate(-12)" strokeOpacity="0.22" strokeWidth="1.2" />
+          <polygon points="0,-235 204,-118 204,118 0,235 -204,118 -204,-118" strokeOpacity="0.28" strokeWidth="1.25" />
+          <polygon points="0,-235 166,96 -166,96" strokeOpacity="0.24" strokeWidth="1.15" />
+          <polygon points="0,235 166,-96 -166,-96" strokeOpacity="0.24" strokeWidth="1.15" />
+          <line x1="-204" y1="-118" x2="204" y2="118" strokeOpacity="0.18" strokeWidth="1" />
+          <line x1="204" y1="-118" x2="-204" y2="118" strokeOpacity="0.18" strokeWidth="1" />
+          <line x1="0" y1="-235" x2="0" y2="235" strokeOpacity="0.18" strokeWidth="1" />
+          <circle r="128" strokeOpacity="0.2" strokeWidth="1" strokeDasharray="6 6" />
+        </g>
+      </svg>
+    </div>
+  );
 }
