@@ -3894,7 +3894,28 @@ a {
 :root[data-theme="dark"] .back-to-top,
 :root[data-theme="dark"] .footer-nav a,
 :root[data-theme="dark"] .footer-status,
-:root[data-theme="dark"] .footer-copy {
+:root[data-theme="dark"] .footer-copy,
+:root[data-theme="dark"] .pill-tag-dark,
+:root[data-theme="dark"] .process-detail-card,
+:root[data-theme="dark"] .process-deliv-item,
+:root[data-theme="dark"] .process-quote,
+:root[data-theme="dark"] .interest-tone-dark .interest-sticker,
+:root[data-theme="dark"] .goal-card-dark,
+:root[data-theme="dark"] .pillar-theme-obsidian,
+:root[data-theme="dark"] .work-spotlight,
+:root[data-theme="dark"] .journey-summary-card,
+:root[data-theme="dark"] .next-project-bar,
+:root[data-theme="dark"] .stat-tile-dark,
+:root[data-theme="dark"] .interest-tone-dark,
+:root[data-theme="dark"] .nav-cta,
+:root[data-theme="dark"] .btn-pill-accent,
+:root[data-theme="dark"] .editorial-number,
+:root[data-theme="dark"] .journey-step-num {
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .interest-sticker {
+  background-color: rgba(255, 255, 255, 0.14);
   color: #ffffff;
 }
 
