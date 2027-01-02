@@ -248,10 +248,11 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
     <section className="section works-section" id="works" aria-labelledby="works-heading">
       <div className="container">
         <div className="section-top-line">
-          <div data-reveal="left">
+          <div>
             <p className="section-tag mono">Bài tập &amp; Dự án động · Dữ liệu từ API</p>
             <h2 className="section-heading" id="works-heading">
               Khám phá sản phẩm thực hành
+              <sup className="works-count-sup mono">({projects.length})</sup>
             </h2>
           </div>
 
@@ -524,18 +525,18 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
         ) : projects.length === 0 ? (
           <p className="mono works-empty">Không tìm thấy bài tập nào khớp từ khóa “{query}”.</p>
         ) : (
-          <div className="works-grid">
+          <div className="works-stack">
             {projects.map((work, idx) => {
               const isActive = activeWork && activeWork.slug === work.slug;
+              const totalCount = String(projects.length).padStart(2, "0");
               return (
                 <div
-                  className="work-card-slot"
+                  className="work-card-slot work-stack-slot"
                   key={work.slug}
                   role="link"
                   tabIndex={0}
                   aria-label={`Mở chi tiết dự án ${work.title}`}
-                  data-reveal={idx % 2 === 0 ? "left" : "right"}
-                  style={{ "--reveal-delay": `${(idx % 4) * 90}ms` }}
+                  style={{ "--stack-i": idx }}
                   onClick={(e) => openProject(work.slug, e)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
@@ -544,41 +545,24 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                     }
                   }}
                 >
-                  <TiltCard className={`work-card work-theme-${work.theme}${isActive ? " is-selected" : ""}`}>
-                    <TransitionLink href={`/du-an/${work.slug}`} className="work-visual-wrap work-visual-link">
-                      <WorkVisual
-                        theme={work.theme}
-                        index={work.index}
-                        coverImage={work.coverImage}
-                        title={work.title}
-                      />
-                      <span className="work-hover-pill mono" aria-hidden="true">
-                        Mở trang chi tiết ↗
-                      </span>
-                    </TransitionLink>
-
-                    <div className="work-content">
-                      <div className="work-meta">
+                  <article className={`work-card work-stack-card work-theme-${work.theme}${isActive ? " is-selected" : ""}`}>
+                    <div className="work-stack-info">
+                      <div className="work-stack-head">
+                        <span className="work-stack-index mono">
+                          {work.index} / {totalCount}
+                        </span>
                         <span className="pill-tag mono">{work.category}</span>
-                        <div className="work-live-stats">
-                          {work.pageCount ? (
-                            <span className="work-year mono">{work.pageCount} trang PDF</span>
-                          ) : null}
-                          <span className="work-year mono">{work.views || 0} xem</span>
-                          <ProjectLikeButton slug={work.slug} initialLikes={work.likes || 0} />
-                        </div>
                       </div>
 
-                      {work.moduleCode ? (
-                        <p className="work-module-line mono">{work.moduleCode}</p>
-                      ) : null}
+                      <div className="work-stack-body">
+                        {work.moduleCode ? (
+                          <p className="work-module-line mono">{work.moduleCode}</p>
+                        ) : null}
+                        <h3 className="work-stack-title">
+                          <TransitionLink href={`/du-an/${work.slug}`}>{work.title}</TransitionLink>
+                        </h3>
+                        <p className="work-summary"><RichHighlightText text={work.summary} /></p>
 
-                      <h3 className="work-title">
-                        <TransitionLink href={`/du-an/${work.slug}`}>{work.title}</TransitionLink>
-                      </h3>
-                      <p className="work-summary"><RichHighlightText text={work.summary} /></p>
-
-                      <div className="work-footer-row">
                         <ul className="work-tools" aria-label="Công cụ sử dụng">
                           {work.tools.map((tool) => (
                             <li key={tool} className="mono work-tool-chip">
@@ -586,8 +570,18 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                             </li>
                           ))}
                         </ul>
+                      </div>
+
+                      <div className="work-stack-foot">
+                        <div className="work-big-metric">
+                          <span className="work-big-num">{work.pageCount || work.index}</span>
+                          <span className="work-big-label mono">
+                            {work.pageCount ? `trang PDF · ${work.views || 0} lượt xem` : `${work.views || 0} lượt xem`}
+                          </span>
+                        </div>
 
                         <div className="work-card-actions">
+                          <ProjectLikeButton slug={work.slug} initialLikes={work.likes || 0} />
                           {work.pdfUrl ? (
                             <a
                               href={work.pdfUrl}
@@ -606,13 +600,29 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                           >
                             {isActive ? "Đang tóm tắt" : "Tóm tắt"}
                           </button>
-                          <TransitionLink className="work-open-link mono" href={`/du-an/${work.slug}`}>
-                            Chi tiết ↗
+                          <TransitionLink className="btn-pill btn-pill-dark work-stack-cta" href={`/du-an/${work.slug}`}>
+                            <span>Xem chi tiết</span>
+                            <span className="pill-arrow pill-arrow-white" aria-hidden="true">↗</span>
                           </TransitionLink>
                         </div>
                       </div>
                     </div>
-                  </TiltCard>
+
+                    <TransitionLink href={`/du-an/${work.slug}`} className="work-stack-media">
+                      <WorkVisual
+                        theme={work.theme}
+                        index={work.index}
+                        coverImage={work.coverImage}
+                        title={work.title}
+                      />
+                      <span className="work-media-badge mono" aria-hidden="true">
+                        Bài {work.index}
+                      </span>
+                      <span className="work-hover-pill mono" aria-hidden="true">
+                        Mở trang chi tiết ↗
+                      </span>
+                    </TransitionLink>
+                  </article>
                 </div>
               );
             })}
