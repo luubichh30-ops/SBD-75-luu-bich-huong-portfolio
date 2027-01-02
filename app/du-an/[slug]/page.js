@@ -75,7 +75,7 @@ export default async function ProjectDetailPage({ params }) {
                 download={project.pdfFileName || true}
                 className="btn-pill btn-pill-accent"
               >
-                <span>Tải tệp PDF bài tập xuống</span>
+                <span>Tải tệp PDF</span>
                 <span className="pill-arrow" aria-hidden="true">↓</span>
               </a>
               <a
@@ -84,7 +84,7 @@ export default async function ProjectDetailPage({ params }) {
                 rel="noopener noreferrer"
                 className="btn-pill btn-pill-dark"
               >
-                <span>Mở PDF trong tab mới</span>
+                <span>Mở tab mới</span>
                 <span className="pill-arrow pill-arrow-white" aria-hidden="true">↗</span>
               </a>
             </div>

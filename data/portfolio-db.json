@@ -21,7 +21,7 @@
       "coverImage": "/images/projects/bai-1-cover.jpg",
       "pageCount": 6,
       "likes": 24,
-      "views": 71
+      "views": 72
     },
     {
       "slug": "bai-2-tim-kiem-danh-gia-thong-tin-hoc-thuat",
@@ -30,15 +30,15 @@
       "category": "Kỹ năng & Dữ liệu số",
       "year": "2026",
       "title": "Tìm kiếm và đánh giá nguồn thông tin học thuật (Mô hình OKRs)",
-      "summary": "Tìm kiếm, phân loại và thẩm định **12 nguồn tài liệu khoa học** về **mô hình OKRs** trong đánh giá hiệu quả công việc tại doanh nghiệp theo **5 tiêu chí độ tin cậy** **thang điểm 10**.",
+      "summary": "Vận dụng **toán tử tìm kiếm nâng cao** (**\"OKRs\"**, **site:**, **filetype:pdf**, **AND/OR**) để thu thập và thẩm định **12 nguồn tài liệu khoa học** theo **5 tiêu chí độ tin cậy** **thang điểm 10**.",
       "theme": "obsidian",
       "tools": [
         "Google Scholar",
         "ScienceDirect",
-        "SAGE Journals",
+        "Toán tử site:/filetype:",
         "Thang đánh giá 10đ"
       ],
-      "process": "Xác định từ khóa chuyên ngành (**OKRs, KPI, quản trị hiệu suất**); thu thập **12 tài liệu** trong và ngoài nước; phân thành **3 nhóm nội dung**; chấm điểm từng nguồn dựa trên **tác giả, nhà xuất bản, phương pháp nghiên cứu, trích dẫn/DOI và tính cập nhật**; lập **bảng tổng hợp xếp hạng** kèm danh mục tham khảo.",
+      "process": "Xác định từ khóa chuyên ngành kết hợp **toán tử tìm kiếm nâng cao** (**\"OKRs\"**, **site:sciencedirect.com**, **filetype:pdf**, **AND/OR**); thu thập **12 tài liệu** trong và ngoài nước; phân thành **3 nhóm nội dung**; chấm điểm từng nguồn dựa trên **tác giả, nhà xuất bản, phương pháp nghiên cứu, trích dẫn/DOI và tính cập nhật**; lập **bảng tổng hợp xếp hạng** kèm danh mục tham khảo.",
       "outcome": "Sàng lọc được các **nghiên cứu nền tảng uy tín (10/10, 9/10)** và nhận diện các **nguồn chưa đủ kiểm chứng**, phục vụ trực tiếp cho nghiên cứu **ngành Khoa học quản lý**.",
       "pdfUrl": "/pdfs/B%C3%A0i%202%20-%20B%C3%A0i%20t%E1%BA%ADp%202%20c%E1%BB%A7a%20m%E1%BB%A5c%202.4%20T%C3%ACm%20ki%E1%BA%BFm%20v%C3%A0%20%C4%91%C3%A1nh%20gi%C3%A1%20th%C3%B4ng%20tin%20h%E1%BB%8Dc%20thu%E1%BA%ADt.pdf",
       "pdfFileName": "Bài 2 - Bài tập 2 của mục 2.4 Tìm kiếm và đánh giá thông tin học thuật.pdf",

@@ -222,7 +222,7 @@ export default async function TongKetPage() {
                   <strong>Xem PDF mượt trên mọi thiết bị:</strong> Tích hợp trình đọc PDF trực tiếp bằng PDF.js giúp xem rõ từng trang ngay trên màn hình điện thoại mà không bị lỗi trắng trang như thẻ iframe thông thường.
                 </li>
                 <li>
-                  <strong>Thẩm mỹ &amp; tương tác có chiều sâu:</strong> Phối màu kem ấm – cam đặc trưng, hỗ trợ chuyển đổi chế độ Sáng/Tối bền vững, mạng lưới 1.000 nơ-ron chuyển động ở trang chủ và thẻ xếp tầng hiện đại.
+                  <strong>Thẩm mỹ &amp; tương tác có chiều sâu:</strong> Phối màu kem ấm – cam đặc trưng, hỗ trợ chuyển đổi 3 chế độ Sáng / Hồng Đào Pastel / Tối bền vững, mạng lưới 1.600 nơ-ron (hoặc 2.500 hoa rơi) ở trang chủ và thẻ xếp tầng hiện đại.
                 </li>
               </ul>
             </TiltCard>
@@ -235,16 +235,40 @@ export default async function TongKetPage() {
               <h3 className="goal-title">Những khó khăn thực tế khi đưa Portfolio lên web</h3>
               <ul className="summary-bullet-list summary-bullet-list-dark">
                 <li>
-                  <strong>Lần đầu làm quen quy trình GitHub &amp; Deploy:</strong> Việc kết nối mã nguồn, xử lý lỗi build trên Netlify và đồng bộ dữ liệu động ban đầu khá bỡ ngỡ, nhưng nhờ kiểm tra từng bước với `npm run build` mọi thứ đã vận hành ổn định.
+                  <strong>Lần đầu làm quen quy trình GitHub &amp; Deploy:</strong> Việc kết nối mã nguồn, xử lý lỗi build trên Netlify và đồng bộ dữ liệu động ban đầu khá bỡ ngỡ, nhưng nhờ kiểm tra từng bước với quy trình build chuẩn hóa mọi thứ đã vận hành ổn định.
                 </li>
                 <li>
                   <strong>Tối ưu đa thiết bị &amp; trình duyệt:</strong> Gặp tình huống trang bị giật trên Chrome, tràn chữ trên điện thoại hay nhảy vị trí cuộn khi chuyển trang; mình đã tinh chỉnh CSS responsive, tách hiệu ứng nhẹ cho mobile và sửa lại luồng điều hướng.
                 </li>
                 <li>
-                  <strong>Đồng bộ tên tệp &amp; hiển thị giao diện tối:</strong> Phải rà soát kỹ từng nhãn chữ trong Dark Mode cũng như chuẩn hóa cả tên tệp trên máy chủ lẫn thẻ `/Title` bên trong PDF để khi mở tab mới hay tải về đều thống nhất hoàn toàn.
+                  <strong>Đồng bộ tên tệp &amp; hiển thị giao diện tối:</strong> Phải rà soát kỹ từng nhãn chữ trong Dark Mode cũng như chuẩn hóa cả tên tệp trên máy chủ lẫn thẻ tiêu đề bên trong PDF để khi mở tab mới hay tải về đều thống nhất hoàn toàn.
                 </li>
               </ul>
             </TiltCard>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Định hướng áp dụng kỹ năng trong tương lai */}
+      <section className="section summary-reflection-section" aria-labelledby="future-heading">
+        <div className="container">
+          <div className="summary-essay-card" data-reveal="up">
+            <span className="essay-corner-sticker essay-sticker-tl" aria-hidden="true">🚀 Tầm nhìn 2026+</span>
+            <span className="essay-corner-sticker essay-sticker-tr" aria-hidden="true">🎓 Khoa học quản lý</span>
+            <div className="summary-essay-head">
+              <span className="pill-tag mono">04 · Định hướng áp dụng trong tương lai</span>
+              <h2 className="summary-subhead" id="future-heading">
+                Ứng dụng năng lực số vào học tập, nghiên cứu &amp; quản trị hiện đại
+              </h2>
+            </div>
+            <div className="summary-essay-body">
+              <p>
+                Sau học phần này, mình sẽ tiếp tục áp dụng thói quen <strong>tổ chức dữ liệu khoa học</strong> và <strong>tìm kiếm nâng cao</strong> (toán tử học thuật, thẩm định độ tin cậy nguồn tin) vào các môn chuyên ngành, tiểu luận, nghiên cứu khoa học sinh viên và khóa luận tốt nghiệp ngành Khoa học quản lý.
+              </p>
+              <p>
+                Song song đó, kỹ năng <strong>viết Prompt có cấu trúc</strong>, <strong>điều phối dự án nhóm trực tuyến</strong> và bộ <strong>7 nguyên tắc sử dụng AI có trách nhiệm</strong> sẽ là hành trang giúp mình làm việc hiệu quả hơn trong môi trường công sở số, luôn giữ vững tư duy phản biện, tính minh bạch và bản sắc cá nhân.
+              </p>
+            </div>
           </div>
         </div>
       </section>
