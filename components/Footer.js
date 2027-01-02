@@ -32,7 +32,7 @@ export default function Footer() {
       </div>
 
       <div className="footer-wordmark" aria-hidden="true">
-        _lbhuong_ <span className="footer-script-sign">Bích Hương ✨</span>
+        _lbhuong_
       </div>
 
       <div className="footer-bottom">
