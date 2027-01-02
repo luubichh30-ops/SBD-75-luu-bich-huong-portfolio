@@ -5491,6 +5491,90 @@ section[id],
   background-color: rgba(244, 104, 131, 0.14);
 }
 
+/* Tối ưu phần header trang chi tiết dự án trên điện thoại cho thoáng & gọn */
+@media (max-width: 768px) {
+  .project-detail-page.page-start {
+    padding-top: calc(var(--header-h) + 1.15rem);
+  }
+
+  .project-detail-nav {
+    gap: 0.6rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .project-detail-nav .about-inline-link {
+    font-size: 0.78rem;
+  }
+
+  .project-detail-stats .pill-tag,
+  .project-detail-stats .like-pill {
+    font-size: 0.74rem;
+    padding: 0.25rem 0.6rem;
+  }
+
+  .project-detail-header .about-kicker-row {
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .project-detail-header .pill-tag,
+  .project-detail-header .about-school-chip {
+    font-size: 0.72rem;
+    padding: 0.28rem 0.7rem;
+    line-height: 1.35;
+    border-radius: 12px;
+  }
+
+  .project-detail-header .about-display {
+    font-size: clamp(1.65rem, 6.4vw, 2.05rem);
+    line-height: 1.16;
+    margin-bottom: 0.55rem;
+  }
+
+  .project-detail-header .about-lead {
+    font-size: 0.95rem;
+    line-height: 1.56;
+    margin-bottom: 0.6rem;
+  }
+
+  .project-detail-header .project-student-meta {
+    font-size: 0.74rem;
+    line-height: 1.45;
+    margin-bottom: 0.65rem;
+  }
+
+  .project-detail-header .work-tools {
+    gap: 0.35rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .project-detail-header .work-tool-chip {
+    font-size: 0.72rem;
+    padding: 0.22rem 0.55rem;
+  }
+
+  .project-detail-header .project-pdf-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .project-detail-header .project-pdf-actions .btn-pill {
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.52rem 0.72rem;
+    font-size: 0.76rem;
+  }
+
+  .project-detail-header .project-pdf-actions .pill-arrow {
+    width: 24px;
+    height: 24px;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+}
+
 .theme-toggle.is-pastel {
   background-color: #ffe4ec;
   border-color: #fda4af;
