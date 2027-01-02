@@ -584,7 +584,7 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                           <ProjectLikeButton slug={work.slug} initialLikes={work.likes || 0} />
                           {work.pdfUrl ? (
                             <a
-                              href={work.pdfUrl}
+                              href={work.pdfUrl.startsWith("/pdfs/") ? `/api/projects/${work.slug}/pdf?download=1` : work.pdfUrl}
                               download={work.pdfFileName || true}
                               className="pdf-download-btn mono"
                             >
@@ -641,7 +641,7 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
               <div className="work-spotlight-actions">
                 {activeWork.pdfUrl ? (
                   <a
-                    href={activeWork.pdfUrl}
+                    href={activeWork.pdfUrl.startsWith("/pdfs/") ? `/api/projects/${activeWork.slug}/pdf?download=1` : activeWork.pdfUrl}
                     download={activeWork.pdfFileName || true}
                     className="btn-pill btn-pill-dark"
                   >

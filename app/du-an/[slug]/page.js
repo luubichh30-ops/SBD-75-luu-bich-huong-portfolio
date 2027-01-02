@@ -70,7 +70,7 @@ export default async function ProjectDetailPage({ params }) {
           {project.pdfUrl ? (
             <div className="project-pdf-actions" data-reveal="up" style={{ "--reveal-delay": "240ms" }}>
               <a
-                href={project.pdfUrl}
+                href={project.pdfUrl.startsWith("/pdfs/") ? `/api/projects/${project.slug}/pdf?download=1` : project.pdfUrl}
                 download={project.pdfFileName || true}
                 className="btn-pill btn-pill-accent"
               >
@@ -110,6 +110,7 @@ export default async function ProjectDetailPage({ params }) {
 
         <PdfViewer
           pdfUrl={project.pdfUrl}
+          slug={project.slug}
           title={project.title}
           pdfFileName={project.pdfFileName}
           pageCount={project.pageCount}

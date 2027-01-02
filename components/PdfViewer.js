@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from "react";
 const PDFJS_CDN = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.min.mjs";
 const PDFJS_WORKER = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs";
 
-export default function PdfViewer({ pdfUrl, title, pdfFileName, pageCount }) {
+export default function PdfViewer({ pdfUrl, slug, title, pdfFileName, pageCount }) {
+  const downloadHref = pdfUrl?.startsWith("/pdfs/") && slug ? `/api/projects/${slug}/pdf?download=1` : pdfUrl;
   const [pdfDoc, setPdfDoc] = useState(null);
   const [numPages, setNumPages] = useState(pageCount || 0);
   const [currentPage, setCurrentPage] = useState(1);
@@ -116,7 +117,7 @@ export default function PdfViewer({ pdfUrl, title, pdfFileName, pageCount }) {
             Mở tab mới ↗
           </a>
           <a
-            href={pdfUrl}
+            href={downloadHref}
             download={pdfFileName || true}
             className="pdf-download-btn mono"
           >
