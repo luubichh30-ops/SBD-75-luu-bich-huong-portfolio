@@ -59,7 +59,7 @@ export default function AboutFaq() {
       </section>
 
       <section className="band-section" aria-labelledby="about-closing-heading">
-        <div className="band-card" data-reveal="zoom">
+        <div className="band-card band-card-with-portrait" data-reveal="zoom">
           <div className="band-inner">
             <p className="band-tag mono" data-reveal="down" style={{ "--reveal-delay": "80ms" }}>Tiếp tục khám phá</p>
             <h2 className="band-statement" id="about-closing-heading" data-reveal="blur" style={{ "--reveal-delay": "150ms" }}>
@@ -74,6 +74,14 @@ export default function AboutFaq() {
                 Xem trang Tổng kết
               </TransitionLink>
             </div>
+          </div>
+
+          <div className="band-portrait-right" data-reveal="right" style={{ "--reveal-delay": "180ms" }}>
+            <img
+              src="/images/huong-point-cutout.png"
+              alt="Lưu Bích Hương"
+              className="band-portrait-img"
+            />
           </div>
         </div>
       </section>
