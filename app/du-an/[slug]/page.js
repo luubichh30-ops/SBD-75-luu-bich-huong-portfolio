@@ -70,7 +70,7 @@ export default async function ProjectDetailPage({ params }) {
           {project.pdfUrl ? (
             <div className="project-pdf-actions" data-reveal="up" style={{ "--reveal-delay": "240ms" }}>
               <a
-                href={project.pdfUrl.startsWith("/pdfs/") ? `/api/projects/${project.slug}/pdf?download=1` : project.pdfUrl}
+                href={project.pdfUrl.startsWith("/pdfs/") ? `/api/projects/${project.slug}/pdf?download=1&v=2` : project.pdfUrl}
                 download={project.pdfFileName || true}
                 className="btn-pill btn-pill-accent"
               >
@@ -78,7 +78,7 @@ export default async function ProjectDetailPage({ params }) {
                 <span className="pill-arrow" aria-hidden="true">↓</span>
               </a>
               <a
-                href={project.pdfUrl.startsWith("/pdfs/") ? `/api/projects/${project.slug}/pdf` : project.pdfUrl}
+                href={project.pdfUrl.startsWith("/pdfs/") ? `/api/projects/${project.slug}/pdf?v=2` : project.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-pill btn-pill-dark"
