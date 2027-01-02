@@ -45,7 +45,7 @@ export async function GET(request, { params }) {
     headers: {
       "Content-Type": "application/pdf",
       "Content-Disposition": `${dispositionType}; filename="${asciiFallback}"; filename*=UTF-8''${encodedName}`,
-      "Cache-Control": "public, max-age=3600"
+      "Cache-Control": "public, max-age=0, must-revalidate"
     }
   });
 }
