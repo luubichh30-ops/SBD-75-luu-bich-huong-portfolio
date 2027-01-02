@@ -202,11 +202,6 @@ function startThreeHero(THREE, host) {
   const unsubscribe = subscribeFrame((_timeMs, dtRatio, elapsedSec) => {
     if (!heroVisible || contextLost) return;
 
-    frameSkip = (frameSkip + 1) & 1;
-    if (frameSkip === 1 && !pointer.active && sharedMotionState.heroIntroExpand >= 0.999) {
-      return;
-    }
-
     const ptrLerp = 1 - Math.pow(1 - 0.08, dtRatio);
     pointer.sx += ((pointer.active ? pointer.nx : 0) - pointer.sx) * ptrLerp;
     pointer.sy += ((pointer.active ? pointer.ny : 0) - pointer.sy) * ptrLerp;
@@ -215,15 +210,31 @@ function startThreeHero(THREE, host) {
     const scrollShift = sharedMotionState.heroScrollProgress * 0.45;
 
     neuralGroup.scale.setScalar(0.86 + 0.14 * expand);
-    neuralGroup.rotation.y = pointer.sx * 0.08 + scrollShift * 0.25;
-    neuralGroup.rotation.x = -pointer.sy * 0.05;
+    neuralGroup.rotation.y = Math.sin(elapsedSec * 0.18) * 0.08 + pointer.sx * 0.12 + scrollShift * 0.25;
+    neuralGroup.rotation.x = Math.cos(elapsedSec * 0.14) * 0.05 - pointer.sy * 0.08;
 
     for (let i = 0; i < neuralCount; i += 1) {
       const b = neuralBase[i];
       const idx = i * 3;
-      neuralPos[idx] = b.x + Math.sin(elapsedSec * b.speed + b.phase) * 0.14;
-      neuralPos[idx + 1] = b.y + Math.cos(elapsedSec * b.speed * 0.85 + b.phase) * 0.14;
-      neuralPos[idx + 2] = b.z + Math.sin(elapsedSec * 0.5 + b.phase) * 0.08;
+      const t = elapsedSec * (b.speed * 1.65) + b.phase;
+      let nx = b.x + Math.sin(t) * 0.42;
+      let ny = b.y + Math.cos(t * 0.85) * 0.38;
+      const nz = b.z + Math.sin(elapsedSec * 0.75 + b.phase) * 0.24;
+
+      if (pointer.active) {
+        const dx = nx - pointer.wx;
+        const dy = ny - pointer.wy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 0.01 && dist < 2.8) {
+          const pull = (1 - dist / 2.8) * 0.35;
+          nx += (dx / dist) * pull;
+          ny += (dy / dist) * pull;
+        }
+      }
+
+      neuralPos[idx] = nx;
+      neuralPos[idx + 1] = ny;
+      neuralPos[idx + 2] = nz;
     }
     neuralNodeAttr.needsUpdate = true;
 
@@ -308,20 +319,128 @@ function startThreeHero(THREE, host) {
   };
 }
 
-const FALLBACK_NODES = [
-  [70, 80, 4], [190, 50, 3], [320, 110, 5], [470, 65, 3.5], [620, 120, 4.5], [770, 55, 3], [920, 105, 5], [1080, 70, 3.5], [1230, 115, 4.5], [1370, 75, 4],
-  [45, 220, 3.5], [155, 195, 5], [275, 250, 3], [415, 210, 4.5], [565, 260, 3.5], [710, 190, 5], [860, 245, 3], [1010, 200, 4.5], [1165, 255, 3.5], [1330, 215, 5],
-  [95, 375, 4.5], [235, 340, 3.5], [375, 405, 5], [520, 355, 3], [670, 415, 4.5], [815, 350, 3.5], [965, 410, 5], [1120, 360, 3], [1275, 400, 4.5], [1400, 345, 3.5],
-  [60, 535, 3.5], [195, 495, 5], [335, 555, 3.5], [485, 505, 4.5], [630, 565, 3], [780, 500, 5], [935, 555, 3.5], [1085, 510, 4.5], [1235, 560, 3], [1365, 505, 5],
-  [120, 680, 4], [280, 700, 3.5], [440, 665, 5], [600, 710, 3.5], [750, 670, 4.5], [900, 705, 3], [1050, 665, 5], [1210, 700, 3.5], [1350, 670, 4]
-];
+function startCanvasNeuralFallback(host) {
+  const canvas = document.createElement("canvas");
+  canvas.className = "hero-neural-2d";
+  host.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    canvas.remove();
+    return null;
+  }
 
-const FALLBACK_EDGES = FALLBACK_NODES.flatMap((a, i) =>
-  FALLBACK_NODES.slice(i + 1)
-    .map((b, offset) => ({ b, j: i + 1 + offset, d: Math.hypot(a[0] - b[0], a[1] - b[1]) }))
-    .filter((item) => item.d <= 220)
-    .map((item) => [i, item.j, item.d])
-);
+  let w = 0;
+  let h = 0;
+  let nodes = [];
+
+  const initNodes = () => {
+    const count = w < 768 ? 32 : 64;
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
+      r: 2 + Math.random() * 2.6
+    }));
+  };
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = host.clientWidth || window.innerWidth;
+    h = host.clientHeight || 540;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (nodes.length === 0) initNodes();
+  };
+  resize();
+  const ro = new ResizeObserver(resize);
+  ro.observe(host);
+
+  let mx = -9999;
+  let my = -9999;
+  const onMove = (e) => {
+    const rect = host.getBoundingClientRect();
+    mx = e.clientX - rect.left;
+    my = e.clientY - rect.top;
+  };
+  const onLeave = () => {
+    mx = -9999;
+    my = -9999;
+  };
+  window.addEventListener("pointermove", onMove, { passive: true });
+  document.documentElement.addEventListener("mouseleave", onLeave);
+
+  let rafId = 0;
+  const maxDist = w < 768 ? 145 : 185;
+  const reduced = isReducedMotion();
+
+  const tick = () => {
+    ctx.clearRect(0, 0, w, h);
+
+    for (let i = 0; i < nodes.length; i += 1) {
+      const n = nodes[i];
+      if (!reduced) {
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0 || n.x > w) n.vx *= -1;
+        if (n.y < 0 || n.y > h) n.vy *= -1;
+
+        const dx = n.x - mx;
+        const dy = n.y - my;
+        const d = Math.hypot(dx, dy);
+        if (d > 1 && d < 140) {
+          n.x += (dx / d) * 1.1;
+          n.y += (dy / d) * 1.1;
+        }
+      }
+    }
+
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < nodes.length; i += 1) {
+      for (let j = i + 1; j < nodes.length; j += 1) {
+        const dx = nodes[i].x - nodes[j].x;
+        const dy = nodes[i].y - nodes[j].y;
+        const d = Math.hypot(dx, dy);
+        if (d < maxDist) {
+          const alpha = (1 - d / maxDist) * 0.34;
+          ctx.strokeStyle = `rgba(255, 250, 245, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(nodes[i].x, nodes[i].y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (let i = 0; i < nodes.length; i += 1) {
+      const n = nodes[i];
+      ctx.fillStyle = "rgba(255, 250, 245, 0.14)";
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "rgba(255, 250, 245, 0.62)";
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    if (!reduced) {
+      rafId = requestAnimationFrame(tick);
+    }
+  };
+
+  tick();
+
+  return () => {
+    cancelAnimationFrame(rafId);
+    ro.disconnect();
+    window.removeEventListener("pointermove", onMove);
+    document.documentElement.removeEventListener("mouseleave", onLeave);
+    canvas.remove();
+  };
+}
 
 export default function HeroScene() {
   const hostRef = useRef(null);
@@ -331,7 +450,7 @@ export default function HeroScene() {
     if (!host) return undefined;
 
     if (isReducedMotion() || !hasWebGL() || isLowEndDevice()) {
-      return undefined;
+      return startCanvasNeuralFallback(host) || undefined;
     }
 
     let disposed = false;
@@ -341,9 +460,14 @@ export default function HeroScene() {
       .then((THREE) => {
         if (disposed) return;
         teardown = startThreeHero(THREE, host);
+        if (!teardown) {
+          teardown = startCanvasNeuralFallback(host);
+        }
       })
       .catch(() => {
-        // Fallback mạng lưới nơ-ron SVG tĩnh đã có sẵn bên dưới
+        if (!disposed) {
+          teardown = startCanvasNeuralFallback(host);
+        }
       });
 
     return () => {
@@ -352,36 +476,5 @@ export default function HeroScene() {
     };
   }, []);
 
-  return (
-    <div ref={hostRef} className="hero-scene" aria-hidden="true">
-      <svg
-        className="hero-wire-fallback"
-        viewBox="0 0 1440 760"
-        fill="none"
-        preserveAspectRatio="xMidYMid slice"
-      >
-        <g stroke="#fffaf5" strokeLinecap="round">
-          {FALLBACK_EDGES.map(([i, j, dist], idx) => (
-            <line
-              key={idx}
-              x1={FALLBACK_NODES[i][0]}
-              y1={FALLBACK_NODES[i][1]}
-              x2={FALLBACK_NODES[j][0]}
-              y2={FALLBACK_NODES[j][1]}
-              strokeOpacity={(0.28 - (dist / 220) * 0.14).toFixed(2)}
-              strokeWidth="1.15"
-            />
-          ))}
-        </g>
-        <g fill="#fffaf5">
-          {FALLBACK_NODES.map(([cx, cy, r], idx) => (
-            <g key={idx}>
-              <circle cx={cx} cy={cy} r={r * 2.1} fillOpacity="0.1" />
-              <circle cx={cx} cy={cy} r={r} fillOpacity="0.52" />
-            </g>
-          ))}
-        </g>
-      </svg>
-    </div>
-  );
+  return <div ref={hostRef} className="hero-scene" aria-hidden="true" />;
 }
