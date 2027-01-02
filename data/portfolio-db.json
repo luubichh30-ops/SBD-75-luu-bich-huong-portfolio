@@ -1,77 +1,139 @@
 {
   "projects": [
     {
-      "slug": "portfolio-so",
+      "slug": "bai-1-thao-tac-tep-tin-thu-muc",
       "index": "01",
-      "category": "Thiết kế & Web",
+      "moduleCode": "Bài tập 1 · Mục 1.4 · Máy tính & Thiết bị ngoại vi",
+      "category": "Kỹ năng & Dữ liệu số",
       "year": "2026",
-      "title": "Portfolio Kỹ thuật số Cá nhân",
-      "summary": "Xây dựng website động lưu trữ bài tập môn Nhập môn Công nghệ số và ứng dụng Trí tuệ nhân tạo với Next.js, API Routes, hiệu ứng 3D Three.js và chuyển cảnh GSAP mượt mà.",
+      "title": "Thao tác cơ bản với tệp tin và thư mục",
+      "summary": "Thực hành tổ chức cây thư mục khoa học trên Windows File Explorer (ThucHanh_LuuBichHuong, TaiLieu), đặt tên tệp chuẩn hóa và làm chủ các thao tác sao chép, di chuyển, xóa và khôi phục dữ liệu.",
       "theme": "vermilion",
       "tools": [
-        "Next.js",
-        "API Routes",
-        "Three.js",
-        "GSAP"
+        "Windows 11",
+        "File Explorer",
+        "Quản lý tệp"
       ],
-      "process": "Bắt đầu từ bản phác thảo bố cục trên giấy, chọn bảng màu giấy ấm – mực đen – cam quýt, rồi chuyển sang kiến trúc web động có tìm kiếm, thả tim và đăng bài tập trực tiếp.",
-      "outcome": "Giúp giảng viên và bạn bè xem nhanh hồ sơ, tương tác trực tiếp với từng bài tập và để lại nhận xét ngay trên trang.",
-      "likes": 21,
-      "views": 49
+      "process": "Khởi tạo thư mục ThucHanh_LuuBichHuong và thư mục con TaiLieu; tạo mới, đổi tên tệp GhiChu.txt thành GhiChuQuanTrong.txt; thực hành Copy & Paste (Ctrl+C/Ctrl+V), Cut & Paste (Ctrl+X/Ctrl+V), xóa tạm vào Recycle Bin, xóa vĩnh viễn (Shift+Delete) và khôi phục (Restore) kèm ảnh chụp minh chứng từng bước.",
+      "outcome": "Hình thành thói quen sắp xếp tài liệu học tập gọn gàng, đặt tên tệp rõ ràng và hạn chế thất lạc dữ liệu khi làm việc trên máy tính.",
+      "pdfUrl": "/pdfs/bai-1-thao-tac-tep-tin-thu-muc.pdf",
+      "pdfFileName": "Bai-1-Luu-Bich-Huong-25030713-Thao-tac-tep-tin-thu-muc.pdf",
+      "pageCount": 6,
+      "likes": 24,
+      "views": 70
     },
     {
-      "slug": "so-tay-cong-cu",
+      "slug": "bai-2-tim-kiem-danh-gia-thong-tin-hoc-thuat",
       "index": "02",
-      "category": "Công cụ số",
+      "moduleCode": "Bài tập 2 · Mục 2.4 · Khai thác dữ liệu & Thông tin",
+      "category": "Kỹ năng & Dữ liệu số",
       "year": "2026",
-      "title": "Hệ thống Ghi chú & Quản lý Học tập",
-      "summary": "Xây dựng quy trình số hóa tài liệu, quản lý lịch học và cộng tác nhóm trực tuyến cho sinh viên ngành Khoa học quản lý.",
+      "title": "Tìm kiếm và đánh giá nguồn thông tin học thuật (Mô hình OKRs)",
+      "summary": "Tìm kiếm, phân loại và thẩm định 12 nguồn tài liệu khoa học về mô hình OKRs trong đánh giá hiệu quả công việc tại doanh nghiệp theo 5 tiêu chí độ tin cậy thang điểm 10.",
       "theme": "obsidian",
       "tools": [
-        "Notion",
-        "Markdown",
-        "Google Workspace"
+        "Google Scholar",
+        "ScienceDirect",
+        "SAGE Journals",
+        "Thang đánh giá 10đ"
       ],
-      "process": "Phân loại môn học theo học kỳ, tạo mẫu ghi chú Cornell rút gọn và thiết lập bảng theo dõi hạn nộp bài tập nhóm rõ ràng.",
-      "outcome": "Giảm thời gian tìm tài liệu trước kỳ thi và giúp nhóm thảo luận đồng bộ tiến độ làm việc hiệu quả hơn.",
-      "likes": 14,
-      "views": 32
+      "process": "Xác định từ khóa chuyên ngành (OKRs, KPI, quản trị hiệu suất); thu thập 12 tài liệu trong và ngoài nước; phân thành 3 nhóm nội dung; chấm điểm từng nguồn dựa trên tác giả, nhà xuất bản, phương pháp nghiên cứu, trích dẫn/DOI và tính cập nhật; lập bảng tổng hợp xếp hạng kèm danh mục tham khảo.",
+      "outcome": "Sàng lọc được các nghiên cứu nền tảng uy tín (10/10, 9/10) và nhận diện các nguồn chưa đủ kiểm chứng, phục vụ trực tiếp cho nghiên cứu ngành Khoa học quản lý.",
+      "pdfUrl": "/pdfs/bai-2-tim-kiem-danh-gia-thong-tin-hoc-thuat.pdf",
+      "pdfFileName": "Bai-2-Luu-Bich-Huong-25030713-Tim-kiem-danh-gia-nguon-hoc-thuat.pdf",
+      "pageCount": 10,
+      "likes": 21,
+      "views": 54
     },
     {
-      "slug": "an-toan-thong-tin",
+      "slug": "bai-3-thiet-ke-thu-nghiem-prompt-ai",
       "index": "03",
-      "category": "Nghiên cứu",
+      "moduleCode": "Bài tập 3 · Mục 3.4 · Tổng quan về Trí tuệ nhân tạo",
+      "category": "Trí tuệ nhân tạo (AI)",
       "year": "2026",
-      "title": "Cẩm nang An toàn & Đạo đức Số",
-      "summary": "Bài tập nghiên cứu về bảo vệ danh tính số, nhận diện lừa đảo trực tuyến và trích dẫn nguồn học thuật chuẩn mực.",
+      "title": "Thiết kế và thử nghiệm Prompt trong học tập với AI",
+      "summary": "Xây dựng và so sánh hiệu quả 9 phiên bản prompt (Cơ bản → Cải tiến → Nâng cao) cho 3 tác vụ học tập môn Triết học Mác – Lênin, từ đó rút ra 8 nguyên tắc viết prompt hiệu quả.",
       "theme": "cream",
       "tools": [
-        "Infographic",
-        "Fact-check",
-        "Trích dẫn APA"
+        "Prompt Engineering",
+        "ChatGPT",
+        "So sánh & Đánh giá"
       ],
-      "process": "Tổng hợp các tình huống thực tế sinh viên thường gặp, kiểm chứng nguồn tin và trình bày lại dưới dạng thẻ hướng dẫn ngắn gọn.",
-      "outcome": "Tạo bộ quy tắc 5 bước kiểm tra độ tin cậy thông tin dễ áp dụng trong học tập và nghiên cứu hằng ngày.",
-      "likes": 12,
-      "views": 28
+      "process": "Chọn 3 tác vụ (tóm tắt định nghĩa vật chất của V.I. Lênin, giải thích mối quan hệ vật chất – ý thức, tạo bộ câu hỏi ôn tập nguyên lý mối liên hệ phổ biến); thiết kế 3 cấp độ prompt cho mỗi tác vụ; đối chiếu đầu ra thực tế kèm phụ lục ảnh chụp minh chứng (Hình A1–C3) và phân tích nguyên nhân nâng cao chất lượng câu lệnh.",
+      "outcome": "Hệ thống hóa 8 nguyên tắc viết prompt chuẩn xác (vai trò, bối cảnh, nhiệm vụ, cấu trúc đầu ra, kiểm chứng giáo trình) giúp khai thác AI an toàn trong ôn tập đại học.",
+      "pdfUrl": "/pdfs/bai-3-thiet-ke-thu-nghiem-prompt-ai.pdf",
+      "pdfFileName": "Bai-3-Luu-Bich-Huong-25030713-Thiet-ke-thu-nghiem-Prompt-AI.pdf",
+      "pageCount": 17,
+      "likes": 29,
+      "views": 80
     },
     {
-      "slug": "trinh-bay-du-lieu",
+      "slug": "bai-4-cong-cu-hop-tac-truc-tuyen",
       "index": "04",
-      "category": "Thiết kế & Web",
+      "moduleCode": "Bài tập 4 · Mục 4.4 · Giao tiếp & Hợp tác môi trường số",
+      "category": "Hợp tác & Đạo đức số",
       "year": "2026",
-      "title": "Trực quan hóa Dữ liệu Thói quen Số",
-      "summary": "Khảo sát nhỏ về thời gian sử dụng thiết bị số trong tuần của sinh viên và kể chuyện bằng biểu đồ trực quan.",
+      "title": "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm",
+      "summary": "Báo cáo trải nghiệm cá nhân thiết lập và vận hành Zalo, Google Meet, Google Docs và Google Drive trong dự án nhóm 10 thành viên (Fieldtrip: Customs and Traditions in Hanoi).",
       "theme": "slate",
       "tools": [
-        "Spreadsheet",
-        "Biểu đồ SVG",
-        "Kể chuyện dữ liệu"
+        "Zalo",
+        "Google Meet",
+        "Google Docs",
+        "Google Drive"
       ],
-      "process": "Thu thập dữ liệu ẩn danh trong lớp, làm sạch bảng tính và chọn dạng biểu đồ phù hợp để làm nổi bật khung giờ học tập hiệu quả nhất.",
-      "outcome": "Rèn kỹ năng đọc dữ liệu, trình bày ngắn gọn và rút ra đề xuất cân bằng thời gian màn hình cho sinh viên.",
-      "likes": 17,
-      "views": 40
+      "process": "Thiết lập nhóm chat Zalo điều phối và họp trực tuyến Google Meet; tổ chức cây thư mục 2 cấp trên Google Drive (Nhóm Phở, Nhóm Văn Miếu – Quốc Tử Giám) phân quyền rõ ràng; soạn thảo kịch bản cộng tác trên Google Docs; theo dõi nhật ký 5 nhiệm vụ cá nhân và phân tích sâu 3 thách thức – 3 giải pháp nhóm.",
+      "outcome": "Hoàn thành 100% 5 đầu việc đúng tiến độ với hơn 10 lượt tương tác góp ý tích cực, rút ra bài học quản trị tiến độ và phân công minh bạch trong nhóm số.",
+      "pdfUrl": "/pdfs/bai-4-cong-cu-hop-tac-truc-tuyen.pdf",
+      "pdfFileName": "Bai-4-Luu-Bich-Huong-25030713-Cong-cu-hop-tac-truc-tuyen.pdf",
+      "pageCount": 8,
+      "likes": 26,
+      "views": 63
+    },
+    {
+      "slug": "bai-5-ung-dung-ai-sang-tao-noi-dung-so",
+      "index": "05",
+      "moduleCode": "Bài tập 5 · Mục 5.4 · Sáng tạo nội dung số",
+      "category": "Trí tuệ nhân tạo (AI)",
+      "year": "2026",
+      "title": "Ứng dụng công cụ AI tạo sinh trong sáng tạo nội dung số",
+      "summary": "Phối hợp ChatGPT, DALL-E và Canva AI để lên ý tưởng, tạo minh họa và hoàn thiện sản phẩm Infographic \"5 nguyên tắc sử dụng AI có trách nhiệm trong học tập và sáng tạo nội dung số\".",
+      "theme": "vermilion",
+      "tools": [
+        "ChatGPT",
+        "DALL-E 3",
+        "Canva AI",
+        "Infographic"
+      ],
+      "process": "Xác định thông điệp chính; dùng ChatGPT phát triển nội dung 5 nguyên tắc rồi biên tập súc tích; viết prompt DALL-E tạo hình minh họa phong cách học đường hiện đại; đưa vào Canva AI dàn bố cục dọc, tinh chỉnh màu sắc, phông chữ, so sánh ưu/nhược điểm từng công cụ và hoàn thiện sản phẩm cuối.",
+      "outcome": "Tạo ra ấn phẩm Infographic trực quan, cân đối và khẳng định vai trò chủ động của con người trong việc định hướng, kiểm chứng và tạo dấu ấn sáng tạo riêng.",
+      "pdfUrl": "/pdfs/bai-5-ung-dung-ai-sang-tao-noi-dung-so.pdf",
+      "pdfFileName": "Bai-5-Luu-Bich-Huong-25030713-AI-tao-sinh-sang-tao-noi-dung-so.pdf",
+      "pageCount": 10,
+      "likes": 31,
+      "views": 84
+    },
+    {
+      "slug": "bai-6-su-dung-ai-co-trach-nhiem-dao-duc",
+      "index": "06",
+      "moduleCode": "Bài tập 6 · Mục 6.4 · An toàn & Liêm chính học thuật",
+      "category": "Hợp tác & Đạo đức số",
+      "year": "2026",
+      "title": "Sử dụng AI có trách nhiệm và đạo đức trong học tập & nghiên cứu",
+      "summary": "Nghiên cứu Khung năng lực AI của Trường ĐH KHXH&NV – ĐHQGHN (11/2025), thực hành trích dẫn minh bạch AI và xây dựng bộ 7 nguyên tắc cá nhân kèm Infographic minh họa.",
+      "theme": "obsidian",
+      "tools": [
+        "Khung năng lực AI USSH",
+        "Liêm chính học thuật",
+        "Infographic"
+      ],
+      "process": "Phân tích chính sách AI của nhà trường; thực nghiệm dùng ChatGPT lập dàn ý bài thuyết trình \"Ứng dụng AI trong quản lý nhân sự\" kèm kiểm chứng và khai báo minh bạch; phân tích ranh giới giữa hỗ trợ hợp lý và gian lận học thuật, bản quyền và quyền riêng tư; đúc kết bộ 7 nguyên tắc cá nhân.",
+      "outcome": "Hoàn thiện bộ 7 nguyên tắc thực hành AI có trách nhiệm và sản phẩm Infographic trực quan, giúp sinh viên giữ vững tư duy độc lập và tính liêm chính học thuật.",
+      "pdfUrl": "/pdfs/bai-6-su-dung-ai-co-trach-nhiem-dao-duc.pdf",
+      "pdfFileName": "Bai-6-Luu-Bich-Huong-25030713-Su-dung-AI-co-trach-nhiem.pdf",
+      "pageCount": 8,
+      "likes": 27,
+      "views": 73
     }
   ],
   "guestbook": [

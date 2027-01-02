@@ -6,7 +6,12 @@ import TransitionLink from "./TransitionLink";
 import ProjectLikeButton from "./ProjectLikeButton";
 import { usePageTransition } from "./TransitionProvider";
 
-const CATEGORIES = ["Tất cả", "Thiết kế & Web", "Công cụ số", "Nghiên cứu"];
+const CATEGORIES = [
+  "Tất cả",
+  "Kỹ năng & Dữ liệu số",
+  "Trí tuệ nhân tạo (AI)",
+  "Hợp tác & Đạo đức số"
+];
 
 function WorkVisual({ theme, index }) {
   if (theme === "vermilion") {
@@ -78,7 +83,7 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
   // Form thêm bài tập động trực tiếp lên server
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("Thiết kế & Web");
+  const [category, setCategory] = useState("Kỹ năng & Dữ liệu số");
   const [summary, setSummary] = useState("");
   const [tools, setTools] = useState("");
   const [formMsg, setFormMsg] = useState("");
@@ -214,9 +219,9 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                 >
-                  <option value="Thiết kế & Web">Thiết kế &amp; Web</option>
-                  <option value="Công cụ số">Công cụ số</option>
-                  <option value="Nghiên cứu">Nghiên cứu</option>
+                  <option value="Kỹ năng & Dữ liệu số">Kỹ năng &amp; Dữ liệu số</option>
+                  <option value="Trí tuệ nhân tạo (AI)">Trí tuệ nhân tạo (AI)</option>
+                  <option value="Hợp tác & Đạo đức số">Hợp tác &amp; Đạo đức số</option>
                 </select>
               </div>
             </div>
@@ -289,10 +294,17 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                       <div className="work-meta">
                         <span className="pill-tag mono">{work.category}</span>
                         <div className="work-live-stats">
+                          {work.pageCount ? (
+                            <span className="work-year mono">{work.pageCount} trang PDF</span>
+                          ) : null}
                           <span className="work-year mono">{work.views || 0} xem</span>
                           <ProjectLikeButton slug={work.slug} initialLikes={work.likes || 0} />
                         </div>
                       </div>
+
+                      {work.moduleCode ? (
+                        <p className="work-module-line mono">{work.moduleCode}</p>
+                      ) : null}
 
                       <h3 className="work-title">
                         <TransitionLink href={`/du-an/${work.slug}`}>{work.title}</TransitionLink>
@@ -309,6 +321,15 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                         </ul>
 
                         <div className="work-card-actions">
+                          {work.pdfUrl ? (
+                            <a
+                              href={work.pdfUrl}
+                              download={work.pdfFileName || true}
+                              className="pdf-download-btn mono"
+                            >
+                              Tải PDF ↓
+                            </a>
+                          ) : null}
                           <button
                             type="button"
                             className="work-inspect-btn"
@@ -335,16 +356,30 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
           <div className="work-spotlight" id="work-spotlight-panel" aria-live="polite" data-reveal="zoom">
             <div className="work-spotlight-head" data-reveal="down" style={{ "--reveal-delay": "80ms" }}>
               <div>
-                <p className="section-tag mono">Góc nhìn quy trình · Bài tập {activeWork.index}</p>
+                <p className="section-tag mono">
+                  {activeWork.moduleCode || `Góc nhìn quy trình · Bài tập ${activeWork.index}`}
+                </p>
                 <h3 className="work-spotlight-title">{activeWork.title}</h3>
               </div>
-              <TransitionLink
-                className="btn-pill btn-pill-accent"
-                href={showViewAllLink ? `/du-an/${activeWork.slug}` : `/du-an/${activeWork.slug}`}
-              >
-                <span>Mở Case Study đầy đủ</span>
-                <span className="pill-arrow" aria-hidden="true">↗</span>
-              </TransitionLink>
+              <div className="work-spotlight-actions">
+                {activeWork.pdfUrl ? (
+                  <a
+                    href={activeWork.pdfUrl}
+                    download={activeWork.pdfFileName || true}
+                    className="btn-pill btn-pill-dark"
+                  >
+                    <span>Tải file PDF ({activeWork.pageCount || ""} trang)</span>
+                    <span className="pill-arrow pill-arrow-white" aria-hidden="true">↓</span>
+                  </a>
+                ) : null}
+                <TransitionLink
+                  className="btn-pill btn-pill-accent"
+                  href={showViewAllLink ? `/du-an/${activeWork.slug}` : `/du-an/${activeWork.slug}`}
+                >
+                  <span>Xem chi tiết bài làm</span>
+                  <span className="pill-arrow" aria-hidden="true">↗</span>
+                </TransitionLink>
+              </div>
             </div>
 
             <div className="work-spotlight-grid">

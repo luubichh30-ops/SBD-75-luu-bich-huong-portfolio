@@ -3957,6 +3957,104 @@ html.reveal-ready [data-reveal].is-settled {
 }
 
 /* ==========================================================================
+   Bài tập thành phần & Trình xem/tải PDF nguyên bản cho Giảng viên
+   ========================================================================== */
+.work-module-line {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--accent-deep);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.02em;
+}
+
+:root[data-theme="dark"] .work-module-line {
+  color: #ff9a52;
+}
+
+.work-spotlight-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pdf-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.78rem;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(244, 115, 15, 0.45);
+  background-color: rgba(244, 115, 15, 0.12);
+  color: var(--accent-deep);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: scale 0.2s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+}
+
+:root[data-theme="dark"] .pdf-download-btn {
+  color: #ff9a52;
+  background-color: rgba(244, 115, 15, 0.18);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pdf-download-btn:hover {
+    scale: 1.05;
+    background-color: var(--accent-deep);
+    border-color: var(--accent-deep);
+    color: #ffffff;
+  }
+}
+
+.project-student-meta {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 1.1rem;
+}
+
+.project-pdf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.project-pdf-section {
+  margin-top: 2.25rem;
+  padding: 1.35rem;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-strong);
+  background-color: var(--white);
+}
+
+.project-pdf-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.project-pdf-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.project-pdf-frame {
+  width: 100%;
+  height: clamp(460px, 72vh, 760px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background-color: #f4f2ee;
+}
+
+/* ==========================================================================
    Hover phóng to & đổi màu trên máy tính | Tắt hover trên điện thoại, chỉ đổi màu khi nhấn nút
    ========================================================================== */
 .btn-pill,

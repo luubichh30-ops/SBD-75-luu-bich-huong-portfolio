@@ -44,11 +44,19 @@ export default async function ProjectDetailPage({ params }) {
 
         <header className="project-detail-header">
           <div className="about-kicker-row" data-reveal="left">
-            <span className="pill-tag mono">Bài tập {project.index}</span>
-            <span className="about-school-chip mono">{project.category} · {project.year}</span>
+            <span className="pill-tag mono">
+              {project.moduleCode || `Bài tập ${project.index}`}
+            </span>
+            <span className="about-school-chip mono">
+              {project.category} · {project.year}
+              {project.pageCount ? ` · ${project.pageCount} trang PDF` : ""}
+            </span>
           </div>
           <h1 className="about-display" data-reveal="blur" style={{ "--reveal-delay": "80ms" }}>{project.title}</h1>
           <p className="about-lead" data-reveal="up" style={{ "--reveal-delay": "150ms" }}>{project.summary}</p>
+          <p className="project-student-meta mono" data-reveal="up" style={{ "--reveal-delay": "180ms" }}>
+            Sinh viên thực hiện: Lưu Bích Hương · MSSV: 25030713 · Lớp QHX3 · Học phần VNU1001
+          </p>
           <ul className="work-tools" aria-label="Công cụ sử dụng" data-reveal="right" style={{ "--reveal-delay": "210ms" }}>
             {project.tools.map((tool) => (
               <li key={tool} className="mono work-tool-chip">
@@ -56,6 +64,28 @@ export default async function ProjectDetailPage({ params }) {
               </li>
             ))}
           </ul>
+
+          {project.pdfUrl ? (
+            <div className="project-pdf-actions" data-reveal="up" style={{ "--reveal-delay": "240ms" }}>
+              <a
+                href={project.pdfUrl}
+                download={project.pdfFileName || true}
+                className="btn-pill btn-pill-accent"
+              >
+                <span>Tải tệp PDF bài tập xuống</span>
+                <span className="pill-arrow" aria-hidden="true">↓</span>
+              </a>
+              <a
+                href={project.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-pill btn-pill-dark"
+              >
+                <span>Mở PDF trong tab mới</span>
+                <span className="pill-arrow pill-arrow-white" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          ) : null}
         </header>
 
         <div className="goals-grid project-detail-cards">
@@ -75,6 +105,29 @@ export default async function ProjectDetailPage({ params }) {
             <p className="goal-copy">{project.outcome}</p>
           </TiltCard>
         </div>
+
+        {project.pdfUrl ? (
+          <section className="project-pdf-section" aria-label="Xem trực tiếp tệp PDF bài tập" data-reveal="up">
+            <div className="project-pdf-bar">
+              <div>
+                <p className="section-tag mono">Tệp bài làm gốc (nguyên bản PDF)</p>
+                <h2 className="project-pdf-title">{project.pdfFileName || project.title}</h2>
+              </div>
+              <a
+                href={project.pdfUrl}
+                download={project.pdfFileName || true}
+                className="pdf-download-btn mono"
+              >
+                Tải xuống PDF ({project.pageCount || ""} trang) ↓
+              </a>
+            </div>
+            <iframe
+              src={project.pdfUrl}
+              title={`Xem trực tiếp ${project.title}`}
+              className="project-pdf-frame"
+            />
+          </section>
+        ) : null}
 
         {nextProject && nextProject.slug !== project.slug ? (
           <div className="next-project-bar" data-reveal="zoom">
