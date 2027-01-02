@@ -53,7 +53,8 @@ export default function RootLayout({ children }) {
       <body id="top" suppressHydrationWarning>
         <script
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('reveal-ready');"
+            __html:
+              "document.documentElement.classList.add('reveal-ready');try{var t=localStorage.getItem('lbhuong_theme');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t;}}catch(e){}"
           }}
         />
         <a className="skip-link" href="#main-content">

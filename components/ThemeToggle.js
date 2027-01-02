@@ -2,26 +2,39 @@
 
 import { useEffect, useState } from "react";
 
+const THEME_STORAGE_KEY = "lbhuong_theme";
+
 /**
- * Nút chuyển giao diện Sáng / Tối (không dùng localStorage hay cookie;
- * giữ trạng thái xuyên suốt khi chuyển trang vì Navbar nằm trong RootLayout).
+ * Nút chuyển giao diện Sáng / Tối, lưu trạng thái vào localStorage
+ * để giữ nguyên giao diện đang chọn ngay cả khi tải lại trang (F5).
  */
 export default function ThemeToggle() {
   const [theme, setTheme] = useState("light");
 
   useEffect(() => {
-    const current = document.documentElement.dataset.theme;
-    if (current === "dark" || current === "light") {
-      setTheme(current);
-    } else {
-      document.documentElement.dataset.theme = "light";
+    let saved = "";
+    try {
+      saved = localStorage.getItem(THEME_STORAGE_KEY) || "";
+    } catch {
+      saved = "";
     }
+    const current = saved === "dark" || saved === "light"
+      ? saved
+      : document.documentElement.dataset.theme;
+    const resolved = current === "dark" ? "dark" : "light";
+    setTheme(resolved);
+    document.documentElement.dataset.theme = resolved;
   }, []);
 
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
     setTheme(next);
     document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, next);
+    } catch {
+      // Bỏ qua nếu trình duyệt chặn storage
+    }
   };
 
   const isDark = theme === "dark";
