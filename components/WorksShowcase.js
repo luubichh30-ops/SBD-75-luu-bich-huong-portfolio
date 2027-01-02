@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import TiltCard from "./TiltCard";
 import TransitionLink from "./TransitionLink";
 import ProjectLikeButton from "./ProjectLikeButton";
+import RichHighlightText from "./RichHighlightText";
 import { usePageTransition } from "./TransitionProvider";
 
 const CATEGORIES = [
@@ -324,7 +325,7 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
                       <h3 className="work-title">
                         <TransitionLink href={`/du-an/${work.slug}`}>{work.title}</TransitionLink>
                       </h3>
-                      <p className="work-summary">{work.summary}</p>
+                      <p className="work-summary"><RichHighlightText text={work.summary} /></p>
 
                       <div className="work-footer-row">
                         <ul className="work-tools" aria-label="Công cụ sử dụng">
@@ -400,11 +401,11 @@ export default function WorksShowcase({ showViewAllLink = true, allowCreate = fa
             <div className="work-spotlight-grid">
               <div className="spotlight-col" data-reveal="left" style={{ "--reveal-delay": "140ms" }}>
                 <p className="spotlight-label mono">Cách thực hiện</p>
-                <p className="spotlight-text">{activeWork.process}</p>
+                <p className="spotlight-text"><RichHighlightText text={activeWork.process} /></p>
               </div>
               <div className="spotlight-col" data-reveal="right" style={{ "--reveal-delay": "220ms" }}>
                 <p className="spotlight-label mono">Giá trị rút ra</p>
-                <p className="spotlight-text">{activeWork.outcome}</p>
+                <p className="spotlight-text"><RichHighlightText text={activeWork.outcome} /></p>
               </div>
             </div>
           </div>

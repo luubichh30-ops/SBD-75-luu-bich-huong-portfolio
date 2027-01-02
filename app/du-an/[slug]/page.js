@@ -3,6 +3,7 @@ import { readDb, writeDb } from "@/lib/portfolioDb";
 import TiltCard from "@/components/TiltCard";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectLikeButton from "@/components/ProjectLikeButton";
+import RichHighlightText from "@/components/RichHighlightText";
 
 export const dynamic = "force-dynamic";
 
@@ -53,7 +54,7 @@ export default async function ProjectDetailPage({ params }) {
             </span>
           </div>
           <h1 className="about-display" data-reveal="blur" style={{ "--reveal-delay": "80ms" }}>{project.title}</h1>
-          <p className="about-lead" data-reveal="up" style={{ "--reveal-delay": "150ms" }}>{project.summary}</p>
+          <p className="about-lead" data-reveal="up" style={{ "--reveal-delay": "150ms" }}><RichHighlightText text={project.summary} /></p>
           <p className="project-student-meta mono" data-reveal="up" style={{ "--reveal-delay": "180ms" }}>
             Sinh viên thực hiện: Lưu Bích Hương · MSSV: 25030713 · Lớp QHX3 · Học phần VNU1001
           </p>
@@ -94,7 +95,7 @@ export default async function ProjectDetailPage({ params }) {
               <span className="pill-tag mono">Quy trình thực hiện</span>
             </div>
             <h2 className="goal-title">Cách triển khai bài tập</h2>
-            <p className="goal-copy">{project.process}</p>
+            <p className="goal-copy"><RichHighlightText text={project.process} /></p>
           </TiltCard>
 
           <TiltCard className="goal-card goal-card-dark" reveal="right" revealDelay={180}>
@@ -102,7 +103,7 @@ export default async function ProjectDetailPage({ params }) {
               <span className="pill-tag pill-tag-dark mono">Kết quả &amp; Bài học</span>
             </div>
             <h2 className="goal-title">Giá trị đạt được</h2>
-            <p className="goal-copy">{project.outcome}</p>
+            <p className="goal-copy"><RichHighlightText text={project.outcome} /></p>
           </TiltCard>
         </div>
 

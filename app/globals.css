@@ -1729,6 +1729,16 @@ a {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
+.work-highlight {
+  font-weight: 700;
+  color: #d9480f;
+}
+
+.goal-card-dark .work-highlight,
+[data-theme="dark"] .work-highlight {
+  color: #ff9b54;
+}
+
 .work-card:hover .work-artwork {
   transform: scale(1.03);
 }
