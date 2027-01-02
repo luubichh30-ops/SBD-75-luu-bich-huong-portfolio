@@ -272,7 +272,7 @@ export default function CustomCursor() {
             p.angle += p.speed;
             const jitter = Math.sin(now * 0.003 + p.phase) * 3.5;
             const dist = (p.baseDist + jitter) * sizeMul;
-            const px = tx + Math.cos(p.angle) * dist;
+            const px = tx + Math.cos(p.angle) * dist;;
             const py = ty + Math.sin(p.angle) * dist;
             const twinkle = 0.55 + 0.45 * Math.sin(now * p.pulseSpeed + p.phase);
             const sz = p.size * 2;
